@@ -1,0 +1,145 @@
+:root {
+  --dc-font-ui: Roboto, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* Toute valeur numérique visible hérite de chiffres tabulaires. Cette
+     propriété ne rend pas la police monospace : les lettres et signes restent
+     proportionnels. */
+  font-variant-numeric: tabular-nums;
+  --dc-text: rgb(245 245 245);
+  --dc-text-muted: rgb(165 165 165);
+  /* Les deux seuls rôles typographiques génériques validés à ce stade. */
+  --dc-type-label: 800 14px/1 var(--dc-font-ui);
+  /* Rôle de contenu mono-ligne. Les contenus réellement multi-lignes
+     conservent ce rôle et reçoivent seulement line-height: 1.5 par composition. */
+  --dc-type-content: 700 12px/1 var(--dc-font-ui);
+  /* Neutres de surface canoniques : x sombre pair, clair = 255 - x / 2.
+     Texte, focus et danger gardent leurs contraintes propres et ne suivent
+     pas cette dérivation. */
+  --dc-frost-base: rgb(24 24 24);
+  /* Frost accentué canonique : pigment opaque validé dans l'application
+     pilote, distinct du neutre canonique. */
+  --dc-frost-colored-base: rgb(23 24 30);
+  /* Paramètres physiques mono-couleur partagés par DcColoredFrost et
+     DcSegmentedChoice. L'hôte ne fournit que la couleur d'accent résolue. */
+  --dc-frost-colored-rest-radial-size: 118px;
+  --dc-frost-colored-rest-radial-alpha: 15%;
+  --dc-frost-colored-rest-radial-stop: 73%;
+  --dc-frost-colored-asserted-rim-accent-weight: 76%;
+  --dc-frost-colored-asserted-rim-neutral: white;
+  --dc-frost-stacked-base: rgb(30 30 30);
+  --dc-frost-selected-base: rgb(50 50 50);
+  /* Même pigment résolu que la sélection neutre aujourd'hui, mais avec une
+     sémantique distincte : l'état pressed d'une action reste transitoire. */
+  --dc-frost-action-pressed-bg: var(--dc-frost-selected-base);
+  --dc-frost-rim: rgb(40 40 40);
+  /* Rôle sémantique de focus partagé ; les primitives décident si elles
+     utilisent réellement :focus-visible. */
+  --dc-focus: rgb(255 255 255);
+  /* Alias de compatibilité Frost : --dc-focus est l'autorité canonique. */
+  --dc-frost-focus-rim: var(--dc-focus);
+  --dc-frost-focus-halo:
+    0 0 3px rgb(255 255 255 / 82%),
+    0 0 9px rgb(255 176 221 / 62%),
+    0 0 20px rgb(255 111 192 / 28%),
+    0 0 36px rgb(118 190 255 / 12%);
+  --dc-frost-action-shadow: 0 3px 8px rgb(0 0 0 / 8%);
+  --dc-frost-overlay-opacity: .90;
+  /* Contrat canonique commun à tous les DcAction icon. */
+  --dc-action-icon-size: 20px;
+  /* DcField number dense : seule la capacité 3 est stabilisée aujourd'hui.
+     Le padding appartient au champ, pas à l'échelle d'espacement générale. */
+  --dc-field-number-dense-height: 28px;
+  --dc-field-number-dense-capacity-3-width: 48px;
+  --dc-field-number-dense-padding-inline: 8px;
+  /* DcAction texte neutre : son padding intrinsèque est spécifique à cette
+     composition et ne consomme pas l'inset structurel de panneau. */
+  --dc-action-text-icon-size: var(--dc-action-icon-size);
+  --dc-action-text-padding-inline: 8px;
+  --dc-action-text-gap: var(--dc-space-content);
+  /* Ligne d'action de menu : son inset horizontal est propre à cette
+     composition dense ; son gap icône/libellé consomme le gap fonctionnel. */
+  --dc-menu-action-padding-inline: 8px;
+  --dc-menu-action-transition-duration: 160ms;
+  --dc-menu-action-transition-easing: ease;
+  /* Sémantique commune Danger/Destructif : foreground uniquement. */
+  --dc-danger: rgb(200 0 0);
+  /* Alias de compatibilité DcAction : --dc-danger est l'autorité canonique. */
+  --dc-action-destructive-foreground: var(--dc-danger);
+  --dc-disabled-opacity: .50;
+  --dc-radius-liquid: 18px;
+  --dc-radius-action: 14px;
+  --dc-radius-compact: 10px;
+  --dc-space-panel: 14px;
+  --dc-space-content: 8px;
+  --dc-space-compact-inset: 3px;
+  --dc-material-border-width: 1px;
+  --dc-catalog-backdrop: rgb(8 9 11);
+}
+
+/* Les shorthands `font` employés par les contrats réinitialisent la propriété
+   typographique. Ce point d'application commun la réaffirme pour tout le DOM
+   du consommateur, sans recopier une exception par primitive. Les ligatures
+   Material Icons restent des glyphes, pas des valeurs numériques. */
+:root,
+:root * {
+  font-variant-numeric: tabular-nums !important;
+}
+
+.dc-theme-dark {
+  --dc-text: rgb(245 245 245);
+  --dc-text-muted: rgb(165 165 165);
+  --dc-frost-base: rgb(24 24 24);
+  --dc-frost-colored-base: rgb(23 24 30);
+  --dc-frost-colored-rest-radial-size: 118px;
+  --dc-frost-colored-rest-radial-alpha: 15%;
+  --dc-frost-colored-rest-radial-stop: 73%;
+  --dc-frost-colored-asserted-rim-accent-weight: 76%;
+  --dc-frost-colored-asserted-rim-neutral: white;
+  --dc-frost-stacked-base: rgb(30 30 30);
+  --dc-frost-selected-base: rgb(50 50 50);
+  --dc-frost-action-pressed-bg: var(--dc-frost-selected-base);
+  --dc-frost-rim: rgb(40 40 40);
+  --dc-focus: rgb(255 255 255);
+  --dc-frost-focus-rim: var(--dc-focus);
+  --dc-danger: rgb(200 0 0);
+  --dc-action-destructive-foreground: var(--dc-danger);
+  --dc-frost-focus-halo:
+    0 0 3px rgb(255 255 255 / 82%),
+    0 0 9px rgb(255 176 221 / 62%),
+    0 0 20px rgb(255 111 192 / 28%),
+    0 0 36px rgb(118 190 255 / 12%);
+  --dc-frost-action-shadow: 0 3px 8px rgb(0 0 0 / 8%);
+  --dc-disabled-opacity: .50;
+  --dc-catalog-backdrop: rgb(8 9 11);
+}
+
+:root[data-theme='light'],
+.dc-theme-light {
+  /* Neutres de surface canoniques : clair = 255 - sombre / 2.
+     Les autres fondations conservent leurs contraintes propres. */
+  --dc-text: rgb(10 10 10);
+  --dc-text-muted: rgb(90 90 90);
+  --dc-frost-base: rgb(243 243 243);
+  --dc-frost-colored-base: rgb(250 251 253);
+  --dc-frost-colored-rest-radial-size: 118px;
+  --dc-frost-colored-rest-radial-alpha: 12%;
+  --dc-frost-colored-rest-radial-stop: 73%;
+  --dc-frost-colored-asserted-rim-accent-weight: 64%;
+  --dc-frost-colored-asserted-rim-neutral: rgb(29 29 31 / 34%);
+  --dc-frost-stacked-base: rgb(240 240 240);
+  --dc-frost-selected-base: rgb(230 230 230);
+  --dc-frost-action-pressed-bg: var(--dc-frost-selected-base);
+  --dc-frost-rim: rgb(235 235 235);
+  --dc-focus: rgb(0 0 0);
+  --dc-frost-focus-rim: var(--dc-focus);
+  /* Danger est une exception chromatique sémantique : identique dans les deux thèmes. */
+  --dc-danger: rgb(200 0 0);
+  --dc-action-destructive-foreground: var(--dc-danger);
+  --dc-frost-focus-halo:
+    0 0 3px rgb(255 255 255 / 86%),
+    0 0 8px rgb(255 120 193 / 56%),
+    0 0 18px rgb(238 74 166 / 25%),
+    0 0 34px rgb(103 177 255 / 10%);
+  --dc-frost-action-shadow: 0 3px 8px rgb(0 0 0 / 6%);
+  --dc-disabled-opacity: .50;
+  --dc-catalog-backdrop: rgb(244 245 248);
+}

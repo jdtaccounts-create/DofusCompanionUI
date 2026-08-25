@@ -1,0 +1,26 @@
+/* Hiérarchie stable des panneaux de données répétitives.
+   Cette composition ne définit ni surface, ni grille métier : elle relie
+   seulement les rôles sémantiques aux fondations typographiques et couleurs
+   déjà certifiées. */
+.dc-dense-data-heading {
+  color: var(--dc-text);
+  font: var(--dc-type-label);
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.dc-dense-data-label,
+.dc-dense-data-footer-label {
+  color: var(--dc-text-muted);
+  font: var(--dc-type-content);
+  line-height: 1;
+}
+
+.dc-dense-data-value,
+.dc-dense-data-budget {
+  color: var(--dc-text);
+  font: var(--dc-type-content);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}

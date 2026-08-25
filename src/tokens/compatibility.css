@@ -1,0 +1,10 @@
+/* Pont de géométrie temporaire pour les noms historiques.
+   Les pigments legacy restent volontairement définis par l'hôte : les tokens
+   `--dc-*` ne recolorent que les primitives déjà couvertes. */
+:root {
+  --radius-lg: var(--dc-radius-liquid);
+  --radius-md: var(--dc-radius-action);
+  --radius-sm: var(--dc-radius-compact);
+  --space-14: var(--dc-space-panel);
+  --space-8: var(--dc-space-content);
+}

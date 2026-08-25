@@ -1,0 +1,10 @@
+/* Liquid templates own the neutral CSS shell required by the shared renderer:
+   the visual contour itself remains exclusively in the Liquid renderer. */
+.dc-context-menu {
+  box-sizing: border-box;
+  border: 0;
+  border-radius: var(--dc-radius-liquid);
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+}

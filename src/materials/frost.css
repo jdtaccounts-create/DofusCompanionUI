@@ -1,0 +1,754 @@
+/* Recette Frost canonique : pigments de repos résolus et opaques. Les
+   composants qui conservent .frost-subpanel restent explicitement en
+   compatibilité legacy pendant leur migration progressive. */
+.dc-frost-panel:not(.frost-subpanel) {
+  --frost-x: -999px;
+  --frost-y: -999px;
+  --frost-proximity: 0;
+  border: var(--dc-material-border-width) solid var(--dc-frost-rim);
+  border-radius: var(--dc-radius-action);
+  background:
+    radial-gradient(180px 132px at var(--frost-x) var(--frost-y), rgb(124 196 255 / calc(.045 + var(--frost-proximity) * .13)) 0%, rgb(177 112 255 / calc(.022 + var(--frost-proximity) * .055)) 38%, transparent 74%),
+    var(--dc-frost-base);
+  box-shadow: 0 4px 11px rgb(0 0 0 / 11%);
+  transition: border-color .16s ease, box-shadow .16s ease;
+  color: var(--dc-text);
+  font-family: var(--dc-font-ui);
+}
+
+:root[data-theme='light'] .dc-frost-panel:not(.frost-subpanel) {
+  background:
+    radial-gradient(180px 132px at var(--frost-x) var(--frost-y), rgb(42 122 255 / calc(.035 + var(--frost-proximity) * .09)) 0%, rgb(196 90 226 / calc(.016 + var(--frost-proximity) * .035)) 38%, transparent 74%),
+    var(--dc-frost-base);
+  box-shadow: 0 4px 11px rgb(0 0 0 / 8%);
+}
+
+.dc-frost-overlay:not(.frost-overlay) {
+  background: color-mix(in srgb, var(--dc-frost-stacked-base) calc(var(--dc-frost-overlay-opacity) * 100%), transparent);
+}
+
+/* DcTooltip plain stable : l'aide utilise le rôle générique Contenu UI.
+   Les compositions riches restent hors de cette fondation typographique. */
+.dc-frost-tooltip:not(.frost-tooltip) {
+  position: fixed;
+  z-index: 11000;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 24px));
+  padding: 10px 12px;
+  border: var(--dc-material-border-width) solid var(--dc-frost-rim);
+  border-radius: var(--dc-radius-action);
+  color: var(--dc-text);
+  background: var(--dc-frost-base);
+  font: var(--dc-type-content);
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+/* DcAction stable : son pigment reste neutre et opaque. Il ne reçoit jamais
+   de radial ; son état pressed est un pigment uniforme et transitoire, sans
+   propagation. */
+.dc-frost-action:not(.frost-action) {
+  box-sizing: border-box;
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  min-height: 34px;
+  padding: 0;
+  border: var(--dc-material-border-width) solid var(--dc-frost-rim);
+  border-radius: var(--dc-radius-action);
+  background: var(--dc-frost-base);
+  box-shadow: var(--dc-frost-action-shadow);
+  color: var(--dc-text);
+  font: var(--dc-type-label);
+  cursor: pointer;
+  transition: border-color .16s ease, background .16s ease, box-shadow .16s ease, color .16s ease, opacity .16s ease;
+}
+
+.dc-frost-action:not(.frost-action):not(:disabled):not(.q-btn--disabled):active,
+.dc-frost-action:not(.frost-action).q-btn--active:not(.q-btn--disabled) {
+  background: var(--dc-frost-action-pressed-bg);
+}
+
+/* DcAction : le focus clavier est intentionnellement plus discret que le
+   pressed. Il conserve toute la physique du shell et ne remplace que son
+   unique bord Frost par le token de focus existant. */
+:root[data-dc-input-modality='keyboard'] .dc-frost-action:not(.frost-action):not(:disabled):not(.q-btn--disabled):focus-visible {
+  border-color: var(--dc-focus);
+  outline: none;
+}
+
+.dc-frost-action:not(.frost-action):disabled,
+.dc-frost-action:not(.frost-action).q-btn--disabled {
+  /* Annule explicitement le défaut Quasar (.7) : disabled est un contrat
+     commun, et non un effet implicite de l'hôte. */
+  opacity: var(--dc-disabled-opacity) !important;
+  cursor: not-allowed;
+}
+
+/* Une action destructive reste physiquement une DcAction neutre : seul son
+   premier plan porte la sémantique. */
+.dc-frost-action--destructive:not(.frost-action) {
+  color: var(--dc-danger);
+}
+
+/* Pont Quasar de DcAction : le glyph d'une action icône appartient au contrat
+   commun. Il ne dépend ni de la police héritée du q-btn ni de son facteur
+   d'échelle interne (1.715em). */
+.dc-quasar-action-adapter.dc-frost-action:not(.frost-action) .q-icon {
+  width: var(--dc-action-icon-size);
+  height: var(--dc-action-icon-size);
+  font-size: var(--dc-action-icon-size);
+  line-height: 1;
+}
+
+.dc-frost-action--icon:not(.frost-action) > .material-icons {
+  width: var(--dc-action-icon-size);
+  height: var(--dc-action-icon-size);
+  font-size: var(--dc-action-icon-size);
+  line-height: 1;
+}
+
+/* DcAction icon dense : une action ponctuelle de grille partage la densité
+   des champs, mais conserve tous les états et le glyph du contrat action. */
+.dc-frost-action--dense:not(.frost-action) {
+  width: var(--dc-field-number-dense-height);
+  min-width: var(--dc-field-number-dense-height);
+  height: var(--dc-field-number-dense-height);
+  min-height: var(--dc-field-number-dense-height);
+  border-radius: var(--dc-radius-compact);
+}
+
+/* DcAction texte neutre : même shell et mêmes états que l'icône. Seules sa
+   largeur au contenu et sa composition interne sont propres à la variante. */
+.dc-frost-action--text:not(.frost-action) {
+  width: fit-content;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dc-action-text-gap);
+  padding-inline: var(--dc-action-text-padding-inline);
+  font: var(--dc-type-label);
+  white-space: nowrap;
+}
+
+/* Le q-btn conserve son DOM et son comportement Quasar. Sa boîte interne est
+   donc le vrai groupe icône/libellé : elle reçoit le gap canonique et annule
+   uniquement la marge `on-left` implicite de Quasar. Le padding important
+   protège le contrat commun d'un ancien sélecteur de composition d'en-tête. */
+.dc-quasar-action-adapter.dc-frost-action--text:not(.frost-action) {
+  padding-inline: var(--dc-action-text-padding-inline) !important;
+}
+
+.dc-quasar-action-adapter.dc-frost-action--text:not(.frost-action) .q-btn__content {
+  gap: var(--dc-action-text-gap);
+  line-height: 1;
+  flex-wrap: nowrap;
+}
+
+.dc-quasar-action-adapter.dc-frost-action--text:not(.frost-action) .q-btn__content > .q-icon.on-left,
+.dc-quasar-action-adapter.dc-frost-action--text:not(.frost-action) .q-btn__content > .q-icon.on-right {
+  margin: 0;
+}
+
+.dc-frost-action--text:not(.frost-action) > .material-icons,
+.dc-quasar-action-adapter.dc-frost-action--text:not(.frost-action) .q-icon {
+  width: var(--dc-action-text-icon-size);
+  height: var(--dc-action-text-icon-size);
+  font-size: var(--dc-action-text-icon-size);
+  line-height: 1;
+}
+
+/* DcMenuAction stable : ligne compacte ponctuelle. La coque Liquid du menu
+   porte seule la profondeur ; une ligne ne crée donc aucune ombre locale. */
+.dc-menu-action {
+  box-sizing: border-box;
+  width: 100%;
+  height: 34px;
+  min-height: 34px;
+  padding: 0 var(--dc-menu-action-padding-inline);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dc-space-content);
+  border: var(--dc-material-border-width) solid var(--dc-frost-rim);
+  border-radius: var(--dc-radius-action);
+  outline: none;
+  background-color: var(--dc-frost-base);
+  box-shadow: none;
+  color: var(--dc-text);
+  font: var(--dc-type-content);
+  line-height: 1;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition-property: background-color, border-color, color, opacity;
+  transition-duration: var(--dc-menu-action-transition-duration);
+  transition-timing-function: var(--dc-menu-action-transition-easing);
+}
+
+.dc-menu-action > .material-icons {
+  flex: 0 0 var(--dc-action-icon-size);
+  width: var(--dc-action-icon-size);
+  height: var(--dc-action-icon-size);
+  font-size: var(--dc-action-icon-size);
+  line-height: 1;
+}
+
+.dc-menu-action__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dc-menu-action:not(:disabled):hover,
+.dc-menu-action:not(:disabled):active {
+  background-color: var(--dc-frost-selected-base);
+}
+
+:root[data-dc-input-modality='keyboard'] .dc-menu-action:not(:disabled):focus-visible {
+  border-color: var(--dc-focus);
+}
+
+.dc-menu-action--destructive {
+  color: var(--dc-danger);
+}
+
+.dc-menu-action:disabled {
+  /* Annule explicitement la règle globale Quasar `.disabled, [disabled]`
+     (0.6 !important) : le contrat commun disabled est 0.50. */
+  opacity: var(--dc-disabled-opacity) !important;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* DcField Search : la classe est aussi portée par l'adaptateur Quasar ;
+   celui-ci ne fait que la projeter sur le nœud .q-field__control sans
+   redéfinir la recette. */
+.dc-frost-field--search {
+  --dc-field-search-height: 40px;
+  --dc-field-search-radius: var(--dc-radius-action);
+  --dc-field-search-rest-background: var(--dc-frost-base);
+  --dc-field-search-focus-background: var(--dc-frost-base);
+  --dc-field-search-rest-shadow: 0 3px 8px rgb(0 0 0 / 8%);
+  --dc-field-search-focus-rim: var(--dc-focus);
+  --dc-field-search-focus-halo: var(--dc-frost-focus-halo);
+  --dc-field-search-text: var(--dc-text);
+  --dc-field-search-placeholder: var(--dc-text-muted);
+}
+
+input.dc-frost-field--search {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--dc-field-search-height);
+  min-height: var(--dc-field-search-height);
+  padding: 0 12px;
+  border: var(--dc-material-border-width) solid var(--dc-frost-rim);
+  border-radius: var(--dc-field-search-radius);
+  outline: none;
+  background: var(--dc-field-search-rest-background);
+  color: var(--dc-field-search-text);
+  box-shadow: var(--dc-field-search-rest-shadow);
+  font: var(--dc-type-content);
+  line-height: 1;
+}
+
+input.dc-frost-field--search::placeholder {
+  color: var(--dc-field-search-placeholder);
+}
+
+input.dc-frost-field--search:focus {
+  border-color: var(--dc-field-search-focus-rim);
+  background: var(--dc-field-search-focus-background);
+  box-shadow: var(--dc-field-search-focus-halo);
+}
+
+/* DcField text : une surface compacte autonome. Sa largeur reste
+   intégralement la responsabilité de la composition hôte. */
+input.dc-frost-field--text {
+  box-sizing: border-box;
+  height: var(--dc-field-number-dense-height);
+  min-height: var(--dc-field-number-dense-height);
+  padding-inline: var(--dc-space-content);
+  border: var(--dc-material-border-width) solid var(--dc-frost-rim);
+  border-radius: var(--dc-radius-compact);
+  outline: none;
+  background: var(--dc-frost-base);
+  box-shadow: none;
+  color: var(--dc-text);
+  font: var(--dc-type-content);
+  line-height: 1;
+}
+
+input.dc-frost-field--text::placeholder {
+  color: var(--dc-text-muted);
+}
+
+:root[data-dc-input-modality='keyboard'] input.dc-frost-field--text:focus-visible {
+  border-color: var(--dc-focus);
+}
+
+/* DcSegmentedChoice : une seule coque Frost, N pistes égales et une unique
+   option obligatoire. Les couleurs d'accent sont déjà résolues par l'hôte. */
+.dc-segmented-choice {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(var(--dc-segmented-choice-option-count), minmax(0, 1fr));
+  height: var(--dc-field-number-dense-height);
+  min-width: 0;
+  border: var(--dc-material-border-width) solid color-mix(in srgb, var(--dc-frost-colored-accent) var(--dc-frost-colored-asserted-rim-accent-weight), var(--dc-frost-colored-asserted-rim-neutral));
+  border-radius: var(--dc-radius-compact);
+  background: var(--dc-frost-base);
+  box-shadow: 0 4px 11px rgb(0 0 0 / 11%);
+  overflow: hidden;
+}
+
+:is(:root[data-theme='light'], [data-dc-theme='light']) .dc-segmented-choice {
+  box-shadow: 0 4px 11px rgb(0 0 0 / 8%);
+}
+
+.dc-segmented-choice__option {
+  appearance: none;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--dc-text);
+  background: transparent;
+  font: var(--dc-type-content);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dc-segmented-choice__option--selected {
+  border-radius: calc(var(--dc-radius-compact) - var(--dc-material-border-width));
+  background:
+    radial-gradient(var(--dc-frost-colored-rest-radial-size) var(--dc-frost-colored-rest-radial-size) at 50% 50%, color-mix(in srgb, var(--dc-frost-colored-accent) var(--dc-frost-colored-rest-radial-alpha), transparent), transparent var(--dc-frost-colored-rest-radial-stop)),
+    var(--dc-frost-colored-base);
+}
+
+:root[data-dc-input-modality='keyboard'] .dc-segmented-choice:focus-within {
+  border-color: var(--dc-focus);
+}
+
+/* DcCompactLabeledNumber : label et valeur vivent dans une unique surface.
+   La largeur de coque appartient à la composition hôte ; la capacité native
+   de trois chiffres réutilise sa boîte 48 px existante. */
+.dc-compact-labeled-number {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--dc-field-number-dense-capacity-3-width);
+  height: var(--dc-field-number-dense-height);
+  min-width: 0;
+  border: var(--dc-material-border-width) solid var(--dc-frost-rim);
+  border-radius: var(--dc-radius-compact);
+  background: var(--dc-frost-base);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.dc-compact-labeled-number__label {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  color: var(--dc-text-muted);
+  font: var(--dc-type-content);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.dc-compact-labeled-number > input {
+  appearance: textfield;
+  box-sizing: border-box;
+  width: var(--dc-field-number-dense-capacity-3-width);
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  color: var(--dc-text);
+  background: transparent;
+  font: var(--dc-type-content);
+  line-height: 1;
+  text-align: center;
+}
+
+.dc-compact-labeled-number > input::-webkit-inner-spin-button,
+.dc-compact-labeled-number > input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+:root[data-dc-input-modality='keyboard'] .dc-compact-labeled-number:focus-within {
+  border-color: var(--dc-focus);
+}
+
+:root[data-theme='light'] .dc-frost-field--search {
+  --dc-field-search-focus-background: rgb(255 255 255 / 80%);
+  --dc-field-search-rest-shadow: 0 3px 8px rgb(32 42 54 / 6%);
+}
+
+/* DcField number dense : capacité 3 stable. Aucun autre nombre de chiffres,
+   aucun signe et aucune précision décimale ne sont inférés par ce contrat. */
+input.dc-frost-field--number-dense {
+  box-sizing: border-box;
+  width: var(--dc-field-number-dense-capacity-3-width);
+  min-width: var(--dc-field-number-dense-capacity-3-width);
+  height: var(--dc-field-number-dense-height);
+  min-height: var(--dc-field-number-dense-height);
+  padding: 0 var(--dc-field-number-dense-padding-inline);
+  border: var(--dc-material-border-width) solid var(--dc-frost-rim);
+  border-radius: var(--dc-radius-compact);
+  outline: none;
+  background: var(--dc-frost-base);
+  box-shadow: none;
+  color: var(--dc-text);
+  font: var(--dc-type-content);
+  line-height: 1;
+  text-align: center;
+  appearance: textfield;
+}
+
+input.dc-frost-field--number-dense::-webkit-outer-spin-button,
+input.dc-frost-field--number-dense::-webkit-inner-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+:root[data-dc-input-modality='keyboard'] input.dc-frost-field--number-dense:focus-visible {
+  border-color: var(--dc-focus);
+}
+
+/* Pont de rendu Quasar : la primitive visuelle reste propriétaire de ces
+   propriétés ; l'adaptateur Vue ne fait que poser les classes contractuelles
+   sur la racine QInput existante. */
+.dc-quasar-field-adapter.dc-frost-field--search .q-field__control {
+  box-sizing: border-box;
+  height: var(--dc-field-search-height);
+  min-height: var(--dc-field-search-height) !important;
+  border: var(--dc-material-border-width) solid var(--dc-frost-rim) !important;
+  border-radius: var(--dc-field-search-radius) !important;
+  background: var(--dc-field-search-rest-background) !important;
+  color: var(--dc-field-search-text) !important;
+  box-shadow: var(--dc-field-search-rest-shadow) !important;
+}
+
+/* Le centrage du Search appartient à la géométrie Quasar : la ligne de texte
+   ne dépend jamais de la hauteur de 40 px du contrôle. */
+.dc-quasar-field-adapter.dc-frost-field--search .q-field__control-container {
+  align-items: center;
+}
+
+.dc-quasar-field-adapter.dc-frost-field--search .q-field__native,
+.dc-quasar-field-adapter.dc-frost-field--search .q-field__input,
+.dc-quasar-field-adapter.dc-frost-field--search .q-field__prefix,
+.dc-quasar-field-adapter.dc-frost-field--search .q-field__suffix {
+  color: var(--dc-field-search-text) !important;
+  font: var(--dc-type-content);
+  line-height: 1;
+}
+
+.dc-quasar-field-adapter.dc-frost-field--search .q-field__native,
+.dc-quasar-field-adapter.dc-frost-field--search .q-field__input {
+  align-self: center;
+  height: auto;
+  min-height: 0;
+  padding-block: 0;
+}
+
+.dc-quasar-field-adapter.dc-frost-field--search .q-field__native::placeholder {
+  color: var(--dc-field-search-placeholder) !important;
+}
+
+.dc-quasar-field-adapter.dc-frost-field--search .q-icon {
+  color: var(--dc-field-search-placeholder) !important;
+}
+
+.dc-quasar-field-adapter.dc-frost-field--search.q-field--focused .q-field__control {
+  border-color: var(--dc-field-search-focus-rim) !important;
+  background: var(--dc-field-search-focus-background) !important;
+  box-shadow: var(--dc-field-search-focus-halo) !important;
+}
+
+.dc-frost-compact-control:not(.frost-control) {
+  min-height: 28px;
+  border-radius: var(--dc-radius-compact);
+}
+
+/* Contrôle compact Frost : le matériau reste statique. `stacked` ne change
+   que le pigment de niveau ; `aria-pressed` est la sélection neutre commune. */
+.dc-frost-compact-button:not(.frost-control) {
+  box-sizing: border-box;
+  height: 28px;
+  min-height: 28px;
+  border: var(--dc-material-border-width) solid var(--dc-frost-rim);
+  border-radius: var(--dc-radius-compact);
+  color: var(--dc-text-muted);
+  background: var(--dc-frost-base);
+  box-shadow: 0 3px 8px rgb(0 0 0 / 8%);
+  /* Un libellé textuel compact consomme toujours Contenu UI. Les images et
+     glyphs gardent leur propre pipeline de taille. */
+  font: var(--dc-type-content);
+  cursor: pointer;
+  transition: border-color .16s ease, background .16s ease, box-shadow .16s ease, color .16s ease;
+}
+
+.dc-frost-compact-button.dc-frost-depth-stacked:not(.frost-control) {
+  background: var(--dc-frost-stacked-base);
+}
+
+.dc-frost-compact-button:not(.frost-control):not(:disabled):hover,
+.dc-frost-compact-button:not(.frost-control):focus-visible {
+  box-shadow: 0 3px 8px rgb(0 0 0 / 6%);
+  outline: none;
+}
+
+.dc-frost-compact-button:not(.frost-control)[aria-pressed='true'] {
+  color: var(--dc-text);
+  background: var(--dc-frost-selected-base);
+  /* La sélection persistante prime aussi pendant le survol, comme la recette
+     legacy : elle ne retrouve jamais une élévation transitoire. */
+  box-shadow: none !important;
+}
+
+.dc-frost-compact-button:not(.frost-control):disabled {
+  opacity: var(--dc-disabled-opacity);
+  cursor: not-allowed;
+}
+
+:root[data-theme='light'] .dc-frost-compact-button:not(.frost-control) {
+  background: var(--dc-frost-base);
+  box-shadow: 0 3px 8px rgb(32 42 54 / 6%);
+}
+
+:root[data-theme='light'] .dc-frost-compact-button.dc-frost-depth-stacked:not(.frost-control) {
+  background: var(--dc-frost-stacked-base);
+}
+
+:root[data-theme='light'] .dc-frost-compact-button:not(.frost-control)[aria-pressed='true'] {
+  color: var(--dc-text);
+  background: var(--dc-frost-selected-base);
+  box-shadow: none !important;
+}
+
+:root[data-theme='light'] .dc-frost-compact-button:not(.frost-control):not(:disabled):hover,
+:root[data-theme='light'] .dc-frost-compact-button:not(.frost-control):focus-visible {
+  box-shadow: 0 3px 8px rgb(32 42 54 / 6%);
+}
+
+.dc-frost-compact-rack:not(.frost-compact-rack) {
+  box-sizing: border-box;
+  height: 34px;
+  min-height: 34px;
+  padding: 2px;
+  border-radius: var(--dc-radius-action);
+}
+
+/* Frost accentué — CONTRAT STABLE / CANONIQUE. Ce matériau ne connaît aucun domaine
+   applicatif : l'hôte fournit seulement un profil déjà résolu. Le radial et le
+   liseré vivent dans la matière ; toute lumière extérieure vient exclusivement
+   de l'émetteur partagé. La seule ombre reste donc l'élévation Frost neutre. */
+.dc-frost-colored:not(.frost-colored) {
+  min-width: 0;
+  --dc-frost-colored-pigment: var(--dc-frost-colored-base);
+  --dc-frost-colored-preset-rim:
+    conic-gradient(
+      from 218deg,
+      color-mix(in srgb, var(--dc-accent-color-1) 92%, transparent),
+      color-mix(in srgb, var(--dc-accent-color-2) 98%, transparent) 14%,
+      color-mix(in srgb, var(--dc-accent-color-2) 98%, transparent) 42%,
+      color-mix(in srgb, var(--dc-accent-color-3) 88%, transparent) 58%,
+      color-mix(in srgb, var(--dc-accent-color-2) 98%, transparent) 74%,
+      color-mix(in srgb, var(--dc-accent-color-1) 92%, transparent) 91%,
+      color-mix(in srgb, var(--dc-accent-color-1) 92%, transparent) 100%
+    ) border-box;
+  transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.dc-frost-colored--radius-action:not(.frost-colored) {
+  border-radius: var(--dc-radius-action);
+}
+
+.dc-frost-colored--radius-compact:not(.frost-colored) {
+  border-radius: var(--dc-radius-compact);
+}
+
+.dc-frost-colored--accented:not(.frost-colored) {
+  --dc-frost-colored-accent: var(--dc-accent-color-1);
+  background:
+    radial-gradient(var(--dc-frost-colored-rest-radial-size) var(--dc-frost-colored-rest-radial-size) at 50% 50%, color-mix(in srgb, var(--dc-frost-colored-accent) var(--dc-frost-colored-rest-radial-alpha), transparent), transparent var(--dc-frost-colored-rest-radial-stop)),
+    var(--dc-frost-colored-pigment);
+}
+
+.dc-frost-colored--asserted:not(.frost-colored) {
+  border-color: color-mix(in srgb, var(--dc-frost-colored-accent) var(--dc-frost-colored-asserted-rim-accent-weight), var(--dc-frost-colored-asserted-rim-neutral));
+}
+
+.dc-frost-colored--accented.dc-frost-colored--preset-gradient:not(.frost-colored) {
+  background:
+    radial-gradient(92px 88px at 4% 96%, color-mix(in srgb, var(--dc-accent-color-1) 15%, transparent), transparent 74%) padding-box,
+    radial-gradient(72px 72px at 50% 44%, color-mix(in srgb, var(--dc-accent-color-2) 15%, transparent), transparent 72%) padding-box,
+    radial-gradient(92px 88px at 96% 4%, color-mix(in srgb, var(--dc-accent-color-3) 15%, transparent), transparent 74%) padding-box,
+    linear-gradient(var(--dc-frost-colored-pigment), var(--dc-frost-colored-pigment)) padding-box;
+}
+
+/* Le preset remplace l'unique zone de bord de 1 px par son gradient. Les
+   couches padding-box ne peignent jamais dans cette arête ; aucune bordure,
+   outline, inset ou pseudo-arête adjacente ne s'y superpose. */
+.dc-frost-colored--asserted.dc-frost-colored--preset-gradient:not(.frost-colored) {
+  border-color: transparent;
+  background:
+    radial-gradient(92px 88px at 4% 96%, color-mix(in srgb, var(--dc-accent-color-1) 15%, transparent), transparent 74%) padding-box,
+    radial-gradient(72px 72px at 50% 44%, color-mix(in srgb, var(--dc-accent-color-2) 15%, transparent), transparent 72%) padding-box,
+    radial-gradient(92px 88px at 96% 4%, color-mix(in srgb, var(--dc-accent-color-3) 15%, transparent), transparent 74%) padding-box,
+    linear-gradient(var(--dc-frost-colored-pigment), var(--dc-frost-colored-pigment)) padding-box,
+    var(--dc-frost-colored-preset-rim);
+}
+
+/* L'intensification validée est projetée sur pressed. Hover reste
+   volontairement identique à l'actif et ne conserve pas sa sémantique legacy. */
+.dc-frost-colored--accented.dc-frost-colored--pressed:not(.frost-colored),
+.dc-frost-colored--accented.dc-frost-colored--pressable:not(.frost-colored):active {
+  background:
+    radial-gradient(124px 124px at 50% 50%, color-mix(in srgb, var(--dc-accent-color-1) 36%, transparent), transparent 73%),
+    var(--dc-frost-colored-pigment);
+}
+
+.dc-frost-colored--accented.dc-frost-colored--preset-gradient.dc-frost-colored--pressed:not(.frost-colored),
+.dc-frost-colored--accented.dc-frost-colored--preset-gradient.dc-frost-colored--pressable:not(.frost-colored):active {
+  background:
+    radial-gradient(104px 98px at 4% 96%, color-mix(in srgb, var(--dc-accent-color-1) 31%, transparent), transparent 74%) padding-box,
+    radial-gradient(82px 82px at 50% 44%, color-mix(in srgb, var(--dc-accent-color-2) 25%, transparent), transparent 72%) padding-box,
+    radial-gradient(104px 98px at 96% 4%, color-mix(in srgb, var(--dc-accent-color-3) 31%, transparent), transparent 74%) padding-box,
+    linear-gradient(var(--dc-frost-colored-pigment), var(--dc-frost-colored-pigment)) padding-box;
+}
+
+.dc-frost-colored--asserted.dc-frost-colored--preset-gradient.dc-frost-colored--pressed:not(.frost-colored),
+.dc-frost-colored--asserted.dc-frost-colored--preset-gradient.dc-frost-colored--pressable:not(.frost-colored):active {
+  border-color: transparent;
+  background:
+    radial-gradient(104px 98px at 4% 96%, color-mix(in srgb, var(--dc-accent-color-1) 31%, transparent), transparent 74%) padding-box,
+    radial-gradient(82px 82px at 50% 44%, color-mix(in srgb, var(--dc-accent-color-2) 25%, transparent), transparent 72%) padding-box,
+    radial-gradient(104px 98px at 96% 4%, color-mix(in srgb, var(--dc-accent-color-3) 31%, transparent), transparent 74%) padding-box,
+    linear-gradient(var(--dc-frost-colored-pigment), var(--dc-frost-colored-pigment)) padding-box,
+    var(--dc-frost-colored-preset-rim);
+}
+
+:is(:root[data-theme='light'], [data-dc-theme='light']) .dc-frost-colored--accented:not(.frost-colored) {
+  background:
+    radial-gradient(var(--dc-frost-colored-rest-radial-size) var(--dc-frost-colored-rest-radial-size) at 50% 50%, color-mix(in srgb, var(--dc-frost-colored-accent) var(--dc-frost-colored-rest-radial-alpha), transparent), transparent var(--dc-frost-colored-rest-radial-stop)),
+    var(--dc-frost-colored-pigment);
+}
+
+:is(:root[data-theme='light'], [data-dc-theme='light']) .dc-frost-colored--asserted:not(.frost-colored) {
+  border-color: color-mix(in srgb, var(--dc-frost-colored-accent) var(--dc-frost-colored-asserted-rim-accent-weight), var(--dc-frost-colored-asserted-rim-neutral));
+}
+
+:is(:root[data-theme='light'], [data-dc-theme='light']) .dc-frost-colored--accented.dc-frost-colored--preset-gradient:not(.frost-colored) {
+  background:
+    radial-gradient(92px 88px at 4% 96%, color-mix(in srgb, var(--dc-accent-color-1) 12%, transparent), transparent 74%) padding-box,
+    radial-gradient(72px 72px at 50% 44%, color-mix(in srgb, var(--dc-accent-color-2) 12%, transparent), transparent 72%) padding-box,
+    radial-gradient(92px 88px at 96% 4%, color-mix(in srgb, var(--dc-accent-color-3) 12%, transparent), transparent 74%) padding-box,
+    linear-gradient(var(--dc-frost-colored-pigment), var(--dc-frost-colored-pigment)) padding-box;
+}
+
+:is(:root[data-theme='light'], [data-dc-theme='light']) .dc-frost-colored--asserted.dc-frost-colored--preset-gradient:not(.frost-colored) {
+  border-color: transparent;
+  background:
+    radial-gradient(92px 88px at 4% 96%, color-mix(in srgb, var(--dc-accent-color-1) 12%, transparent), transparent 74%) padding-box,
+    radial-gradient(72px 72px at 50% 44%, color-mix(in srgb, var(--dc-accent-color-2) 12%, transparent), transparent 72%) padding-box,
+    radial-gradient(92px 88px at 96% 4%, color-mix(in srgb, var(--dc-accent-color-3) 12%, transparent), transparent 74%) padding-box,
+    linear-gradient(var(--dc-frost-colored-pigment), var(--dc-frost-colored-pigment)) padding-box,
+    var(--dc-frost-colored-preset-rim);
+}
+
+:is(:root[data-theme='light'], [data-dc-theme='light']) .dc-frost-colored--accented.dc-frost-colored--pressed:not(.frost-colored),
+:is(:root[data-theme='light'], [data-dc-theme='light']) .dc-frost-colored--accented.dc-frost-colored--pressable:not(.frost-colored):active {
+  background:
+    radial-gradient(124px 124px at 50% 50%, color-mix(in srgb, var(--dc-accent-color-1) 30%, transparent), transparent 73%),
+    var(--dc-frost-colored-pigment);
+}
+
+:is(:root[data-theme='light'], [data-dc-theme='light']) .dc-frost-colored--accented.dc-frost-colored--preset-gradient.dc-frost-colored--pressed:not(.frost-colored),
+:is(:root[data-theme='light'], [data-dc-theme='light']) .dc-frost-colored--accented.dc-frost-colored--preset-gradient.dc-frost-colored--pressable:not(.frost-colored):active {
+  background:
+    radial-gradient(104px 98px at 4% 96%, color-mix(in srgb, var(--dc-accent-color-1) 24%, transparent), transparent 74%) padding-box,
+    radial-gradient(82px 82px at 50% 44%, color-mix(in srgb, var(--dc-accent-color-2) 22%, transparent), transparent 72%) padding-box,
+    radial-gradient(104px 98px at 96% 4%, color-mix(in srgb, var(--dc-accent-color-3) 24%, transparent), transparent 74%) padding-box,
+    linear-gradient(var(--dc-frost-colored-pigment), var(--dc-frost-colored-pigment)) padding-box;
+}
+
+:is(:root[data-theme='light'], [data-dc-theme='light']) .dc-frost-colored--asserted.dc-frost-colored--preset-gradient.dc-frost-colored--pressed:not(.frost-colored),
+:is(:root[data-theme='light'], [data-dc-theme='light']) .dc-frost-colored--asserted.dc-frost-colored--preset-gradient.dc-frost-colored--pressable:not(.frost-colored):active {
+  border-color: transparent;
+  background:
+    radial-gradient(104px 98px at 4% 96%, color-mix(in srgb, var(--dc-accent-color-1) 24%, transparent), transparent 74%) padding-box,
+    radial-gradient(82px 82px at 50% 44%, color-mix(in srgb, var(--dc-accent-color-2) 22%, transparent), transparent 72%) padding-box,
+    radial-gradient(104px 98px at 96% 4%, color-mix(in srgb, var(--dc-accent-color-3) 24%, transparent), transparent 74%) padding-box,
+    linear-gradient(var(--dc-frost-colored-pigment), var(--dc-frost-colored-pigment)) padding-box,
+    var(--dc-frost-colored-preset-rim);
+}
+
+/* État sémantique stable et prioritaire : Danger masque entièrement
+   l'identité chromatique et sa topologie, quel que soit le profil sous-jacent.
+   Il ne crée ni matériau rouge autonome, ni lueur extérieure, ni deuxième
+   arête. La spécificité générique égale celle d'un preset affirmé, afin que la
+   recette unique gagne sans connaître ce preset. L'émetteur est suspendu dans
+   la primitive pendant cet état. */
+.dc-frost-colored.dc-frost-colored--danger:not(.frost-colored) {
+  border-color: color-mix(in srgb, var(--dc-danger) 76%, white 24%);
+  background:
+    radial-gradient(118px 118px at 50% 50%, color-mix(in srgb, var(--dc-danger) 15%, transparent), transparent 73%),
+    var(--dc-frost-colored-pigment);
+}
+
+.dc-frost-colored.dc-frost-colored--danger.dc-frost-colored--pressed:not(.frost-colored),
+.dc-frost-colored.dc-frost-colored--danger.dc-frost-colored--pressable:not(.frost-colored):active {
+  /* Cette priorité égale celle du preset pressed : l'intensification ne peut
+     jamais laisser son border transparent historique regagner. */
+  border-color: color-mix(in srgb, var(--dc-danger) 76%, white 24%);
+  background:
+    radial-gradient(124px 124px at 50% 50%, color-mix(in srgb, var(--dc-danger) 36%, transparent), transparent 73%),
+    var(--dc-frost-colored-pigment);
+}
+
+:is(:root[data-theme='light'], [data-dc-theme='light']) .dc-frost-colored.dc-frost-colored--danger:not(.frost-colored) {
+  border-color: color-mix(in srgb, var(--dc-danger) 64%, rgb(29 29 31 / 34%));
+  background:
+    radial-gradient(118px 118px at 50% 50%, color-mix(in srgb, var(--dc-danger) 12%, transparent), transparent 73%),
+    var(--dc-frost-colored-pigment);
+}
+
+:is(:root[data-theme='light'], [data-dc-theme='light']) .dc-frost-colored.dc-frost-colored--danger.dc-frost-colored--pressed:not(.frost-colored),
+:is(:root[data-theme='light'], [data-dc-theme='light']) .dc-frost-colored.dc-frost-colored--danger.dc-frost-colored--pressable:not(.frost-colored):active {
+  border-color: color-mix(in srgb, var(--dc-danger) 64%, rgb(29 29 31 / 34%));
+  background:
+    radial-gradient(124px 124px at 50% 50%, color-mix(in srgb, var(--dc-danger) 30%, transparent), transparent 73%),
+    var(--dc-frost-colored-pigment);
+}
+
+.dc-frost-colored:not(.frost-colored):focus-visible {
+  /* Le thème actif ne doit jamais regagner sur Focus : ce même pixel remplace
+     le liseré accentué, sans ajouter de ring. */
+  border-color: var(--dc-focus) !important;
+  outline: none;
+}
+
+.dc-frost-colored--asserted.dc-frost-colored--preset-gradient:not(.frost-colored):focus-visible {
+  --dc-frost-colored-preset-rim: linear-gradient(var(--dc-focus), var(--dc-focus)) border-box;
+  border-color: transparent !important;
+}
+
+/* Danger possède toujours un liseré physique unique : Focus reprend donc ce
+   liseré après la recette normale du preset, sans rien connaître du profil. */
+.dc-frost-colored.dc-frost-colored--danger:not(.frost-colored):focus-visible {
+  border-color: var(--dc-focus) !important;
+}
