@@ -19,6 +19,17 @@ contrôles voisins des Tags actifs utilisent ce rythme et ont été validés
 visuellement. Les valeurs locales de `4 px` conservent uniquement leur propre
 géométrie documentée ; elles ne constituent plus une fondation commune.
 
+**Hauteur de contrôle compact — CANONIQUE / STABLE :**
+`--dc-control-compact-height: 28px` est désormais l'unique fondation physique
+de hauteur des coques compactes couvertes. `DcCompactControl`,
+`DcSegmentedChoice`, `DcCompactLabeledNumber`, `DcField text`, `DcField number
+dense` et `DcAction icon dense` la consomment. L'ancien
+`--dc-field-number-dense-height` reste un alias de compatibilité, sans valeur
+physique propre. `DcAction` texte compacte colorée est désormais **STABLE** :
+elle compose `DcColoredFrost` sans recopier sa matière. Le témoin
+**Conditions (n)** validé humainement est maintenant **COVERED** ; son dialogue
+reste une dette distincte.
+
 **En-tête personnage 28 px — STABLE / COVERED, validation humaine acquise :**
 BuildPlanner compose uniquement le layout métier d'un groupe horizontal intrinsèque
 centré : `DcSegmentedChoice` de `130 px`, `14 px`, `DcField text` Nom,
@@ -40,8 +51,9 @@ sans capsule, séparateur ni second bord. Min `1`, max `200`, brouillon,
 clamp, blur, Entrée, molette et steppers masqués restent métier BuildPlanner ;
 l'occurrence est `COVERED`. Les anciens laboratoires Niveau A/B/C, B1/B2/B3 et
 préviews d'en-tête ont été retirés du catalogue, remplacés par des specimens
-STABLE neutres. Le bouton **Conditions** reste entièrement LEGACY / FUTURE
-PASSE DA, en flux sous l'en-tête, hors de cette promotion.
+STABLE neutres. Le trigger **Conditions (n)** est désormais **COVERED** dans
+la ligne des classes par la composition `DcAction` texte compacte colorée ; le
+dialogue associé reste **LEGACY / FUTURE PASSE DA**.
 
 **Dette de validateur après promotion et clôture :** la baseline historique de
 passe était de `790` signaux. Le retrait initial des `16` fingerprints COVERED
@@ -51,10 +63,28 @@ les overrides existaient encore. L'état intermédiaire était donc de `751`
 dette(s) legacy et `16` erreur(s) strictes, soit `767` signaux réels (`−23`
 depuis `790`, et non `−39`). L'audit a ensuite supprimé les overrides devenus
 obsolètes ou replacé leur invariant structurel dans la recette commune, sans
-fingerprint ni rebaseline. Le résultat courant est de `745` dette(s) legacy et
-`0` erreur stricte, soit `−45` signaux réels depuis `790` (`−22` pendant cette
+fingerprint ni rebaseline. Le résultat courant est de `741` dette(s) legacy et
+`0` erreur stricte, soit `−49` signaux réels depuis `790` (`−26` pendant cette
 clôture).
 ## Étapes terminées
+
+- **Trigger Conditions — clôture COVERED, 25 août 2026 :** `DcAction` expose
+  désormais la composition générique texte compacte colorée et délègue sa
+  matière à `DcColoredFrost`, sans connaître Conditions, un équipement, un
+  slot ou Dofus. Le trigger BuildPlanner consomme cette capacité avec
+  `variant="text"`, `density="dense"`, `material="colored"` et
+  `semanticState="danger"` : `28 px`, rayon compact, Contenu UI, padding et
+  gap `8 px`, glyph `20 px`, foreground Danger, radial mono fixe sans
+  émission ni glow. Le compteur reste le nombre de sources d'équipement
+  portées invalides, jamais le nombre de critères échoués ; le budget négatif
+  reste indépendant. À `1920 × 1080` / DPR1, sombre et clair, le trigger
+  apparaît à gauche sans déplacer la ligne des classes ni le cadre personnage;
+  clic, clavier, pressed et focus ouvrent toujours le dialogue legacy inchangé.
+  Tests complets (`106/106`), typecheck, build, validateurs normal/strict
+  (`0` erreur stricte ; `741` dettes legacy, `27` styles dynamiques non
+  résolus), frontières, certification runtime et `git diff --check` sont
+  acquis. Le dialogue « Problèmes de conditions » reste **LEGACY / FUTURE
+  PASSE DA** hors son X couvert.
 
 - **Durcissement du validateur frontend — 24 août 2026 :** le parseur CSS lit
   désormais les déclarations multilignes, commentaires, fonctions imbriquées,
@@ -216,8 +246,13 @@ clôture).
   ombre rouge, second contour ou émetteur rouge n'est créé. `frost-colored` et
   les Item Slots concernés sont promus respectivement **STABLE** et
   **COVERED** ; le
-  bouton et la fenêtre restent **LEGACY / FUTURE PASSE DA**, hors leur X déjà
-  couvert par `DcAction icon`. La validation technique de la passe est acquise
+  trigger `Conditions (n)` est désormais **COVERED** : `DcAction` compose la
+  capacité stable texte compacte colorée avec `DcColoredFrost`,
+  `semanticState="danger"`, rayon compact et pressed natif, sans modifier le
+  calcul de `conditionIssues`. Son compteur reste le nombre de sources
+  invalides, jamais le nombre de critères échoués. La fenêtre « Problèmes de
+  conditions » reste **LEGACY / FUTURE PASSE DA**, hors son X déjà couvert par
+  `DcAction icon`. La validation technique du matériau Danger est acquise
   : build, `94/94` tests, validateurs normal et strict (zéro erreur stricte,
   `656` dettes legacy signalées), frontières du package et `git diff --check`
   sont conformes. En runtime, un équipement ordinaire valide → invalide →

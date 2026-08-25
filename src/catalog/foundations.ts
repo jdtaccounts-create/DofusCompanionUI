@@ -145,6 +145,10 @@ export const UI_FOUNDATIONS: readonly CatalogFoundation[] = [
     sourceName: 'Échelle géométrique', sourceReference: 'Design System § 2', properties: [{ label: 'Distance', dark: '8 px' }, { label: 'Usage documenté', dark: 'Groupe fonctionnel et contrôles voisins' }], specimen: { kind: 'spacing' },
   },
   {
+    id: 'control-compact-height', category: 'Règles de géométrie', name: 'Hauteur de contrôle compact', token: '--dc-control-compact-height', dark: '28 px', light: '28 px', role: 'Hauteur extérieure d’une coque de contrôle compact.', scope: 'Fondation commune des primitives compactes ; ne décrit ni une ligne de contenu ni une surface passive.', status: 'stable',
+    sourceName: 'Géométrie compacte', sourceReference: 'tokens/theme.css · Design System § 3.B', properties: [{ label: 'Hauteur extérieure', dark: '28 px' }, { label: 'Portée', dark: 'DcCompactControl, DcSegmentedChoice, DcCompactLabeledNumber, DcField text / number dense, DcAction icon dense et DcAction text compact coloré' }, { label: 'Compatibilité', dark: '--dc-field-number-dense-height reste un alias de compatibilité, sans valeur physique propre' }],
+  },
+  {
     id: 'radius-liquid', category: 'Rayons et bordures', name: 'Rayon Liquid structurel', token: '--dc-radius-liquid', dark: '18 px', light: '18 px', role: 'Grand panneau structurel et overlay Liquid.', scope: 'Générique Liquid réutilisable', status: 'stable',
     sourceName: 'Échelle géométrique', sourceReference: 'tokens/theme.css · Design System § 2', properties: [{ label: 'Rayon', dark: '18 px' }, { label: 'Matière du specimen', state: 'not-applicable' }], specimen: { kind: 'radius' },
   },

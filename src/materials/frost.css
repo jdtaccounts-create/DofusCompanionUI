@@ -112,10 +112,10 @@
 /* DcAction icon dense : une action ponctuelle de grille partage la densité
    des champs, mais conserve tous les états et le glyph du contrat action. */
 .dc-frost-action--dense:not(.frost-action) {
-  width: var(--dc-field-number-dense-height);
-  min-width: var(--dc-field-number-dense-height);
-  height: var(--dc-field-number-dense-height);
-  min-height: var(--dc-field-number-dense-height);
+  width: var(--dc-control-compact-height);
+  min-width: var(--dc-control-compact-height);
+  height: var(--dc-control-compact-height);
+  min-height: var(--dc-control-compact-height);
   border-radius: var(--dc-radius-compact);
 }
 
@@ -131,6 +131,41 @@
   padding-inline: var(--dc-action-text-padding-inline);
   font: var(--dc-type-label);
   white-space: nowrap;
+}
+
+/* DcAction peut composer DcColoredFrost sans recopier sa matière : ce pont ne
+   possède que la géométrie et la typographie d'une action texte compacte.
+   La base opaque, le radial, le liseré, l'ombre, Danger et ses états restent
+   entièrement la responsabilité de DcColoredFrost. */
+.dc-frost-colored-action.dc-frost-action--text:not(.frost-action) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  /* Le contenu peut avancer sur une sous-fraction ; la coque bordée est
+     quantifiée par la composition générique, jamais par l'hôte métier. */
+  inline-size: calc-size(max-content, round(up, size, 1px));
+  gap: var(--dc-action-text-gap);
+  padding-inline: var(--dc-action-text-padding-inline);
+  color: var(--dc-text);
+  font: var(--dc-type-content);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dc-frost-colored-action.dc-frost-action--text.dc-frost-action--dense:not(.frost-action) {
+  height: var(--dc-control-compact-height);
+  min-height: var(--dc-control-compact-height);
+}
+
+.dc-frost-colored-action.dc-frost-action--text.dc-frost-colored--danger:not(.frost-action) {
+  color: var(--dc-danger);
+}
+
+.dc-frost-colored-action.dc-frost-action--text:not(.frost-action) > .q-icon {
+  flex: 0 0 var(--dc-action-text-icon-size);
+  color: inherit;
 }
 
 /* Le q-btn conserve son DOM et son comportement Quasar. Sa boîte interne est
@@ -267,8 +302,8 @@ input.dc-frost-field--search:focus {
    intégralement la responsabilité de la composition hôte. */
 input.dc-frost-field--text {
   box-sizing: border-box;
-  height: var(--dc-field-number-dense-height);
-  min-height: var(--dc-field-number-dense-height);
+  height: var(--dc-control-compact-height);
+  min-height: var(--dc-control-compact-height);
   padding-inline: var(--dc-space-content);
   border: var(--dc-material-border-width) solid var(--dc-frost-rim);
   border-radius: var(--dc-radius-compact);
@@ -294,7 +329,7 @@ input.dc-frost-field--text::placeholder {
   box-sizing: border-box;
   display: grid;
   grid-template-columns: repeat(var(--dc-segmented-choice-option-count), minmax(0, 1fr));
-  height: var(--dc-field-number-dense-height);
+  height: var(--dc-control-compact-height);
   min-width: 0;
   border: var(--dc-material-border-width) solid color-mix(in srgb, var(--dc-frost-colored-accent) var(--dc-frost-colored-asserted-rim-accent-weight), var(--dc-frost-colored-asserted-rim-neutral));
   border-radius: var(--dc-radius-compact);
@@ -344,7 +379,7 @@ input.dc-frost-field--text::placeholder {
   box-sizing: border-box;
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--dc-field-number-dense-capacity-3-width);
-  height: var(--dc-field-number-dense-height);
+  height: var(--dc-control-compact-height);
   min-width: 0;
   border: var(--dc-material-border-width) solid var(--dc-frost-rim);
   border-radius: var(--dc-radius-compact);
@@ -402,8 +437,8 @@ input.dc-frost-field--number-dense {
   box-sizing: border-box;
   width: var(--dc-field-number-dense-capacity-3-width);
   min-width: var(--dc-field-number-dense-capacity-3-width);
-  height: var(--dc-field-number-dense-height);
-  min-height: var(--dc-field-number-dense-height);
+  height: var(--dc-control-compact-height);
+  min-height: var(--dc-control-compact-height);
   padding: 0 var(--dc-field-number-dense-padding-inline);
   border: var(--dc-material-border-width) solid var(--dc-frost-rim);
   border-radius: var(--dc-radius-compact);
@@ -479,7 +514,7 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
 }
 
 .dc-frost-compact-control:not(.frost-control) {
-  min-height: 28px;
+  min-height: var(--dc-control-compact-height);
   border-radius: var(--dc-radius-compact);
 }
 
@@ -487,8 +522,8 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
    que le pigment de niveau ; `aria-pressed` est la sélection neutre commune. */
 .dc-frost-compact-button:not(.frost-control) {
   box-sizing: border-box;
-  height: 28px;
-  min-height: 28px;
+  height: var(--dc-control-compact-height);
+  min-height: var(--dc-control-compact-height);
   border: var(--dc-material-border-width) solid var(--dc-frost-rim);
   border-radius: var(--dc-radius-compact);
   color: var(--dc-text-muted);

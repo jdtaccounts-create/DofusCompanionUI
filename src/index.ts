@@ -4,7 +4,7 @@ export { LiquidGlassRenderer, MAX_DEVICE_PIXEL_RATIO, MAX_LIGHT_EMITTERS, MAX_LI
 export { FRAGMENT_SHADER_SOURCE, LIQUID_SHADER_REFERENCE_HASHES, OVERLAY_FRAGMENT_SHADER_SOURCE, VERTEX_SHADER_SOURCE } from './liquid/shaders'
 export { default as DcAction } from './primitives/DcAction.vue'
 export { ensureDcFocusModality } from './primitives/focusModality'
-export { DC_ACTION_CLASS, DC_ACTION_DENSE_CLASS, DC_ACTION_DESTRUCTIVE_CLASS, DC_ACTION_ICON_CLASS, DC_ACTION_TEXT_CLASS } from './primitives/actionContract'
+export { DC_ACTION_CLASS, DC_ACTION_COLORED_CLASS, DC_ACTION_DENSE_CLASS, DC_ACTION_DESTRUCTIVE_CLASS, DC_ACTION_ICON_CLASS, DC_ACTION_TEXT_CLASS } from './primitives/actionContract'
 export { DC_DENSE_DATA_BUDGET_CLASS, DC_DENSE_DATA_FOOTER_LABEL_CLASS, DC_DENSE_DATA_HEADING_CLASS, DC_DENSE_DATA_LABEL_CLASS, DC_DENSE_DATA_VALUE_CLASS } from './compositions/denseDataContract'
 export { default as DcColoredFrost } from './primitives/DcColoredFrost.vue'
 export { default as DcCompactControl } from './primitives/DcCompactControl.vue'

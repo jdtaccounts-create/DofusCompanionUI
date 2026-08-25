@@ -771,6 +771,36 @@ function returnToComponent() {
                 >
               </div></template
             ></CatalogComponentCard
+          ><CatalogComponentCard
+            :id="`component-action-text-compact-colored-${theme.id}`"
+            component-id="frost-action"
+            contract-id="actionTextCompactColored"
+            name="DcAction text compacte Danger"
+            :theme-id="theme.id"
+            @foundation-navigate="navigateFoundation"
+            ><div class="catalog-live-inline">
+              <DcAction variant="text" density="dense" material="colored" semantic-state="danger" aria-label="Voir les problèmes"
+                ><span class="material-icons">error_outline</span
+                ><span>Conditions (1)</span></DcAction
+              ><span>État visuel Danger, action informative non destructive.</span>
+            </div>
+            <template #states
+              ><div class="catalog-state-grid">
+                <span>Repos / hover</span
+                ><DcAction variant="text" density="dense" material="colored" semantic-state="danger" aria-label="Conditions"
+                  ><span class="material-icons">error_outline</span
+                  ><span>Conditions (1)</span></DcAction
+                ><span>Pressed</span
+                ><DcAction variant="text" density="dense" material="colored" semantic-state="danger" class="dc-frost-colored--pressed" aria-label="Pressed"
+                  ><span class="material-icons">error_outline</span
+                  ><span>Conditions (1)</span></DcAction
+                ><span>Focus clavier</span
+                ><DcAction variant="text" density="dense" material="colored" semantic-state="danger" aria-label="Focus clavier"
+                  ><span class="material-icons">error_outline</span
+                  ><span>Conditions (1)</span></DcAction
+                >
+              </div></template
+            ></CatalogComponentCard
           >
         </div>
       </section>
@@ -1513,13 +1543,13 @@ function returnToComponent() {
   column-gap: 4px;
 }
 .catalog-dense-data-grid-heading {
-  height: var(--dc-field-number-dense-height);
+  height: var(--dc-control-compact-height);
 }
 .catalog-dense-data-grid-heading > span:not(:first-child) {
   text-align: center;
 }
 .catalog-dense-data-row {
-  height: var(--dc-field-number-dense-height);
+  height: var(--dc-control-compact-height);
 }
 .catalog-dense-data-row > strong,
 .catalog-dense-data-grid-footer > strong {
@@ -1527,7 +1557,7 @@ function returnToComponent() {
   white-space: nowrap;
 }
 .catalog-dense-data-grid-footer {
-  height: var(--dc-field-number-dense-height);
+  height: var(--dc-control-compact-height);
 }
 .catalog-dense-data-specimen {
   padding: var(--dc-space-content);

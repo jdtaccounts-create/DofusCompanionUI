@@ -162,6 +162,14 @@ menus, modales et états sémantiques.
 - Rayon `14 px` pour une surface normale ; `10 px` pour un contrôle compact ;
   `20 px` maximum pour un grand dialogue. Ces tailles sont géométriques, pas
   des variantes de matière.
+- **Hauteur de contrôle compact — CANONIQUE / STABLE :**
+  `--dc-control-compact-height: 28px` décrit exclusivement la hauteur
+  extérieure d'une coque de contrôle compacte. `DcCompactControl`,
+  `DcSegmentedChoice`, `DcCompactLabeledNumber`, `DcField text`, `DcField
+  number dense` et `DcAction icon dense` la consomment réellement. Le token
+  historique `--dc-field-number-dense-height` demeure un alias de
+  compatibilité vers cette fondation ; il ne porte plus de valeur physique ni
+  de sémantique partagée propre.
 - Une seule bordure réelle de `1 px`, sans second liseré interne.
 - **Invariant de contour (obligatoire) :** la bordure CSS est l'unique pixel
   matériel de Frost. Aucun `inset box-shadow`, highlight supérieur, `outline`
@@ -263,6 +271,14 @@ menus, modales et états sémantiques.
   conserve à la place `--dc-frost-rim`. Aucun `box-shadow` coloré, glow ou halo
   CSS extérieur ne complète cette matière : la seule élévation reste l'ombre
   Frost neutre héritée. Toute lumière extérieure appartient au renderer partagé.
+
+  **Géométrie du radial mono — CANONIQUE :** sa boîte physique reste fixe à
+  `118 × 118 px` au repos. Elle ne s'étire jamais automatiquement sur la
+  largeur d'une surface : sur une coque proche du carré, la coloration paraît
+  relativement homogène ; sur une capsule longue, le foyer demeure localisé,
+  son intensité décroît vers les extrémités et celles-ci conservent le pigment
+  opaque coloré. Aucun `background-size: 100%`, gradient étiré ou correctif
+  local ne peut modifier ce comportement.
 
   L'intensification visuelle historique était déclenchée par le hover du slot
   legacy. Le contrat conserve son radial `124px 124px`, accent à `36 %` en
@@ -394,7 +410,8 @@ menus, modales et états sémantiques.
   ses états et sa physique. `icon` fait exactement `34 × 34 px` ; son glyph
   interne canonique fait exactement `20 × 20 px`. `text` neutre conserve la
   hauteur `34 px` et le rayon `14 px`, prend une largeur au contenu, un texte
-  `Label UI` (`14 px / 800 / 1`), une icône `20 × 20 px` lorsqu'elle est présente, un padding
+  `Label UI` (`14 px / 800 / 1`), une icône `20 × 20 px` lorsqu'elle est présente via
+  `--dc-action-text-icon-size` (alias sémantique de `--dc-action-icon-size`), un padding
   horizontal intrinsèque `8 px` — propre à `DcAction text`, pas un inset de panneau — et un gap icône/libellé `8 px`. L'ancienne valeur
   `16 × 16 px` est retirée : aucun sous-rôle ne justifie un
   override local. L'adaptateur Quasar impose cette dimension, indépendamment de la police
@@ -435,13 +452,27 @@ menus, modales et états sémantiques.
   à une grille dense conserve intégralement le contrat `DcAction icon`
   (glyph `20 × 20 px`, matériau, liseré, ombre `0 3px 8px`, focus, pressed,
   disabled, transition, absence de ripple et de cursor light), mais sa coque
-  fait `28 × 28 px` avec le rayon compact `10 px`. Sa densité ne crée ni un
+  fait `28 × 28 px` via `--dc-control-compact-height`, avec le rayon compact
+  `10 px`. Sa densité ne crée ni un
   second matériau ni un rôle de contrôle persistant. Dans une grille, elle
   suit l'alignement sémantique de sa colonne (`start`, `end` ou `center`) et
   conserve sa largeur intrinsèque, sans marge compensatoire.
-  Seule l'action libellée **neutre** est stabilisée ici. Les actions texte
-  primary, destructives, de menu, CTA Liquid, d'item `104 × 30` et de
-  navigation restent legacy ou différées jusqu'à leur contrat dédié.
+  **Action texte compacte colorée — CANONIQUE / STABLE :** cette composition
+  générique de `DcAction` délègue intégralement sa matière à
+  `DcColoredFrost` : base opaque colorée, radial mono fixe, liseré, ombre,
+  pressed et focus ne sont jamais réécrits par l'action. Elle emploie la
+  hauteur compacte `28 px`, le rayon compact `10 px`, une largeur intrinsèque
+  arrondie au pixel CSS entier, **Contenu UI** (`12 px / 700 / 1`), le padding
+  horizontal canonique d'action texte `8 px`, le gap fonctionnel `8 px` et
+  une boîte de glyph `20 × 20 px`. Son état visuel `Danger` colore le premier
+  plan avec `--dc-danger` et décrit une alerte informative ; il ne porte pas
+  la sémantique destructive. Danger conserve son radial unique, suspend toute
+  émission et, au pressed, intensifie seulement ce radial selon le contrat
+  Frost coloré ; au focus-visible, le seul liseré devient Focus. Aucun glow,
+  ripple ou cursor light ne s'ajoute. Aucun état disabled n'est requis par
+  l'occurrence couverte actuelle ; les actions texte primary, destructives,
+  de menu, CTA Liquid, d'item `104 × 30` et de navigation restent legacy ou
+  différées jusqu'à leur contrat dédié.
 - **DcField — Search stable** : référence : recherche de la Bibliothèque
   BuildPlanner. Hauteur
   `40 px`, rayon `14 px`, bord Frost unique, pigment résolu de premier niveau,
@@ -458,7 +489,8 @@ menus, modales et états sémantiques.
   le DOM de `q-input`, ses slots prepend/append et son clear : il projette
   seulement ce contrat sur `.q-field__control`. Aucun état disabled spécifique
   n'est stabilisé, car la référence actuelle n'en définit pas.
-- **DcField — Text, CANONIQUE / STABLE :** champ texte natif de `28 px`,
+- **DcField — Text, CANONIQUE / STABLE :** champ texte natif de `28 px` via
+  la fondation de hauteur compacte,
   rayon compact `10 px`, pigment Frost de premier niveau, liseré physique
   unique et aucune ombre, cursor light ou radial. Texte et placeholder
   consomment **Contenu UI** avec respectivement Texte principal et Texte
@@ -468,7 +500,7 @@ menus, modales et états sémantiques.
   maxlength et snap de géométrie relèvent exclusivement de l'hôte qui la
   compose. Aucun état disabled n'est stabilisé faute de référence réelle.
 - **DcField — Number dense, capacité 3 — CANONIQUE / STABLE :** champ natif
-  `28 px` de haut, largeur extérieure fixe `48 px`, rayon compact `10 px`,
+  `28 px` de haut via la fondation de hauteur compacte, largeur extérieure fixe `48 px`, rayon compact `10 px`,
   pigment Frost de premier niveau, liseré unique `1 px`, sans ombre ni cursor
   light. Sa valeur utilise Contenu UI (`Roboto / 12 px / 700 / 1`) et les
   chiffres tabulaires ; elle est centrée horizontalement, le centrage vertical
@@ -489,7 +521,7 @@ menus, modales et états sémantiques.
   occurrence réelle et validation humaine.
 - **DcSegmentedChoice — CANONIQUE / STABLE :** choix exclusif générique de
   `N` options dont une, et une seule, reste sélectionnée. La coque fait
-  `28 px` de haut, rayon `10 px`, avec un bord physique externe unique,
+  `28 px` de haut via la fondation de hauteur compacte, rayon `10 px`, avec un bord physique externe unique,
   Frost base et l'élévation Frost neutre `0 4px 11px`. Sa largeur appartient
   à l'hôte ; les pistes internes sont égales. L'hôte fournit seulement les
   valeurs, libellés et couleurs d'accent déjà résolues. L'option selected
@@ -502,7 +534,8 @@ menus, modales et états sémantiques.
   light, glow CSS ou émission Liquid n'est autorisée. La primitive ne connaît
   aucun vocabulaire métier ni aucune identité de couleur.
 - **DcCompactLabeledNumber — CANONIQUE / STABLE :** contrôle numérique
-  compact `[label | valeur éditable]` dans une seule surface Frost de `28 px`,
+  compact `[label | valeur éditable]` dans une seule surface Frost de `28 px`
+  via la fondation de hauteur compacte,
   rayon `10 px`, liseré unique, sans ombre, radial, cursor light, séparateur
   vertical ou coque interne. Le libellé consomme Contenu UI + Texte secondaire;
   la valeur Contenu UI + Texte principal + chiffres tabulaires. La largeur
@@ -513,8 +546,9 @@ menus, modales et états sémantiques.
 - **Formats historiques non stabilisés** : les nombres non bornés et les
   champs décimaux restent hors contrat. Base/Parcho conservent leurs
   micro-labels et leur compteur dans leur chantier propre.
-- **DcCompactControl — profondeur, sélection et typographie stables** : tout
-  libellé textuel consomme `Contenu UI` (`Roboto / 12 px / 700 / 1`) depuis le
+- **DcCompactControl — profondeur, sélection et typographie stables** : sa
+  coque consomme la fondation de hauteur compacte `28 px`. Tout libellé
+  textuel consomme `Contenu UI` (`Roboto / 12 px / 700 / 1`) depuis le
   contrat commun ; les glyphs et images gardent leur pipeline propre. `depth="base"`
   emploie le pigment résolu du premier niveau ; `depth="stacked"`, uniquement
   dans un Frost Compact Rack, emploie celui du second niveau sans toucher au
@@ -787,7 +821,7 @@ menus, modales et états sémantiques.
 | **Choix de genre BuildPlanner** | Frost segmenté | **COVERED par `DcSegmentedChoice`.** L'hôte compose la largeur métier `130 px` et mappe seulement ses deux valeurs métier vers les accents résolus cyan `rgb(26 184 255)` et rose `rgb(255 61 186)`. La primitive générique porte le choix exclusif, la coque `28 px`, le rim asserted de l'accent actif, le segment interne Frost coloré et le focus ; elle ne connaît ni genre, ni personnage, ni couleur métier. **Aucune émission, aucun `data-frost-surface`, aucun glow cursor.** |
 | **Cartes / panneaux de panoplie** | Frost coloré | **RÉFÉRENCE DE CHANTIER / EXPERIMENTAL / À REVALIDER.** Leur matériau et leur composition restent hors migration. Les **Item Slots d'équipement** associés à une panoplie sont distincts : ils sont `COVERED` par `frost-colored`, avec `tinted` sans palier actif et `asserted` dès qu'un palier est réellement actif. La couleur est toujours résolue par l'hôte ; la représentation matérielle Over/Exo FM reste différée. |
 | **Équipement avec condition non satisfaite** | Frost coloré | **STABLE / CANONIQUE pour les Item Slots COVERED.** L'hôte dérive la présence par slot depuis l'unique collection `conditionIssues`, puis applique le seul état générique `semanticState="danger"`. Danger masque temporairement toute identité accentuée : tous les profils, y compris le preset, reçoivent un seul radial et liseré Danger, sans émission ; fond Frost, ombre neutre, image et géométrie restent ceux du slot. Cette exception ne redéfinit ni les calculs de conditions, ni les cartes/panneaux de panoplie. |
-| **Bouton et dialogue « Problèmes de conditions »** | Frost legacy | **LEGACY / FUTURE PASSE DA.** Ils consomment la même collection de détails de conditions, mais leur géométrie, matériau, typographie, tooltip et contenu ne sont pas migrés par l'état Danger. Seul leur X déjà couvert conserve `DcAction icon`. |
+| **Trigger « Conditions (n) »** | Frost coloré | **COVERED par `DcAction` texte compacte colorée.** La variante générique compose `DcColoredFrost` avec `material="colored"`, `semanticState="danger"`, `density="dense"` et `variant="text"` : hauteur compacte `28 px`, rayon `10 px`, Contenu UI, padding/gap d'action texte et glyph `20 px`, sans identité métier dans le package. Danger décrit un état visuel d'alerte informative, non une action destructive. BuildPlanner garde l'unique collection `conditionIssues`, le compteur par source invalide, le libellé, l'icône, le placement dans la ligne des classes et l'ouverture du dialogue. Le dialogue « Problèmes de conditions » reste **LEGACY / FUTURE PASSE DA** ; seul son X déjà couvert conserve `DcAction icon`. |
 | **Item Slot d'équipement hors panoplie** | Frost neutre | **COVERED.** Au repos, il consomme le Frost neutre canonique, sans code couleur décoratif lié à un Over/Exo FM et sans hover visuel. Son pressed suit le contrat Item Slot lorsque l'occurrence est pressable ; `semanticState="danger"` peut temporairement prendre priorité si ses conditions sont invalides. Un Over ou un Exo de forgemagie ne modifie pas le matériau du Slot ; leur future représentation visuelle est **DEFERRED**. Les paramètres historiques rejetés (`saturate(1.42) brightness(1.14) contrast(1.06)`, radial, halo) sont conservés uniquement comme traçabilité et ne constituent ni une recette actuelle ni un backlog Slot. Les **cartes d'items hors panoplie** restent, elles, hors couverture. |
 | **Dofus, trophées et prysmaradites équipés** | Frost coloré | **COVERED.** Leur intégration consomme `DcColoredFrost` au rayon compact avec `accentLevel="asserted"`. La couleur dominante reste résolue par l'hôte depuis leur propre icône, jamais par le package commun. Le hover est stable ; le pressed est opt-in et conserve le liseré accentué et l'émission. |
 | **Objet légendaire** | Frost coloré | **COVERED.** L'hôte associe la palette fixe cyan/blanc/rose au profil générique `preset-gradient` et au niveau générique `asserted`, sans extraction depuis l'icône. Ses trois radials et son liseré conique mono-arête sont intégrés sans glow CSS extérieur ; le dégradé diagonal de nom reste hors de la primitive. |
@@ -1097,6 +1131,13 @@ traiter isolément avant la passe dédiée.
    la refonte minutieuse : la zone qui sert de référence doit d'abord être
    retravaillée et validée. Ce chantier reste un checkpoint obligatoire avant
    la conformité finale de BuildPlanner.
+7. **Raffinements optiques Frost communs.** Reflet spéculaire, brillance de
+   verre arrondi, réponse à une source lumineuse, Fresnel/highlights de
+   courbure et émission plus physiquement crédible sont **RECHERCHE /
+   DEFERRED**. Ils devront être étudiés sur plusieurs applications et formes ;
+   ils ne justifient aujourd'hui aucune recette locale sur Conditions, les
+   Slots ou les Exos. Danger continue de suspendre l'émission selon son contrat
+   stable actuel.
 
 ### Densité des groupes de tags
 

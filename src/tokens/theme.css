@@ -45,9 +45,13 @@
   --dc-frost-overlay-opacity: .90;
   /* Contrat canonique commun à tous les DcAction icon. */
   --dc-action-icon-size: 20px;
-  /* DcField number dense : seule la capacité 3 est stabilisée aujourd'hui.
-     Le padding appartient au champ, pas à l'échelle d'espacement générale. */
-  --dc-field-number-dense-height: 28px;
+  /* Hauteur extérieure commune des contrôles compacts. Elle décrit la coque
+     de 28 px, indépendamment de la primitive qui la consomme. */
+  --dc-control-compact-height: 28px;
+  /* Alias de compatibilité DcField number dense : seule la capacité 3 est
+     stabilisée aujourd'hui. Le padding appartient au champ, pas à l'échelle
+     d'espacement générale. */
+  --dc-field-number-dense-height: var(--dc-control-compact-height);
   --dc-field-number-dense-capacity-3-width: 48px;
   --dc-field-number-dense-padding-inline: 8px;
   /* DcAction texte neutre : son padding intrinsèque est spécifique à cette

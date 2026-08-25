@@ -58,7 +58,7 @@ const RUNTIME_TARGET_BY_COMPONENT = {
   'liquid-overlay': { selector: '.dc-liquid-overlay', implementation: 'primitives/DcLiquidOverlay.vue + liquid renderer adapter' },
   'frost-panel': { selector: '.dc-frost-panel:not(.frost-subpanel)', implementation: 'materials/frost.css + primitives/DcFrostPanel.vue' },
   'frost-overlay': { selector: '.dc-frost-panel.dc-frost-overlay:not(.frost-overlay)', implementation: 'materials/frost.css + primitives/DcFrostOverlay.vue' },
-  'frost-action': { selector: '.dc-frost-action:not(.frost-action)', implementation: 'materials/frost.css + primitives/DcAction.vue + Quasar adapter' },
+  'frost-action': { selector: '.dc-frost-action:not(.frost-action), .dc-frost-colored-action.dc-frost-action--text:not(.frost-action)', implementation: 'materials/frost.css + primitives/DcAction.vue + DcColoredFrost.vue + Quasar adapter' },
   'frost-field': { selector: '.dc-frost-field--search, .dc-frost-field--text, .dc-frost-field--number-dense', implementation: 'materials/frost.css + primitives/DcField.vue + Quasar adapter' },
   'segmented-choice': { selector: '.dc-segmented-choice', implementation: 'materials/frost.css + primitives/DcSegmentedChoice.vue' },
   'compact-labeled-number': { selector: '.dc-compact-labeled-number', implementation: 'materials/frost.css + primitives/DcCompactLabeledNumber.vue' },
