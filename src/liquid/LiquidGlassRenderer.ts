@@ -1,9 +1,11 @@
-import type { LiquidLightEmitter, LiquidScene, LiquidSceneAdapter, LiquidSurface } from './contracts'
+import type { LiquidLightEmitter, LiquidOccluder, LiquidScene, LiquidSceneAdapter, LiquidSurface } from './contracts'
 import { FRAGMENT_SHADER_SOURCE, OVERLAY_FRAGMENT_SHADER_SOURCE, VERTEX_SHADER_SOURCE } from './shaders'
 
 /** Invariants historiques du shader : ne pas augmenter sans mesure. */
 export const MAX_LIQUID_LENSES = 6
 export const MAX_LIGHT_EMITTERS = 22
+/** Limite propre aux masques physiques ; elle ne modifie pas la limite historique des émetteurs. */
+export const MAX_LIQUID_OCCLUDERS = 22
 export const MAX_DEVICE_PIXEL_RATIO = 2
 
 export function liquidDevicePixelRatio(value = devicePixelRatio || 1) {
@@ -32,7 +34,7 @@ export function packLiquidEmitters(emitters: LiquidLightEmitter[], ratio: number
   const colors = new Float32Array(MAX_LIGHT_EMITTERS * 4)
   visible.forEach((emitter, index) => {
     const offset = index * 4
-    params.set([emitter.cornerRadius * ratio, 0, emitter.radius * ratio, emitter.strength], offset)
+    params.set([emitter.cornerRadius * ratio, emitter.depth, emitter.radius * ratio, emitter.strength], offset)
     bounds.set([
       emitter.rect.x * ratio,
       (viewportHeight - emitter.rect.y - emitter.rect.height) * ratio,
@@ -42,6 +44,41 @@ export function packLiquidEmitters(emitters: LiquidLightEmitter[], ratio: number
     colors.set([...emitter.color, 1], offset)
   })
   return { visible, params, bounds, colors }
+}
+
+export function packLiquidOccluders(occluders: LiquidOccluder[], ratio: number, viewportHeight: number) {
+  const visible = occluders.slice(0, MAX_LIQUID_OCCLUDERS)
+  const params = new Float32Array(MAX_LIQUID_OCCLUDERS * 4)
+  const bounds = new Float32Array(MAX_LIQUID_OCCLUDERS * 4)
+  visible.forEach((occluder, index) => {
+    const offset = index * 4
+    params.set([occluder.radius * ratio, occluder.depth, occluder.transmission, 0], offset)
+    bounds.set([
+      occluder.rect.x * ratio,
+      (viewportHeight - occluder.rect.y - occluder.rect.height) * ratio,
+      occluder.rect.width * ratio,
+      occluder.rect.height * ratio,
+    ], offset)
+  })
+  return { visible, params, bounds }
+}
+
+/**
+ * Une surface Overlay appartient à un seul plan de composition. Ce découpage
+ * protège les overlays bas contre toute montée de plan d'un menu contextuel.
+ */
+export function partitionLiquidOverlaySurfaces(surfaces: LiquidSurface[]) {
+  const base: LiquidSurface[] = []
+  const contextual: LiquidSurface[] = []
+  const seen = new Set<string>()
+
+  surfaces.forEach((surface) => {
+    if (seen.has(surface.id)) throw new Error(`Surface Liquid Overlay dupliquée entre les passes : ${surface.id}`)
+    seen.add(surface.id)
+    ;(surface.overlayPlane === 'contextual' ? contextual : base).push(surface)
+  })
+
+  return { base, contextual }
 }
 
 function compile(context: WebGL2RenderingContext, type: number, source: string) {
@@ -64,6 +101,7 @@ export function compileLiquidProgram(context: WebGL2RenderingContext, source: st
     'u_resolution', 'u_cursor', 'u_cursorActive', 'u_lightTheme', 'u_time',
     'u_lenses[0]', 'u_lensRadii[0]', 'u_lensCount', 'u_lensExteriorRims[0]',
     'u_emitters[0]', 'u_emitterBounds[0]', 'u_emitterColors[0]', 'u_emitterCount',
+    'u_occluders[0]', 'u_occluderBounds[0]', 'u_occluderCount', 'u_receiverDepth',
   ].forEach((name) => {
     const location = context.getUniformLocation(nextProgram, name)
     if (!location) throw new Error(`Uniforme WebGL introuvable : ${name}`)
@@ -82,8 +120,16 @@ export function compileLiquidProgram(context: WebGL2RenderingContext, source: st
 export interface LiquidGlassRendererOptions {
   canvas: HTMLCanvasElement
   overlayCanvas: HTMLCanvasElement
+  contextualOverlayCanvas?: HTMLCanvasElement
   orb: HTMLElement
   adapter: LiquidSceneAdapter
+}
+
+interface LiquidOverlayPass {
+  canvas: HTMLCanvasElement
+  gl: WebGL2RenderingContext
+  program: WebGLProgram
+  uniforms: Record<string, WebGLUniformLocation>
 }
 
 /**
@@ -93,6 +139,7 @@ export interface LiquidGlassRendererOptions {
 export class LiquidGlassRenderer {
   private readonly canvas: HTMLCanvasElement
   private readonly overlayCanvas: HTMLCanvasElement
+  private readonly contextualOverlayCanvas: HTMLCanvasElement | null
   private readonly orb: HTMLElement
   private readonly adapter: LiquidSceneAdapter
   private frame = 0
@@ -106,9 +153,8 @@ export class LiquidGlassRenderer {
   private gl: WebGL2RenderingContext | null = null
   private program: WebGLProgram | null = null
   private uniforms: Record<string, WebGLUniformLocation> = {}
-  private overlayGl: WebGL2RenderingContext | null = null
-  private overlayProgram: WebGLProgram | null = null
-  private overlayUniforms: Record<string, WebGLUniformLocation> = {}
+  private overlayPass: LiquidOverlayPass | null = null
+  private contextualOverlayPass: LiquidOverlayPass | null = null
   private scene: LiquidScene | null = null
   private cursor: [number, number] = [0, 0]
   private cursorActive = 0
@@ -119,6 +165,7 @@ export class LiquidGlassRenderer {
   constructor(options: LiquidGlassRendererOptions) {
     this.canvas = options.canvas
     this.overlayCanvas = options.overlayCanvas
+    this.contextualOverlayCanvas = options.contextualOverlayCanvas || null
     this.orb = options.orb
     this.adapter = options.adapter
   }
@@ -132,17 +179,10 @@ export class LiquidGlassRenderer {
     this.program = primaryRenderer.program
     this.uniforms = primaryRenderer.uniforms
 
-    this.overlayGl = this.overlayCanvas.getContext('webgl2', {
-      antialias: true,
-      alpha: true,
-      premultipliedAlpha: false,
-    }) || null
-    if (this.overlayGl) {
-      const overlayRenderer = compileLiquidProgram(this.overlayGl, OVERLAY_FRAGMENT_SHADER_SOURCE)
-      this.overlayProgram = overlayRenderer.program
-      this.overlayUniforms = overlayRenderer.uniforms
-      this.overlayGl.clearColor(0, 0, 0, 0)
-    }
+    this.overlayPass = this.createOverlayPass(this.overlayCanvas)
+    this.contextualOverlayPass = this.contextualOverlayCanvas
+      ? this.createOverlayPass(this.contextualOverlayCanvas)
+      : null
 
     this.unsubscribeAdapter = this.adapter.observe({
       invalidate: this.invalidateSurfaceMetrics,
@@ -235,7 +275,9 @@ export class LiquidGlassRenderer {
     const scene = this.scene
     if (!scene) return
     const structural = packLiquidSurfaces(scene.structuralSurfaces, ratio, innerHeight)
+    const overlaySurfaces = this.adapter.measureOverlaySurfaces()
     const emitters = packLiquidEmitters(scene.emitters, ratio, innerHeight)
+    const occluders = packLiquidOccluders(scene.occluders, ratio, innerHeight)
     this.gl.useProgram(this.program)
     this.gl.uniform2f(this.uniforms.u_resolution, width, height)
     this.gl.uniform2f(this.uniforms.u_cursor, this.cursor[0] * ratio, (innerHeight - this.cursor[1]) * ratio)
@@ -256,42 +298,90 @@ export class LiquidGlassRenderer {
     this.gl.uniform4fv(this.uniforms['u_emitterBounds[0]'], emitters.bounds)
     this.gl.uniform4fv(this.uniforms['u_emitterColors[0]'], emitters.colors)
     this.gl.uniform1i(this.uniforms.u_emitterCount, emitters.visible.length)
+    this.gl.uniform4fv(this.uniforms['u_occluders[0]'], occluders.params)
+    this.gl.uniform4fv(this.uniforms['u_occluderBounds[0]'], occluders.bounds)
+    this.gl.uniform1i(this.uniforms.u_occluderCount, occluders.visible.length)
+    this.gl.uniform1f(this.uniforms.u_receiverDepth, 0)
     this.gl.drawArrays(this.gl.TRIANGLES, 0, 3)
-    this.renderOverlay(width, height, ratio, emitters)
+    this.renderOverlays(width, height, ratio, emitters, occluders, overlaySurfaces)
   }
 
-  private renderOverlay(width: number, height: number, ratio: number, emitters: ReturnType<typeof packLiquidEmitters>) {
-    if (!this.overlayGl || !this.overlayProgram) return
-    if (this.overlayCanvas.width !== width || this.overlayCanvas.height !== height) {
-      this.overlayCanvas.width = width
-      this.overlayCanvas.height = height
-      this.overlayCanvas.style.width = `${innerWidth}px`
-      this.overlayCanvas.style.height = `${innerHeight}px`
-      this.overlayGl.viewport(0, 0, width, height)
+  private createOverlayPass(canvas: HTMLCanvasElement): LiquidOverlayPass | null {
+    const gl = canvas.getContext('webgl2', {
+      antialias: true,
+      alpha: true,
+      premultipliedAlpha: false,
+    }) || null
+    if (!gl) return null
+    const renderer = compileLiquidProgram(gl, OVERLAY_FRAGMENT_SHADER_SOURCE)
+    gl.clearColor(0, 0, 0, 0)
+    return { canvas, gl, program: renderer.program, uniforms: renderer.uniforms }
+  }
+
+  private renderOverlays(
+    width: number,
+    height: number,
+    ratio: number,
+    emitters: ReturnType<typeof packLiquidEmitters>,
+    occluders: ReturnType<typeof packLiquidOccluders>,
+    surfaces: LiquidSurface[],
+  ) {
+    if (!this.contextualOverlayPass) {
+      this.renderOverlayPass(this.overlayPass, width, height, ratio, emitters, occluders, surfaces, 1)
+      return
     }
-    this.overlayGl.clearColor(0, 0, 0, 0)
-    this.overlayGl.clear(this.overlayGl.COLOR_BUFFER_BIT)
-    const overlays = packLiquidSurfaces(this.adapter.measureOverlaySurfaces(), ratio, innerHeight)
+
+    const planes = partitionLiquidOverlaySurfaces(surfaces)
+    this.renderOverlayPass(this.overlayPass, width, height, ratio, emitters, occluders, planes.base, 1)
+    this.renderOverlayPass(this.contextualOverlayPass, width, height, ratio, emitters, occluders, planes.contextual, 2)
+  }
+
+  private renderOverlayPass(
+    pass: LiquidOverlayPass | null,
+    width: number,
+    height: number,
+    ratio: number,
+    emitters: ReturnType<typeof packLiquidEmitters>,
+    occluders: ReturnType<typeof packLiquidOccluders>,
+    surfaces: LiquidSurface[],
+    receiverDepth: 0 | 1 | 2,
+  ) {
+    if (!pass) return
+    const { canvas, gl, program, uniforms } = pass
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width
+      canvas.height = height
+      canvas.style.width = `${innerWidth}px`
+      canvas.style.height = `${innerHeight}px`
+      gl.viewport(0, 0, width, height)
+    }
+    gl.clearColor(0, 0, 0, 0)
+    gl.clear(gl.COLOR_BUFFER_BIT)
+    const overlays = packLiquidSurfaces(surfaces, ratio, innerHeight)
     if (!overlays.visible.length) return
-    this.overlayGl.useProgram(this.overlayProgram)
-    this.overlayGl.uniform2f(this.overlayUniforms.u_resolution, width, height)
-    this.overlayGl.uniform2f(this.overlayUniforms.u_cursor, this.cursor[0] * ratio, (innerHeight - this.cursor[1]) * ratio)
-    this.overlayGl.uniform1f(this.overlayUniforms.u_cursorActive, this.cursorActive)
-    this.overlayGl.uniform1f(this.overlayUniforms.u_lightTheme, this.adapter.getTheme() === 'light' ? 1 : 0)
-    this.overlayGl.uniform1f(this.overlayUniforms.u_time, this.traceTimeSeconds)
+    gl.useProgram(program)
+    gl.uniform2f(uniforms.u_resolution, width, height)
+    gl.uniform2f(uniforms.u_cursor, this.cursor[0] * ratio, (innerHeight - this.cursor[1]) * ratio)
+    gl.uniform1f(uniforms.u_cursorActive, this.cursorActive)
+    gl.uniform1f(uniforms.u_lightTheme, this.adapter.getTheme() === 'light' ? 1 : 0)
+    gl.uniform1f(uniforms.u_time, this.traceTimeSeconds)
     const packed = new Float32Array(24)
     packed.set(overlays.bounds.slice(0, 24))
-    this.overlayGl.uniform4fv(this.overlayUniforms['u_lenses[0]'], packed)
+    gl.uniform4fv(uniforms['u_lenses[0]'], packed)
     const packedRadii = new Float32Array(6)
     packedRadii.set(overlays.radii.slice(0, 6))
-    this.overlayGl.uniform1fv(this.overlayUniforms['u_lensRadii[0]'], packedRadii)
-    this.overlayGl.uniform1i(this.overlayUniforms.u_lensCount, overlays.visible.length)
-    this.overlayGl.uniform1fv(this.overlayUniforms['u_lensExteriorRims[0]'], new Float32Array(6))
-    this.overlayGl.uniform4fv(this.overlayUniforms['u_emitters[0]'], emitters.params)
-    this.overlayGl.uniform4fv(this.overlayUniforms['u_emitterBounds[0]'], emitters.bounds)
-    this.overlayGl.uniform4fv(this.overlayUniforms['u_emitterColors[0]'], emitters.colors)
-    this.overlayGl.uniform1i(this.overlayUniforms.u_emitterCount, emitters.visible.length)
-    this.overlayGl.drawArrays(this.overlayGl.TRIANGLES, 0, 3)
+    gl.uniform1fv(uniforms['u_lensRadii[0]'], packedRadii)
+    gl.uniform1i(uniforms.u_lensCount, overlays.visible.length)
+    gl.uniform1fv(uniforms['u_lensExteriorRims[0]'], new Float32Array(6))
+    gl.uniform4fv(uniforms['u_emitters[0]'], emitters.params)
+    gl.uniform4fv(uniforms['u_emitterBounds[0]'], emitters.bounds)
+    gl.uniform4fv(uniforms['u_emitterColors[0]'], emitters.colors)
+    gl.uniform1i(uniforms.u_emitterCount, emitters.visible.length)
+    gl.uniform4fv(uniforms['u_occluders[0]'], occluders.params)
+    gl.uniform4fv(uniforms['u_occluderBounds[0]'], occluders.bounds)
+    gl.uniform1i(uniforms.u_occluderCount, occluders.visible.length)
+    gl.uniform1f(uniforms.u_receiverDepth, receiverDepth)
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
   }
 
   private shouldAnimateTrace() {

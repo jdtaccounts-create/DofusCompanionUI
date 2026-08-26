@@ -49,7 +49,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
 </script>
 
 <template>
-  <DcLiquidOverlay ref="overlay" v-bind="$attrs" class="dc-context-menu">
+  <DcLiquidOverlay ref="overlay" v-bind="$attrs" class="dc-context-menu" data-dc-overlay-plane="contextual">
     <slot />
   </DcLiquidOverlay>
 </template>

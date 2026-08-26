@@ -5,7 +5,7 @@ Output:
 # Dofus Apps — système de design commun
 
 > **Statut :** règle canonique active pour les nouvelles interfaces et les
-> migrations. Dernière mise à jour canonique : **25 août 2026**.
+> migrations. Dernière mise à jour canonique : **26 août 2026**.
 >
 > **Portée :** BuildPlanner, CraftPlanner, Almanax et QuestPlanner. Une app peut
 > avoir ses propres composants métier, jamais sa propre grammaire visuelle.
@@ -78,19 +78,37 @@ Frost.
 - Rayon nominal `18 px`. Le moteur rend la forme à partir d'un SDF partagé ;
   le contour, la réfraction, les hautes lumières et l'ombre partent de cette
   même géométrie.
-- Le compositeur emploie un canvas WebGL2 plein écran pour la scène structurelle
-  et, seulement lorsqu'un grand overlay Liquid Glass est ouvert, une **seconde
-  passe partagée** au premier plan. Cette passe ne contient que les lentilles
-  d'overlay et son alpha est nul hors de leur forme : elle ne réutilise jamais
-  la matière rendue derrière elle. Aucun canvas local par panneau, `::after`,
-  bordure CSS, inset ou glow ne doit imiter le verre.
+- Le compositeur emploie un canvas WebGL2 plein écran pour la scène structurelle,
+  une **passe Overlay basse** pour les fenêtres Liquid Glass, et une **passe
+  contextuelle haute** réservée aux menus contextuels. Chaque passe ne contient
+  que ses propres lentilles, avec un framebuffer **strictement**
+  `RGBA(0, 0, 0, 0)` hors de leurs formes : une
+  lentille ne peut jamais être dessinée dans deux passes ni remonter parce qu’un
+  menu s’ouvre. Aucun canvas local par panneau, `::after`, bordure CSS, inset ou
+  glow ne doit imiter le verre.
+- **Compatibilité de composition :** les coefficients optiques de l'Overlay
+  restent ceux du matériau Liquid commun. Une incompatibilité connue de
+  composition Skia Graphite sur les surfaces transparentes est suivie dans
+  l’[état d’implémentation](./IMPLEMENTATION_STATUS.md) ; elle ne crée ni token,
+  ni variante, ni correction optique locale du contrat.
+- **Occlusion des émetteurs — contrat technique en attente de validation
+  humaine :** un émetteur et un receveur portent leur plan logique ; une surface
+  explicitement opaque fournit seulement sa géométrie (`rect`, rayon,
+  profondeur, transmission binaire). Le compositeur retire alors la
+  contribution d'un émetteur uniquement lorsqu'une boîte arrondie opaque est
+  réellement entre la source et le receveur. Ce mécanisme est générique : il ne
+  connaît ni carte, ni menu, ni couleur métier, et ne modifie pas `radius =
+  184` ni `strength = 0.56`. Les cartes sauvegardées opaques de la Bibliothèque
+  en sont le premier hôte de compatibilité ; toute nouvelle famille doit
+  déclarer explicitement son opacité au lieu d'être masquée par défaut.
 - **Invariant de pile (obligatoire) :** toute surface marquée Liquid Glass est
-  insérée dans le même contexte d'empilement que le canvas qui la rend. Elle ne
-  doit pas être téléportée dans `body` ni placée dans une pile CSS extérieure :
-  sinon le canvas passe forcément derrière elle et son contour SDF disparaît.
-  Le renderer observe automatiquement toute surface `[data-liquid-panel]` ou
-  `[data-liquid-overlay-panel]` nouvellement insérée ; un composant Liquid
-  Glass n'ajoute donc jamais de bordure CSS de secours.
+  insérée dans le même contexte d'empilement que le canvas de son propre plan.
+  Une fenêtre Overlay reste dans la passe basse ; `DcContextMenu` appartient à
+  la passe contextuelle haute. Une ouverture contextuelle ne doit jamais
+  déplacer le canvas de la passe basse. Le renderer observe automatiquement
+  toute surface `[data-liquid-panel]` ou `[data-liquid-overlay-panel]`
+  nouvellement insérée ; un composant Liquid Glass n'ajoute donc jamais de
+  bordure CSS de secours.
 - **Ordre de composition Overlay (obligatoire) :** le voile de profondeur est
   une couche sœur placée **derrière** le canvas Liquid Glass ; le contenu Frost
   est au-dessus. Ne jamais appliquer un `backdrop-filter` sur la lentille ou

@@ -4,9 +4,12 @@ export {
   MAX_DEVICE_PIXEL_RATIO,
   MAX_LIGHT_EMITTERS,
   MAX_LIQUID_LENSES,
+  MAX_LIQUID_OCCLUDERS,
   compileLiquidProgram,
   liquidDevicePixelRatio,
   packLiquidEmitters,
+  packLiquidOccluders,
+  partitionLiquidOverlaySurfaces,
   packLiquidSurfaces,
 } from './LiquidGlassRenderer'
 export {

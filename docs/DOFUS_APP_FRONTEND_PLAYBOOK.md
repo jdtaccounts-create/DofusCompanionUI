@@ -1,6 +1,6 @@
 # Dofus Companion — playbook frontend
 
-> **Statut :** méthode de travail active. Dernière mise à jour : **24 août 2026**.
+> **Statut :** méthode de travail active. Dernière mise à jour : **26 août 2026**.
 >
 > Ce document décrit **comment** faire évoluer le frontend. Les valeurs de matériau, de géométrie, de typographie et d’état restent définies dans le [design system](./DOFUS_APP_DESIGN_SYSTEM.md) et son registre.
 
@@ -102,3 +102,16 @@ recalculer après une modification afin de faire repasser le strict sans
 validation humaine explicite. Une empreinte stale doit échouer en strict ; son
 retrait est permis uniquement après preuve que l’override correspondant a été
 réellement supprimé.
+
+## M. Validation Chrome des surfaces Liquid
+
+La validation visuelle des surfaces Liquid transparentes doit vérifier
+`chrome://gpu` : l’environnement de référence actuel est
+`Skia Backend = GaneshGL`. Pour une instance Chrome de développement dédiée,
+utiliser `--disable-skia-graphite`, puis confirmer ce backend avant toute
+conclusion visuelle. Cette procédure ne modifie ni le navigateur quotidien de
+l’utilisateur, ni les arguments Tauri/WebView2. La compatibilité connue avec
+Graphite, le witness minimal hors dépôt et la dette de réévaluation Chromium /
+WebView2 sont suivis dans `IMPLEMENTATION_STATUS.md` ; aucun ajustement du
+shader, de l’alpha, du rim ou du bevel ne doit être tenté au jugé en réponse à
+cet écart.

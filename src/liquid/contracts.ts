@@ -5,6 +5,13 @@
  * produit convertit son DOM, ses couleurs et ses états vers cette scène.
  */
 export type LiquidTheme = 'dark' | 'light'
+export type LiquidOverlayPlane = 'base' | 'contextual'
+/**
+ * Plans physiques du compositeur : scène structurelle, Overlay bas, puis
+ * Overlay contextuel. Ils décrivent l'ordre de transmission, jamais un rôle
+ * métier de l'hôte.
+ */
+export type LiquidDepth = 0 | 1 | 2
 
 export interface LiquidRect {
   x: number
@@ -18,6 +25,12 @@ export interface LiquidSurface {
   rect: LiquidRect
   radius: number
   exteriorRimOnly: boolean
+  /**
+   * Les lentilles Overlay partagent le plan bas par défaut. Une lentille
+   * contextuelle est rendue dans une passe dédiée au-dessus de cet Overlay,
+   * afin de ne jamais remonter les autres surfaces de la scène.
+   */
+  overlayPlane?: LiquidOverlayPlane
 }
 
 export interface LiquidLightEmitter {
@@ -27,6 +40,23 @@ export interface LiquidLightEmitter {
   radius: number
   strength: number
   color: [number, number, number]
+  /** Plan logique où la source est réellement dessinée. */
+  depth: LiquidDepth
+}
+
+/**
+ * Surface qui bloque la lumière issue d'un plan situé derrière elle.
+ *
+ * Les valeurs intermédiaires de transmission sont volontairement absentes :
+ * le contrat actuel couvre uniquement un blocage opaque (`0`) ou l'absence de
+ * blocage (`1`).
+ */
+export interface LiquidOccluder {
+  id: string
+  rect: LiquidRect
+  radius: number
+  depth: LiquidDepth
+  transmission: 0 | 1
 }
 
 export interface FrostReceiver {
@@ -43,6 +73,7 @@ export interface LiquidScene {
   structuralSurfaces: LiquidSurface[]
   overlaySurfaces: LiquidSurface[]
   emitters: LiquidLightEmitter[]
+  occluders: LiquidOccluder[]
   frostReceivers: FrostReceiver[]
 }
 

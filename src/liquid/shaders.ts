@@ -23,6 +23,10 @@ uniform vec4 u_emitters[22];
 uniform vec4 u_emitterBounds[22];
 uniform vec4 u_emitterColors[22];
 uniform int u_emitterCount;
+uniform vec4 u_occluders[22];
+uniform vec4 u_occluderBounds[22];
+uniform int u_occluderCount;
+uniform float u_receiverDepth;
 
 float sdRoundBox(vec2 p, vec2 b, float r) {
   vec2 q = abs(p) - b + r;
@@ -75,6 +79,88 @@ float roundedEmitterDistance(vec2 p, vec4 bounds, float radius) {
   return max(sdRoundBox(p - bounds.xy - halfSize, halfSize, corner), 0.0);
 }
 
+bool segmentIntersectsBox(vec2 start, vec2 end, vec2 minimum, vec2 maximum) {
+  vec2 direction = end - start;
+  float enter = 0.0;
+  float exit = 1.0;
+
+  if (abs(direction.x) < .0001) {
+    if (start.x < minimum.x || start.x > maximum.x) return false;
+  } else {
+    float nearX = (minimum.x - start.x) / direction.x;
+    float farX = (maximum.x - start.x) / direction.x;
+    enter = max(enter, min(nearX, farX));
+    exit = min(exit, max(nearX, farX));
+  }
+
+  if (abs(direction.y) < .0001) {
+    if (start.y < minimum.y || start.y > maximum.y) return false;
+  } else {
+    float nearY = (minimum.y - start.y) / direction.y;
+    float farY = (maximum.y - start.y) / direction.y;
+    enter = max(enter, min(nearY, farY));
+    exit = min(exit, max(nearY, farY));
+  }
+
+  return exit >= enter;
+}
+
+bool segmentIntersectsCircle(vec2 start, vec2 end, vec2 center, float radius) {
+  vec2 direction = end - start;
+  float lengthSquared = dot(direction, direction);
+  float progress = lengthSquared < .0001 ? 0.0 : clamp(dot(center - start, direction) / lengthSquared, 0.0, 1.0);
+  vec2 nearest = start + direction * progress;
+  return dot(nearest - center, nearest - center) <= radius * radius;
+}
+
+/**
+ * Intersection exacte par décomposition de la boîte arrondie : deux boîtes
+ * centrales et ses quatre quarts de cercle. Les coins et le rayon font donc
+ * partie du contrat physique, sans approximation métier dépendante d'un DOM.
+ */
+bool segmentIntersectsRoundedBox(vec2 start, vec2 end, vec4 bounds, float radius) {
+  vec2 center = bounds.xy + .5 * bounds.zw;
+  vec2 halfSize = .5 * bounds.zw;
+  float corner = min(max(radius, 0.0), min(halfSize.x, halfSize.y));
+  vec2 horizontalHalf = vec2(max(halfSize.x - corner, 0.0), halfSize.y);
+  vec2 verticalHalf = vec2(halfSize.x, max(halfSize.y - corner, 0.0));
+
+  if (segmentIntersectsBox(start, end, center - horizontalHalf, center + horizontalHalf)) return true;
+  if (segmentIntersectsBox(start, end, center - verticalHalf, center + verticalHalf)) return true;
+
+  vec2 cornerOffset = max(halfSize - vec2(corner), vec2(0.0));
+  return segmentIntersectsCircle(start, end, center + vec2(cornerOffset.x, cornerOffset.y), corner)
+    || segmentIntersectsCircle(start, end, center + vec2(cornerOffset.x, -cornerOffset.y), corner)
+    || segmentIntersectsCircle(start, end, center + vec2(-cornerOffset.x, cornerOffset.y), corner)
+    || segmentIntersectsCircle(start, end, center - cornerOffset, corner);
+}
+
+vec2 nearestPointOnRoundedBox(vec2 point, vec4 bounds, float radius) {
+  vec2 center = bounds.xy + .5 * bounds.zw;
+  vec2 halfSize = .5 * bounds.zw;
+  float corner = min(max(radius, 0.0), min(halfSize.x, halfSize.y));
+  vec2 coreHalf = max(halfSize - vec2(corner), vec2(0.0));
+  vec2 local = point - center;
+  vec2 corePoint = clamp(local, -coreHalf, coreHalf);
+  vec2 radial = local - corePoint;
+  float radialLength = length(radial);
+  if (radialLength <= corner) return point;
+  return center + corePoint + radial / radialLength * corner;
+}
+
+float emitterVisibility(vec2 receiver, vec4 emitterBounds, float emitterRadius, float emitterDepth) {
+  if (emitterDepth >= u_receiverDepth) return 1.0;
+  vec2 source = nearestPointOnRoundedBox(receiver, emitterBounds, emitterRadius);
+  for (int i = 0; i < 22; i++) {
+    if (i >= u_occluderCount) break;
+    float occluderDepth = u_occluders[i].y;
+    float transmission = u_occluders[i].z;
+    if (transmission >= 1.0 || emitterDepth >= occluderDepth || occluderDepth >= u_receiverDepth) continue;
+    if (segmentIntersectsRoundedBox(receiver, source, u_occluderBounds[i], u_occluders[i].x)) return 0.0;
+  }
+  return 1.0;
+}
+
 vec3 emitterLight(vec2 p) {
   vec3 light = vec3(0.0);
   for (int i = 0; i < 22; i++) {
@@ -83,7 +169,7 @@ vec3 emitterLight(vec2 p) {
     float distance = roundedEmitterDistance(p, bounds, u_emitters[i].x);
     float radius = max(u_emitters[i].z, 1.0);
     float field = exp(-(distance * distance) / (2.0 * radius * radius)) * u_emitters[i].w;
-    light += u_emitterColors[i].rgb * field;
+    light += u_emitterColors[i].rgb * field * emitterVisibility(p, bounds, u_emitters[i].x, u_emitters[i].y);
   }
   return light;
 }
@@ -103,7 +189,7 @@ vec3 emitterCursorLight(vec2 p) {
     // diffuse convient à une source unique mobile, mais s'additionnerait sur
     // toute la longueur de plusieurs cartes de pano.
     float field = focused * (u_emitters[i].w / .56);
-    light += u_emitterColors[i].rgb * field;
+    light += u_emitterColors[i].rgb * field * emitterVisibility(p, bounds, u_emitters[i].x, u_emitters[i].y);
   }
   return light;
 }
@@ -322,7 +408,11 @@ outColor = vec4(mix(shadedBase, glass, inside), 1.0);
 
 export const OVERLAY_FRAGMENT_SHADER_SOURCE = FRAGMENT_SHADER_SOURCE.replace(
   'outColor = vec4(mix(shadedBase, glass, inside), 1.0);',
-  'outColor = vec4(glass, inside * clamp(opacity + rimProfile * (.14 + rimEnergy * .48) + cursorReflection * .10 + innerHalo * .12, .06, .82));',
+  `float overlayAlpha = inside * clamp(opacity + rimProfile * (.14 + rimEnergy * .48) + cursorReflection * .10 + innerHalo * .12, .06, .82);
+  // Invariant Overlay : hors d'une lentille, le framebuffer doit être
+  // strictement transparent. Ne jamais conserver glass avec alpha nul : cela
+  // laisserait du RGB résiduel dans les passes LOW/HIGH.
+  outColor = overlayAlpha == 0.0 ? vec4(0.0) : vec4(glass, overlayAlpha);`,
 ).replace(
   'primaryLens = i == (u_lensCount - 1) ? 1.0 : 0.0;',
   'primaryLens = 0.0;',
@@ -333,6 +423,7 @@ export const OVERLAY_FRAGMENT_SHADER_SOURCE = FRAGMENT_SHADER_SOURCE.replace(
 
 export const LIQUID_SHADER_REFERENCE_HASHES = {
   vertex: '20eda84792fbcb420148252b3b609ef6f1df84e20311769843f5af616906c302',
-  fragment: 'c05703012dd2ba539bf5fe532f9d3c6eb61dab83d7605891f7bf95497254079d',
-  overlay: '984806349c0d63b4ec69669670fca92e001b8fb9b08203fd4cf81bbcee859840',
+  fragment: '7bc6bf950daf32e27e66294536110ea8246c73b329a03cf09678c2d672a48c84',
+  // Sortie strictement transparente hors lentille.
+  overlay: 'd0d25e8da57a3479a8e48a96f14b6d995f051638e8c1293fbdcf65e57cfd1d22',
 } as const

@@ -1,6 +1,6 @@
 # Implementation status
 
-> Dernière mise à jour : **25 août 2026**.
+> Dernière mise à jour : **26 août 2026**.
 
 ## État actuel
 
@@ -29,6 +29,48 @@ physique propre. `DcAction` texte compacte colorée est désormais **STABLE** :
 elle compose `DcColoredFrost` sans recopier sa matière. Le témoin
 **Conditions (n)** validé humainement est maintenant **COVERED** ; son dialogue
 reste une dette distincte.
+
+**Composition Liquid Overlay — correction technique :** le voile local des
+menus contextuels est désormais transparent avec uniquement le blur canonique
+`10 px` ; la teinte brute historique `rgba(14, 19, 31, .035)` a été retirée.
+Le renderer sépare maintenant la passe Overlay basse des fenêtres et la passe
+contextuelle haute des `DcContextMenu`. Une lentille basse, notamment la
+Bibliothèque, ne peut donc plus changer de plan lorsqu’un menu contextuel
+imbriqué s’ouvre. Cette correction ne modifie ni les constantes optiques
+Liquid, ni le SDF, ni le dialogue Conditions qui reste en pause.
+
+**Compatibilité connue — Skia Graphite :** à scène, URL, viewport, DPR, GPU et
+ANGLE identiques, Chrome 151 avec `Skia Backend = GraphiteDawnD3D11` produit une
+double arête et un relief/luminosité excessifs sur les surfaces Liquid
+transparentes. Le même rendu est correct avec `Skia Backend = GaneshGL`.
+Le witness minimal, hors dépôt, emploie le vrai `LiquidGlassRenderer`, une
+surface structurelle et une Overlay transmissive avec blur, sans émetteur : il
+reproduit donc l'écart sans métier BuildPlanner. L'alpha Overlay reste sa
+recette historique ; l'essai rejeté `inside × baseOpacity` et toute
+instrumentation associée ont été retirés. Le runtime Tauri/WebView2 actuellement
+mesuré utilise GaneshGL. Graphite ne constitue pas un oracle visuel accepté tant
+que cette compatibilité n'a pas été reprise ; toute évolution Chromium/WebView2
+devra être retestée avec le witness avant une correction optique.
+
+**Scénario reproductible conservé :** à code, GPU, ANGLE, viewport et DPR
+identiques, rendre dans le vrai `LiquidGlassRenderer` une surface Structural et
+une Overlay transmissive avec blur, sans émetteur ; confirmer le backend dans
+`chrome://gpu`. GaneshGL donne une arête simple, GraphiteDawnD3D11 fait
+réapparaître l’artefact. **Dette technique différée :** retester ce scénario à
+chaque évolution Chromium/WebView2 ; si Graphite devient le backend du runtime
+cible ou reste défaillant, préparer alors un reproducer minimal Chromium et une
+investigation dédiée.
+
+**Occlusion des émetteurs Liquid — contrat technique en attente de validation
+humaine :** le compositeur reçoit désormais des occluders physiques génériques
+(`rect`, rayon, plan, transmission binaire). Une surface opaque bloque un
+émetteur seulement si elle est réellement entre la source et le receveur ; le
+test WebGL couvre source visible, trajet bloqué, masque hors trajet et absence
+de masque. Les cartes sauvegardées opaques de la Bibliothèque sont la première
+occurrence déclarée, ce qui protège le menu contextuel superposé sans réduction
+de `radius = 184` ou `strength = 0.56`. La règle n'est pas encore promue comme
+validation visuelle finale : les autres familles devront déclarer explicitement
+leur opacité si leur composition l'exige.
 
 **En-tête personnage 28 px — STABLE / COVERED, validation humaine acquise :**
 BuildPlanner compose uniquement le layout métier d'un groupe horizontal intrinsèque
