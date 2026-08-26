@@ -1,4 +1,4 @@
-export type UiMaterial = 'liquid-structural' | 'liquid-overlay' | 'frost' | 'frost-overlay' | 'frost-colored' | 'composition'
+export type UiMaterial = 'liquid' | 'frost' | 'frost-overlay' | 'frost-colored' | 'composition'
 export type UiStatus = 'stable' | 'experimental' | 'legacy' | 'compatibility'
 export type AccentProfileSource = 'icon-dominant' | 'set-dominant' | 'preset-gradient'
 export type AccentLevel = 'tinted' | 'asserted'

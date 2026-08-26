@@ -1,6 +1,6 @@
 # Catalogue UI
 
-> Dernière mise à jour : **25 août 2026**. Le registre
+> Dernière mise à jour : **27 août 2026**. Le registre
 > `src/catalog/registry.ts` est la source machine-readable de ces statuts.
 
 Le registre machine-readable est `src/catalog/registry.ts`. Ce document en est
@@ -27,12 +27,13 @@ via `src/catalog/UiCatalogHarness.vue`; `?ui-catalog` reste son hôte pratique.
 
 | Identifiant | Matériau | Statut | Usage |
 | --- | --- | --- | --- |
-| `liquid-panel` | Liquid structural | stable | Grand panneau de fond. |
-| `liquid-overlay` | Liquid overlay | stable | Fenêtre devant un contenu, avec voile et flou. |
+| `liquid-panel` | Liquid · mode Structural | stable | Grand panneau de fond. |
+| `liquid-overlay` | Liquid · mode Overlay | stable | Fenêtre devant un contenu, avec voile et flou. |
 | `frost-panel` | Frost | stable | Sous-panneau et regroupement. |
 | `frost-overlay` | Frost overlay | stable | Petite boîte de dialogue. |
-| `frost-action` | Frost / Frost coloré composé | stable | Action icône neutre/destructive, icône dense, texte neutre et texte compacte colorée Danger. Shell icon standard 34 px / rayon 14 ; icon dense 28 px / rayon 10 ; glyph canonique **20 × 20 px**. Le foreground neutre consomme explicitement `--dc-text`, y compris sous un parent métier coloré ; le destructif ne remplace que ce foreground par `--dc-danger`. Texte neutre : Label UI (`14 px / 800 / 1`), icône 20 px, padding horizontal 8 px, gap 8 px et largeur au contenu. La composition texte compacte colorée garde la coque `28 px / rayon 10`, Contenu UI, la largeur intrinsèque entière et délègue intégralement base opaque, radial mono, liseré, ombre, pressed et focus à `DcColoredFrost`; `semanticState="danger"` décrit une alerte informative non destructive et n'émet pas. Hover reste fonctionnel sans variation visuelle ; focus remplace le bord unique par `--dc-focus`; aucun ripple ni cursor light. |
+| `frost-action` | Frost / Frost coloré composé | stable | Action icône neutre/destructive, icône dense, texte neutre et texte compacte colorée Danger. Shell icon standard 34 px / rayon 14 ; icon dense 28 px / rayon 10 ; glyph canonique **20 × 20 px**. Le foreground neutre consomme explicitement `--dc-gray-245-005`, y compris sous un parent métier coloré ; le destructif ne remplace que ce foreground par `--dc-danger`. Texte neutre : Label UI (`14 px / 800 / 1`), icône 20 px, padding horizontal 8 px, gap 8 px et largeur au contenu. La composition texte compacte colorée garde la coque `28 px / rayon 10`, Contenu UI, la largeur intrinsèque entière et délègue intégralement base opaque, radial mono, liseré, ombre, pressed et focus à `DcColoredFrost`; `semanticState="danger"` décrit une alerte informative non destructive et n'émet pas. Hover reste fonctionnel sans variation visuelle ; focus remplace le bord unique par `--dc-gray-255-000`; aucun ripple ni cursor light. |
 | `frost-field` | Frost | stable | Recherche 40 px / rayon 14 avec adaptateur Quasar ; texte natif 28 px / rayon 10, largeur fournie par l'hôte, sans ombre ni radial ; et nombre dense capacité 3 : 48 × 28 px / rayon 10 / padding horizontal 8 px / Contenu UI tabulaire, sans ombre. Texte et placeholder : Contenu UI (`12 px / 700 / 1`) ; alignement vertical par layout, jamais par line-height. |
+| `scroll-area` | Neutre structurel | stable | `DcScrollArea` : contrat commun stable. Rail superposé dans le couloir existant, piste transparente, sans réservation de largeur ni lumière. Le pouce consomme `--dc-gray-165-045` (`165` sombre / `45` clair), sans pigment Scroll dédié. Conditions en est la première occurrence applicative `COVERED`; les autres scrolls legacy restent hors migration. |
 | `segmented-choice` | Frost segmenté | stable | Choix exclusif générique à N options, hauteur 28 px / rayon 10 / pistes égales. L'hôte fournit valeurs, libellés et accents résolus ; l'option active réutilise la physique mono Frost coloré, sans émission, glow ou vocabulaire métier. |
 | `compact-labeled-number` | Frost | stable | Contrôle `[label | valeur]` à coque unique, hauteur 28 px / rayon 10. Label Contenu UI secondaire, valeur Contenu UI primaire tabulaire, piste numérique capacité 3 de 48 px, sans shell interne ni séparateur. |
 | `frost-compact-control` | Frost | stable | Contrôle compact 28 px, profondeur `base` ou `stacked`, sélection neutre via `aria-pressed`. Tout libellé textuel consomme Contenu UI (`12 px / 700 / 1`). |
@@ -125,12 +126,15 @@ l'absence d'aperçu et ne représentent jamais le matériau. Une zone
 à revalider` reste séparée et ne constitue jamais une recette à copier.
 
 Les fondations **Couleurs et pigments** affichent leurs valeurs RGB sombre et
-clair effectivement résolues. Les quatre neutres de surface Frost (base,
-empilé, liseré et sélection neutre) sont canoniques : `clair = 255 − x / 2`,
+clair effectivement résolues. La palette grise canonique est nommée
+`--dc-gray-DDD-LLL` (sombre puis clair) : `245/005` et `165/045` portent les
+foregrounds décidés humainement ; les alias de rôle historiques sont seulement
+compatibilité. Les quatre neutres de surface Frost (base, empilé, liseré et
+sélection neutre) sont canoniques : `clair = 255 − x / 2`,
 avec une valeur sombre paire : `24 → 243`, `30 → 240`, `40 → 235` et
 `50 → 230`. Cette règle remplace `clair = 255 − x` pour ces seules surfaces.
 Texte, Focus et Danger/Destructif gardent leurs contraintes propres et ne
-suivent pas cette formule. Focus (`--dc-focus`) et Danger/Destructif (`--dc-danger`) sont des
+suivent pas cette formule. Focus (`--dc-gray-255-000`) et Danger/Destructif (`--dc-danger`) sont des
 fondations sémantiques communes : elles n'imposent pas automatiquement leur
 usage aux composants legacy. Danger est l'exception chromatique explicitement
 identique dans les deux thèmes. Les halos, radials et ombres à alpha restent

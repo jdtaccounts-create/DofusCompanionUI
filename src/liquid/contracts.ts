@@ -6,6 +6,22 @@
  */
 export type LiquidTheme = 'dark' | 'light'
 export type LiquidOverlayPlane = 'base' | 'contextual'
+export type LiquidCompositionMode = 'structural' | 'overlay'
+
+/**
+ * Unique recette physique Liquid. Structural et Overlay choisissent seulement
+ * un mode de composition : ils ne possèdent pas de matériau parallèle.
+ * Les constantes optiques restent volontairement les valeurs historiques
+ * validées ; elles sont regroupées ici pour éviter toute dérive de contrat.
+ */
+export const LIQUID_MATERIAL = {
+  radius: 18,
+  sdf: { edgeAA: 1 },
+  bevel: { near: .5, far: 11.5 },
+  rim: { outer: 1.35, inner: .10 },
+  cursor: { diffuseRadius: 250, focusedRadius: 50 },
+  emitter: { diffuseRadius: 184, strength: .56 },
+} as const
 /**
  * Plans physiques du compositeur : scène structurelle, Overlay bas, puis
  * Overlay contextuel. Ils décrivent l'ordre de transmission, jamais un rôle
@@ -22,6 +38,8 @@ export interface LiquidRect {
 
 export interface LiquidSurface {
   id: string
+  /** Mode de composition ; le verre reste celui de LIQUID_MATERIAL. */
+  composition: LiquidCompositionMode
   rect: LiquidRect
   radius: number
   exteriorRimOnly: boolean

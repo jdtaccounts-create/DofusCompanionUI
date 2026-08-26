@@ -7,7 +7,7 @@ export type CatalogFoundationCategory =
   | 'Élévations et opacités'
   | 'Règles de géométrie'
 
-export type CatalogFoundationStatus = 'stable' | 'candidate' | 'component-specific' | 'legacy'
+export type CatalogFoundationStatus = 'stable' | 'experimental' | 'candidate' | 'component-specific' | 'legacy'
 
 export interface CatalogFoundationProperty {
   label: string
@@ -105,31 +105,31 @@ export const UI_FOUNDATIONS: readonly CatalogFoundation[] = [
     specimen: { kind: 'typography', text: 'Référence de chantier — tooltip riche', fontSize: '12px', fontWeight: '700', lineHeight: '1.42', colourFoundationId: 'text-primary' },
   },
   {
-    id: 'text-primary', category: 'Couleurs et pigments', name: 'Texte principal', token: '--dc-text', dark: 'rgb(245 245 245)', light: 'rgb(10 10 10)', role: 'Titre, action et donnée primaire.', scope: 'Générique réutilisable', status: 'stable',
-    sourceName: 'Tokens de thème et contraste', sourceReference: 'tokens/theme.css · Design System § 6', properties: [{ label: 'Couleur', dark: 'rgb(245 245 245)', light: 'rgb(10 10 10)' }, ...grayscaleSymmetry(245, 10)], swatch: true,
+    id: 'text-primary', category: 'Couleurs et pigments', name: 'Gris 245/005', token: '--dc-gray-245-005', dark: 'rgb(245 245 245)', light: 'rgb(5 5 5)', role: 'Pigment consommé par le texte principal, les titres, actions et données primaires.', scope: 'Pigment gris canonique ; les alias de rôle sont dépréciés.', status: 'stable',
+    sourceName: 'Palette grise canonique', sourceReference: 'tokens/theme.css · Design System § 6', properties: [{ label: 'Couleur', dark: 'rgb(245 245 245)', light: 'rgb(5 5 5)' }, { label: 'Dérivation décidée', dark: 'x = 10 → 255 − x / x ÷ 2 = 245 / 5' }], swatch: true,
   },
   {
-    id: 'text-muted', category: 'Couleurs et pigments', name: 'Texte secondaire', token: '--dc-text-muted', dark: 'rgb(165 165 165)', light: 'rgb(90 90 90)', role: 'Métadonnée, contexte et aide.', scope: 'Générique réutilisable', status: 'stable',
-    sourceName: 'Tokens de thème et contraste', sourceReference: 'tokens/theme.css · Design System § 6', properties: [{ label: 'Couleur', dark: 'rgb(165 165 165)', light: 'rgb(90 90 90)' }, ...grayscaleSymmetry(165, 90)], swatch: true,
+    id: 'text-muted', category: 'Couleurs et pigments', name: 'Gris 165/045', token: '--dc-gray-165-045', dark: 'rgb(165 165 165)', light: 'rgb(45 45 45)', role: 'Pigment consommé par le texte secondaire, les métadonnées, l’aide et le thumb DcScrollArea.', scope: 'Pigment gris canonique ; les alias de rôle sont dépréciés.', status: 'stable',
+    sourceName: 'Palette grise canonique', sourceReference: 'tokens/theme.css · Design System § 6', properties: [{ label: 'Couleur', dark: 'rgb(165 165 165)', light: 'rgb(45 45 45)' }, { label: 'Dérivation décidée', dark: 'x = 90 → 255 − x / x ÷ 2 = 165 / 45' }], swatch: true,
   },
   {
-    id: 'frost-base', category: 'Couleurs et pigments', name: 'Pigment Frost de premier niveau', token: '--dc-frost-base', dark: 'rgb(24 24 24)', light: 'rgb(243 243 243)', role: 'Repos des panneaux, actions et champs Frost neutres.', scope: 'Fondation Frost neutre canonique', status: 'stable',
+    id: 'frost-base', category: 'Couleurs et pigments', name: 'Gris 024/243', token: '--dc-gray-024-243', dark: 'rgb(24 24 24)', light: 'rgb(243 243 243)', role: 'Pigment consommé au repos par les panneaux, actions et champs Frost neutres.', scope: 'Pigment gris canonique', status: 'stable',
     sourceName: 'Neutres de surface canoniques', sourceReference: 'tokens/theme.css · Design System § 3.B', properties: [{ label: 'Pigment de repos', dark: 'rgb(24 24 24)', light: 'rgb(243 243 243)' }, ...surfaceNeutralFormula(24, 243)], swatch: true,
   },
   {
-    id: 'frost-stacked-base', category: 'Couleurs et pigments', name: 'Pigment Frost empilé', token: '--dc-frost-stacked-base', dark: 'rgb(30 30 30)', light: 'rgb(240 240 240)', role: 'Second niveau de Frost et profondeur stacked.', scope: 'Fondation Frost neutre canonique', status: 'stable',
+    id: 'frost-stacked-base', category: 'Couleurs et pigments', name: 'Gris 030/240', token: '--dc-gray-030-240', dark: 'rgb(30 30 30)', light: 'rgb(240 240 240)', role: 'Pigment consommé par le second niveau Frost et la profondeur stacked.', scope: 'Pigment gris canonique', status: 'stable',
     sourceName: 'Neutres de surface canoniques', sourceReference: 'tokens/theme.css · Design System § 3.B', properties: [{ label: 'Pigment de repos', dark: 'rgb(30 30 30)', light: 'rgb(240 240 240)' }, ...surfaceNeutralFormula(30, 240)], swatch: true,
   },
   {
-    id: 'frost-selected-base', category: 'Couleurs et pigments', name: 'Pigment neutral selected', token: '--dc-frost-selected-base', dark: 'rgb(50 50 50)', light: 'rgb(230 230 230)', role: 'Sélection persistante d’un contrôle compact neutre.', scope: 'Fondation d’état neutre canonique', status: 'stable',
+    id: 'frost-selected-base', category: 'Couleurs et pigments', name: 'Gris 050/230', token: '--dc-gray-050-230', dark: 'rgb(50 50 50)', light: 'rgb(230 230 230)', role: 'Pigment consommé par la sélection persistante d’un contrôle compact neutre.', scope: 'Pigment gris canonique', status: 'stable',
     sourceName: 'Neutres de surface canoniques', sourceReference: 'tokens/theme.css · Design System § 3.B', properties: [{ label: 'Pigment selected', dark: 'rgb(50 50 50)', light: 'rgb(230 230 230)' }, ...surfaceNeutralFormula(50, 230)], swatch: true,
   },
   {
-    id: 'frost-rim', category: 'Couleurs et pigments', name: 'Liseré Frost unique', token: '--dc-frost-rim', dark: 'rgb(40 40 40)', light: 'rgb(235 235 235)', role: 'Bord matériel unique de Frost.', scope: 'Fondation Frost neutre canonique', status: 'stable',
+    id: 'frost-rim', category: 'Couleurs et pigments', name: 'Gris 040/235', token: '--dc-gray-040-235', dark: 'rgb(40 40 40)', light: 'rgb(235 235 235)', role: 'Pigment consommé par le bord matériel unique de Frost.', scope: 'Pigment gris canonique', status: 'stable',
     sourceName: 'Neutres de surface canoniques', sourceReference: 'tokens/theme.css · Design System § 3.B', properties: [{ label: 'Couleur de bord', dark: 'rgb(40 40 40)', light: 'rgb(235 235 235)' }, ...surfaceNeutralFormula(40, 235)], swatch: true,
   },
   {
-    id: 'focus', category: 'Couleurs et pigments', name: 'Focus visible', token: '--dc-focus', dark: 'rgb(255 255 255)', light: 'rgb(0 0 0)', role: 'Bordure de focus visible des primitives interactives qui le déclarent.', scope: 'Fondation sémantique commune', status: 'stable',
+    id: 'focus', category: 'Couleurs et pigments', name: 'Gris 255/000', token: '--dc-gray-255-000', dark: 'rgb(255 255 255)', light: 'rgb(0 0 0)', role: 'Pigment consommé par la bordure de focus des primitives interactives qui la déclarent.', scope: 'Pigment gris canonique ; Focus reste son rôle d’usage.', status: 'stable',
     sourceName: 'État de focus commun', sourceReference: 'tokens/theme.css · Design System § 3.B', properties: [{ label: 'Couleur de focus', dark: 'rgb(255 255 255)', light: 'rgb(0 0 0)' }, ...grayscaleSymmetry(255, 0)], swatch: true,
   },
   {
@@ -143,6 +143,14 @@ export const UI_FOUNDATIONS: readonly CatalogFoundation[] = [
   {
     id: 'space-content', category: 'Espacements et insets', name: 'Gap fonctionnel', token: '--dc-space-content', dark: '8 px', light: '8 px', role: 'Écart entre contrôles voisins, horizontalement comme verticalement.', scope: 'Générique réutilisable', status: 'stable',
     sourceName: 'Échelle géométrique', sourceReference: 'Design System § 2', properties: [{ label: 'Distance', dark: '8 px' }, { label: 'Usage documenté', dark: 'Groupe fonctionnel et contrôles voisins' }], specimen: { kind: 'spacing' },
+  },
+  {
+    id: 'liquid-edge-reserve', category: 'Espacements et insets', name: 'Réserve d’arête Liquid', token: '--dc-liquid-edge-reserve', dark: '1 px', light: '1 px', role: 'Premier pixel intérieur réservé au renderer Liquid avant l’inset utile.', scope: 'Fondation Liquid commune : Structural et Overlay.', status: 'stable',
+    sourceName: 'Liquid unique', sourceReference: 'tokens/theme.css · Design System § 3.A', properties: [{ label: 'Réserve', dark: '1 px' }, inherited('Inset utile', 'space-panel'), { label: 'Distance extérieure → contenu', dark: '15 px = 1 px + 14 px' }], specimen: { kind: 'border' },
+  },
+  {
+    id: 'scroll-geometry', category: 'Règles de géométrie', name: 'Couloir de scrollbar', definition: 'gap → rail → centrage', dark: '8 → 4 → 2 / 2 ; 14 → 6 → 4 / 4', light: '8 → 4 → 2 / 2 ; 14 → 6 → 4 / 4', role: 'Rail neutre placé dans l’inset déjà disponible, sans réserver de largeur au viewport.', scope: 'DcScrollArea commune ; Conditions est la première occurrence applicative COVERED.', status: 'stable',
+    sourceName: 'Chantier Scroll canonique', sourceReference: 'Design System § 8', properties: [inherited('Gap 8', 'space-content'), inherited('Gap 14', 'space-panel'), { label: 'Rail dérivé', dark: '8 px → 4 px ; 14 px → 6 px' }, { label: 'Centrage dérivé', dark: '2 px / 2 px ; 4 px / 4 px' }, { label: 'Réservation de place', dark: 'Interdite : le viewport garde la même géométrie avec ou sans overflow' }],
   },
   {
     id: 'control-compact-height', category: 'Règles de géométrie', name: 'Hauteur de contrôle compact', token: '--dc-control-compact-height', dark: '28 px', light: '28 px', role: 'Hauteur extérieure d’une coque de contrôle compact.', scope: 'Fondation commune des primitives compactes ; ne décrit ni une ligne de contenu ni une surface passive.', status: 'stable',

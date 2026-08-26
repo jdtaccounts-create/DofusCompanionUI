@@ -12,6 +12,7 @@ import DcCompactControl from "../primitives/DcCompactControl.vue";
 import DcCompactRack from "../primitives/DcCompactRack.vue";
 import DcCompactLabeledNumber from "../primitives/DcCompactLabeledNumber.vue";
 import DcField from "../primitives/DcField.vue";
+import DcScrollArea from "../primitives/DcScrollArea.vue";
 import DcQuasarFieldAdapter from "../adapters/DcQuasarFieldAdapter.vue";
 import DcFrostOverlay from "../primitives/DcFrostOverlay.vue";
 import DcFrostPanel from "../primitives/DcFrostPanel.vue";
@@ -87,8 +88,8 @@ const workReferences = [
   },
   {
     name: "Scrolls",
-    status: "deferred",
-    note: "Mesures de l'application pilote provisoires ; aucun contrat universel avant le chantier dédié.",
+    status: "stable",
+    note: "DcScrollArea est le contrat commun stable : Conditions en est la première occurrence applicative COVERED. Les autres scrolls legacy restent à traiter par famille.",
   },
 ] as const;
 /* Laboratoire autonome : profils génériques uniquement. Les couleurs et les
@@ -220,6 +221,7 @@ function returnToComponent() {
         ><a href="#catalog-dark-frost-accent-lab">Frost accentué</a
         ><a href="#catalog-dark-actions">Actions</a
         ><a href="#catalog-dark-controls">Champs et contrôles</a
+        ><a href="#catalog-dark-scroll">Scroll</a
         ><a href="#catalog-dark-dense-data">Hiérarchie dense</a
         ><a href="#catalog-dark-tooltips">Tooltips</a
         ><a href="#catalog-dark-templates">Menus et templates</a
@@ -881,6 +883,42 @@ function returnToComponent() {
               ><p>Repos et focus clavier ; aucun radial ni ombre.</p></template
             ></CatalogComponentCard
           ><CatalogComponentCard
+            :id="`component-scroll-area-${theme.id}`"
+            component-id="scroll-area"
+            contract-id="scrollArea"
+            name="DcScrollArea"
+            :theme-id="theme.id"
+            class="catalog-scroll-component"
+            @foundation-navigate="navigateFoundation"
+            ><div class="catalog-scroll-specimens">
+              <section class="catalog-scroll-specimen">
+                <strong>Vertical · gap 8 · overflow</strong>
+                <DcScrollArea axis="vertical" :gap="8" label="Specimen scroll vertical gap 8" class="catalog-scroll-area catalog-scroll-area--vertical">
+                  <div class="catalog-scroll-content"><div v-for="index in 8" :key="`vertical-8-${index}`" class="catalog-scroll-row">Ligne {{ index }}</div></div>
+                </DcScrollArea>
+              </section>
+              <section class="catalog-scroll-specimen">
+                <strong>Vertical · gap 14 · overflow</strong>
+                <DcScrollArea axis="vertical" :gap="14" label="Specimen scroll vertical gap 14" class="catalog-scroll-area catalog-scroll-area--vertical">
+                  <div class="catalog-scroll-content"><div v-for="index in 8" :key="`vertical-14-${index}`" class="catalog-scroll-row">Ligne {{ index }}</div></div>
+                </DcScrollArea>
+              </section>
+              <section class="catalog-scroll-specimen">
+                <strong>Horizontal · gap 8 · overflow</strong>
+                <DcScrollArea axis="horizontal" :gap="8" label="Specimen scroll horizontal gap 8" class="catalog-scroll-area catalog-scroll-area--horizontal">
+                  <div class="catalog-scroll-horizontal-content">Défilement horizontal neutre — contenu volontairement plus long que le viewport.</div>
+                </DcScrollArea>
+              </section>
+              <section class="catalog-scroll-specimen">
+                <strong>Sans overflow</strong>
+                <DcScrollArea axis="vertical" :gap="14" label="Specimen scroll sans overflow" class="catalog-scroll-area catalog-scroll-area--short">
+                  <div class="catalog-scroll-content"><div class="catalog-scroll-row">Aucune scrollbar rendue.</div></div>
+                </DcScrollArea>
+              </section>
+            </div>
+            <template #states><p>Tabuler dans le viewport, utiliser molette/flèches puis glisser le pouce. Le rail est absent sans overflow.</p></template
+          ></CatalogComponentCard
+          ><CatalogComponentCard
             :id="`component-segmented-choice-${theme.id}`"
             component-id="segmented-choice"
             contract-id="segmentedChoice"
@@ -1487,6 +1525,35 @@ function returnToComponent() {
   color: var(--dc-text-muted);
   font: var(--dc-type-content);
 }
+.catalog-scroll-specimens {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--dc-space-content);
+}
+:deep(.catalog-scroll-component) { grid-column: 1 / -1; }
+.catalog-scroll-specimen {
+  display: grid;
+  min-width: 0;
+  gap: var(--dc-space-content);
+}
+.catalog-scroll-specimen > strong,
+.catalog-scroll-row,
+.catalog-scroll-horizontal-content {
+  color: var(--dc-text);
+  font: var(--dc-type-content);
+}
+.catalog-scroll-area {
+  width: 100%;
+  border: var(--dc-material-border-width) solid var(--dc-frost-rim);
+  border-radius: var(--dc-radius-action);
+  background: var(--dc-frost-base);
+}
+.catalog-scroll-area--vertical { height: calc(var(--dc-control-compact-height) + var(--dc-control-compact-height) + var(--dc-control-compact-height) + var(--dc-space-content) + var(--dc-space-content) + var(--dc-space-content) + var(--dc-space-content)); }
+.catalog-scroll-area--horizontal { height: calc(var(--dc-control-compact-height) + var(--dc-space-content) + var(--dc-space-content)); }
+.catalog-scroll-area--short { height: calc(var(--dc-control-compact-height) + var(--dc-space-panel) + var(--dc-space-panel) + var(--dc-material-border-width) + var(--dc-material-border-width)); }
+.catalog-scroll-row { height: var(--dc-control-compact-height); }
+.catalog-scroll-content { display: grid; gap: var(--dc-space-content); }
+.catalog-scroll-horizontal-content { width: max-content; white-space: nowrap; }
 .catalog-number-dense-states > strong {
   color: var(--dc-text);
   font: var(--dc-type-content);

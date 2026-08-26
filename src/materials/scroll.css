@@ -1,0 +1,94 @@
+/* Scroll expérimental : la primitive cache le rail natif afin que le viewport
+   garde exactement sa largeur, puis dessine un unique pouce neutre dans le
+   gap déjà disponible. Aucun fond, halo, ombre ou lumière de curseur. */
+.dc-scroll-area {
+  --dc-scroll-gap: var(--dc-scroll-gap-14);
+  --dc-scroll-thickness: var(--dc-scroll-size-gap-14);
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: var(--dc-scroll-gap);
+}
+
+.dc-scroll-area[data-gap='8'] {
+  --dc-scroll-gap: var(--dc-scroll-gap-8);
+  --dc-scroll-thickness: var(--dc-scroll-size-gap-8);
+}
+
+.dc-scroll-area__viewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+.dc-scroll-area__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.dc-scroll-area[data-axis='vertical'] .dc-scroll-area__viewport {
+  overflow-x: hidden;
+}
+
+.dc-scroll-area[data-axis='horizontal'] .dc-scroll-area__viewport {
+  overflow-y: hidden;
+}
+
+.dc-scroll-area__content {
+  min-width: 100%;
+  min-height: 100%;
+}
+
+.dc-scroll-area__rail {
+  position: absolute;
+  pointer-events: none;
+  background: var(--dc-scroll-track);
+}
+
+.dc-scroll-area__rail--vertical {
+  top: var(--dc-scroll-gap);
+  right: calc((var(--dc-scroll-gap) - var(--dc-scroll-thickness)) / 2);
+  bottom: var(--dc-scroll-gap);
+  width: var(--dc-scroll-thickness);
+}
+
+.dc-scroll-area__rail--horizontal {
+  right: var(--dc-scroll-gap);
+  bottom: calc((var(--dc-scroll-gap) - var(--dc-scroll-thickness)) / 2);
+  left: var(--dc-scroll-gap);
+  height: var(--dc-scroll-thickness);
+}
+
+.dc-scroll-area__thumb {
+  position: absolute;
+  display: block;
+  border: 0;
+  border-radius: var(--dc-radius-action);
+  background: var(--dc-gray-165-045);
+  box-shadow: none;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  will-change: transform;
+}
+
+.dc-scroll-area__thumb[data-dragging] {
+  cursor: grabbing;
+}
+
+.dc-scroll-area__thumb--vertical {
+  top: 0;
+  right: 0;
+  left: 0;
+}
+
+.dc-scroll-area__thumb--horizontal {
+  top: 0;
+  right: 0;
+  bottom: 0;
+}

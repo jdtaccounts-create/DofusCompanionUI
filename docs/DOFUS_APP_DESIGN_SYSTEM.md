@@ -5,7 +5,7 @@ Output:
 # Dofus Apps — système de design commun
 
 > **Statut :** règle canonique active pour les nouvelles interfaces et les
-> migrations. Dernière mise à jour canonique : **26 août 2026**.
+> migrations. Dernière mise à jour canonique : **27 août 2026**.
 >
 > **Portée :** BuildPlanner, CraftPlanner, Almanax et QuestPlanner. Une app peut
 > avoir ses propres composants métier, jamais sa propre grammaire visuelle.
@@ -62,7 +62,7 @@ Une règle physique (bord, lumière, halo, réfraction, ombre, thème) se défin
 une fois dans le bloc de son matériau. Un composant ne peut la modifier que par
 une exception enregistrée dans la section 5.
 
-### A. Liquid Glass — matériau structurel et vivant
+### A. Liquid Glass — un matériau, deux modes de composition
 
 **Usages ordinaires :** les grandes régions de travail, colonnes de navigation,
 zone centrale, panneau de synthèse et grands overlays. Les enfants de ces
@@ -72,6 +72,11 @@ Un grand overlay qui devient une **surface de travail complète** (navigation,
 filtres, listes ou cartes) est lui aussi une région structurelle : il peut être
 Liquid Glass. Une simple confirmation, un formulaire court ou un menu reste
 Frost.
+
+**Modes de composition :** `Structural` rend le verre opaque dans le canvas
+structurel ; `Overlay` rend le même verre transmissif dans un canvas transparent
+et ajoute uniquement le voile/flou, l'ordre LOW/HIGH et l'occlusion nécessaires
+aux superpositions. Ce ne sont pas deux recettes de verre.
 
 **Géométrie et rendu communs :**
 
@@ -120,12 +125,14 @@ Frost.
   traverser la vue déjà présente, et cette vue reçoit un voile de profondeur
   transparent, flouté (`10 px`, sans teinte noire ajoutée) avant le verre. Une lentille structurelle est directement
   posée sur le fond de l'application et n'a pas ce voile.
-- **Géométrie commune des overlays Liquid (obligatoire) :** tant que
-  l'intégration declarative `DcLiquidOverlay` n'est pas encore migrée,
-  l'intégration legacy conserve les marqueurs du renderer mais emploie une
-  seule géométrie CSS : `box-sizing: border-box`, aucune bordure CSS physique,
-  et un padding de contenu `14 px` depuis le rectangle extérieur mesuré par le
-  renderer. Un header de dialogue fait `34 px` et emploie la grille
+- **Géométrie commune Liquid (obligatoire) :** `--dc-liquid-edge-reserve`
+  vaut `1 px` et `--dc-liquid-structural-inset` vaut `14 px`. Toute surface
+  Liquid dérive donc sa distance extérieure → contenu unique à `15 px` via
+  `--dc-liquid-content-inset`. Structural peut matérialiser la réserve par une
+  bordure CSS transparente si son chemin historique l’exige ; Overlay la réserve
+  géométriquement sans bordure CSS physique. Aucun consommateur ne code `+1`,
+  `15 px`, un rayon ou un inset Liquid local. Un header de dialogue fait `34 px`
+  et emploie la grille
   `1fr auto 1fr` : titre en colonne centrale, action de fermeture en colonne
   droite avec `justify-self: end`. La grille est seule propriétaire de cette
   position : aucune compensation `top`, `right` ou `transform` ne lui est
@@ -286,7 +293,7 @@ menus, modales et états sémantiques.
   à `15 %` en sombre et `12 %` en clair. Au niveau `asserted` seulement, son
   liseré sombre mélange l'accent à `76 %` avec le blanc à `24 %` ; en clair il
   mélange l'accent à `64 %` avec `rgb(29 29 31 / 34%)`. Le niveau `tinted`
-  conserve à la place `--dc-frost-rim`. Aucun `box-shadow` coloré, glow ou halo
+  conserve à la place `--dc-gray-040-235`. Aucun `box-shadow` coloré, glow ou halo
   CSS extérieur ne complète cette matière : la seule élévation reste l'ombre
   Frost neutre héritée. Toute lumière extérieure appartient au renderer partagé.
 
@@ -421,7 +428,7 @@ menus, modales et états sémantiques.
   neutre. Pigment Frost résolu opaque, bord unique de
   `1 px`, élévation `0 3px 8px` (`rgb(0 0 0 / 8%)` sombre,
   `rgb(0 0 0 / 6%)` clair), hauteur `34 px` et rayon `14 px`. Son foreground
-  neutre consomme explicitement la fondation Texte principal `--dc-text` : une
+  neutre consomme explicitement le pigment gris `--dc-gray-245-005` : une
   couleur métier héritée d'un parent ne peut jamais recolorer une action
   neutre ni son glyph. Les deux
   variantes neutres partagent strictement ce shell,
@@ -440,7 +447,7 @@ menus, modales et états sémantiques.
   fond, bord, ombre, opacité, transformation et glyph sont strictement ceux du
   repos. **Focus clavier canonique :** il utilise exclusivement
   `:focus-visible`. Fond, dimensions, rayon, ombre et glyph restent ceux du
-  repos ; seule la bordure unique prend la fondation commune `--dc-focus`
+  repos ; seule la bordure unique prend le pigment commun `--dc-gray-255-000`
   (sombre `rgb(255 255 255)`, clair `rgb(0 0 0)`). Aucun ring, outline externe,
   halo ou radial ne s'ajoute ; un clic souris ne déclenche pas ce traitement.
   Cette règle couvre les actions neutres `icon` et `text` uniquement. Les
@@ -495,14 +502,14 @@ menus, modales et états sémantiques.
   BuildPlanner. Hauteur
   `40 px`, rayon `14 px`, bord Frost unique, pigment résolu de premier niveau,
   texte et placeholder en **Contenu UI** (`12 px / 700 / 1`) avec les rôles
-  `--dc-text` et `--dc-text-muted`. Le texte reste aligné à gauche ; son
+  `--dc-gray-245-005` et `--dc-gray-165-045`. Le texte reste aligné à gauche ; son
   centrage vertical appartient au layout flex du contrôle Quasar, jamais à un
   `line-height` de `28 px`. Son
   élévation de repos est `0 3px 8px` (`rgb(0 0 0 / 8%)` sombre,
   `rgb(32 42 54 / 6%)` clair), sans radial. Le hover ne change pas son
   apparence. Le focus conserve le fond sombre ; en clair il reprend la face
   blanche translucide historique (`rgb(255 255 255 / 80%)`), avec le liseré
-  `rgb(255 255 255)` sombre ou `rgb(0 0 0)` clair via `--dc-focus`, et le halo externe
+  `rgb(255 255 255)` sombre ou `rgb(0 0 0)` clair via `--dc-gray-255-000`, et le halo externe
   commun (noyau blanc, diffusion rose, trace bleue). L'adaptateur Quasar garde
   le DOM de `q-input`, ses slots prepend/append et son clear : il projette
   seulement ce contrat sur `.q-field__control`. Aucun état disabled spécifique
@@ -527,7 +534,7 @@ menus, modales et états sémantiques.
   `8 px × 2` laissent `30 px` au texte. La mesure navigateur de référence en
   Roboto `12 px / 700` tabulaire donne une avance de chiffre de `6.890625 px`
   et `995 = 20.65625 px`, sans compression ni clipping. Le focus clavier
-  `:focus-visible` remplace seulement le liseré par `--dc-focus`, sans halo.
+  `:focus-visible` remplace seulement le liseré par `--dc-gray-255-000`, sans halo.
   Erreur, disabled, steppers et capacités 2/4 chiffres ne sont pas inférés.
   Tout futur nombre signé ou décimal doit d'abord définir séparément signe,
   séparateur et précision.
@@ -869,15 +876,15 @@ conservent leur contrat propre jusqu'à une décision DA et ne sont donc pas
 transformées implicitement par cette règle. Danger est une exception sémantique
 chromatique : il reste `rgb(200 0 0)` dans les deux thèmes.
 
-| Fondation sémantique | Sombre · RGB | Clair · RGB | Règle |
+| Pigment canonique | Sombre · RGB | Clair · RGB | Usages actuels / règle |
 |---|---|---|---|
-| Texte principal `--dc-text` | `rgb(245 245 245)` | `rgb(10 10 10)` | `245 ↔ 10` |
-| Texte secondaire `--dc-text-muted` | `rgb(165 165 165)` | `rgb(90 90 90)` | `165 ↔ 90` |
-| Frost premier niveau `--dc-frost-base` | `rgb(24 24 24)` | `rgb(243 243 243)` | Canonique : `24 → 243`, `clair = 255 − x / 2`, `x` pair |
-| Frost empilé `--dc-frost-stacked-base` | `rgb(30 30 30)` | `rgb(240 240 240)` | Canonique : `30 → 240`, `clair = 255 − x / 2`, `x` pair |
-| Neutral selected `--dc-frost-selected-base` | `rgb(50 50 50)` | `rgb(230 230 230)` | Canonique : `50 → 230`, `clair = 255 − x / 2`, `x` pair |
-| Liseré Frost `--dc-frost-rim` | `rgb(40 40 40)` | `rgb(235 235 235)` | Canonique : `40 → 235`, `clair = 255 − x / 2`, `x` pair |
-| Focus visible `--dc-focus` | `rgb(255 255 255)` | `rgb(0 0 0)` | `255 ↔ 0` |
+| `--dc-gray-245-005` | `rgb(245 245 245)` | `rgb(5 5 5)` | Texte principal ; décision humaine `x = 10 → 245 / 5` |
+| `--dc-gray-165-045` | `rgb(165 165 165)` | `rgb(45 45 45)` | Texte secondaire et thumb `DcScrollArea` stable ; décision humaine `x = 90 → 165 / 45` |
+| `--dc-gray-024-243` | `rgb(24 24 24)` | `rgb(243 243 243)` | Repos Frost premier niveau ; `clair = 255 − x / 2` |
+| `--dc-gray-030-240` | `rgb(30 30 30)` | `rgb(240 240 240)` | Frost empilé ; `clair = 255 − x / 2` |
+| `--dc-gray-050-230` | `rgb(50 50 50)` | `rgb(230 230 230)` | Neutral selected / pressed DcAction ; `clair = 255 − x / 2` |
+| `--dc-gray-040-235` | `rgb(40 40 40)` | `rgb(235 235 235)` | Liseré Frost ; `clair = 255 − x / 2` |
+| `--dc-gray-255-000` | `rgb(255 255 255)` | `rgb(0 0 0)` | Focus visible |
 | Danger / destructif `--dc-danger` | `rgb(200 0 0)` | `rgb(200 0 0)` | Exception chromatique identique |
 
 La fondation **Focus visible** est partagée par les primitives interactives qui
@@ -887,10 +894,11 @@ une sémantique de premier plan : glyph, texte ou description réellement
 destructifs. La seule exception documentée est l'état **STABLE / CANONIQUE**
 `DcColoredFrost semanticState="danger"`, qui l'emploie comme source de la
 recette Frost accentuée existante sans créer un matériau rouge autonome. Les
-alias
-`--dc-frost-focus-rim` et `--dc-action-destructive-foreground` sont maintenus
-uniquement pour compatibilité ; les nouveaux contrats consomment
-respectivement `--dc-focus` et `--dc-danger`.
+alias de rôle `--dc-text`, `--dc-text-muted`, `--dc-frost-base`,
+`--dc-frost-stacked-base`, `--dc-frost-selected-base`, `--dc-frost-rim` et
+`--dc-focus` sont **compatibilité / dépréciés** : ils pointent vers la palette
+numérique sans créer de pigment distinct. Les nouveaux contrats documentent et
+référencent les `--dc-gray-DDD-LLL`; Danger reste sémantique et inchangé.
 
 | Élément | Sombre | Clair |
 |---|---|---|
@@ -922,8 +930,7 @@ Règles :
   `line-height: 1.5`. Ce n'est ni une troisième typographie ni un troisième
   token.
 - La couleur est indépendante du rôle typographique : un Label UI comme un
-  Contenu UI peut employer le texte principal `--dc-text` ou secondaire
-  `--dc-text-muted`. Une couleur d'accent reste réservée à une information
+  Contenu UI peut employer `--dc-gray-245-005` ou `--dc-gray-165-045`. Une couleur d'accent reste réservée à une information
   métier, jamais à un sous-texte.
 - Les micro-labels, uppercase, sous-titres compacts, headings métier et autres
   typographies spécifiques restent **SPÉCIFIQUES / À AUDITER**. Ils ne forment
@@ -980,21 +987,24 @@ structure est conservé.
 
 ## 8. Scroll, marges et densité
 
-**Statut :** les invariants ci-dessous sont **CANONIQUES** ; les mesures
-propres au scroll BuildPlanner sont une **RÉFÉRENCE ACTUELLE / PROVISOIRE**.
-Elles ne constituent pas encore un contrat universel STABLE et ne doivent pas
-être appliquées automatiquement avant le chantier Scroll dédié.
+**Statut :** les invariants ci-dessous et `DcScrollArea` sont
+**CANONIQUES / STABLES**. Conditions est sa première occurrence applicative
+**COVERED**. Ce contrat ne généralise pas automatiquement les scrolls legacy
+de BuildPlanner, qui restent à classifier et migrer famille par famille.
 
 - La scrollbar vit dans l'inset du panneau. Elle ne crée jamais une seconde
   marge entre le contenu et le bord droit.
 - Le contenu et la scrollbar restent visuellement à la même distance du cadre.
 - Garder les 14 px d'inset du grand panneau, y compris autour d'une zone qui
   défile.
-- **Référence BuildPlanner actuelle / provisoire :** rail `14 px`, pouce inset
-  de `4 px`, décalage visuel droit `3 px`. Le rail est actuellement absorbé
-  dans l'inset de `14 px`, sans élargir le contenu. Ces chiffres devront être
-  revalidés dans le chantier Scroll ; ils ne définissent pas encore une taille
-  ou un placement universel.
+- **`DcScrollArea` stable :** la piste est transparente, sans ombre, halo,
+  cursor light ni pigment métier. Le pouce consomme le pigment gris existant
+  `--dc-gray-165-045` (`165` sombre / `45` clair) ; aucun pigment
+  `scroll-*` n’existe.
+  Le couloir dérive du gap réellement consommé : `8 px → rail 4 px, centré
+  2 / 2` ; `14 px → rail 6 px, centré 4 / 4`. Le rail est superposé dans cet
+  inset et n'est rendu qu'en overflow : le viewport garde exactement la même
+  géométrie avant/après. Les scrolls legacy restent hors de cette capacité.
 - Les listes denses peuvent utiliser des séparateurs d'un pixel ; ils ne sont
   pas des sous-panneaux et ne doivent pas concurrencer leurs contours.
 
@@ -1145,10 +1155,10 @@ traiter isolément avant la passe dédiée.
    compression/répartition de la lumière et le rebond de bord inspirés du
    panneau de dossier iOS, sans casser la recette de matière actuellement
    commune.
-6. **Scrolls.** Ne standardiser ni ne migrer aucun scroll avant la reprise de
-   la refonte minutieuse : la zone qui sert de référence doit d'abord être
-   retravaillée et validée. Ce chantier reste un checkpoint obligatoire avant
-   la conformité finale de BuildPlanner.
+6. **Scrolls legacy restants.** `DcScrollArea` est **STABLE** et sa première
+   occurrence Conditions est **COVERED**. Cela ne couvre aucun autre scroll
+   BuildPlanner : leur taille minimale, leur stratégie responsive et leur
+   migration restent à revalider dans leurs chantiers propres.
 7. **Raffinements optiques Frost communs.** Reflet spéculaire, brillance de
    verre arrondi, réponse à une source lumineuse, Fresnel/highlights de
    courbure et émission plus physiquement crédible sont **RECHERCHE /

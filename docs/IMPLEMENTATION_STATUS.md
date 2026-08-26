@@ -1,6 +1,6 @@
 # Implementation status
 
-> Dernière mise à jour : **26 août 2026**.
+> Dernière mise à jour : **27 août 2026**.
 
 ## État actuel
 
@@ -38,6 +38,25 @@ contextuelle haute des `DcContextMenu`. Une lentille basse, notamment la
 Bibliothèque, ne peut donc plus changer de plan lorsqu’un menu contextuel
 imbriqué s’ouvre. Cette correction ne modifie ni les constantes optiques
 Liquid, ni le SDF, ni le dialogue Conditions qui reste en pause.
+
+**Clôture palette / Liquid / Scroll / coque Conditions — 27 août 2026 :** la
+palette grise numérique est **STABLE** : `--dc-gray-245-005` porte le texte
+principal (`245` sombre / `5` clair), `--dc-gray-165-045` le texte secondaire
+et le thumb Scroll (`165` sombre / `45` clair), tandis que Danger reste
+`rgb(200 0 0)`. Les alias de rôle historiques restent uniquement de
+compatibilité tant qu'ils ont des consommateurs. Le matériau Liquid unique et
+ses deux modes de composition **Structural / Overlay** sont **STABLES** : ils
+partagent rayon `18 px`, réserve d'arête `1 px`, inset structurel `14 px`,
+distance extérieure → contenu `15 px`, SDF, rim, bevel, réponse curseur,
+modèle d'émetteur et géométrie entière. `DcScrollArea` est **STABLE** ;
+Conditions est sa première occurrence **COVERED**. Sa coque `DcOverlayDialog`
+est également **COVERED** pour matériau, rayon, inset, fermeture déjà couverte
+et géométrie structurelle. Les cartes, le contenu/header, les dimensions
+adaptatives et la future grille Conditions restent **LEGACY / DIFFÉRÉS**. La
+validation de clôture est acquise : `115/115` tests, build/typecheck,
+validateurs normal et strict à `0` erreur stricte (`742` dettes legacy,
+`29` styles dynamiques non résolus), frontières, certification runtime et
+`git diff --check` conformes ; baseline COVERED vide.
 
 **Compatibilité connue — Skia Graphite :** à scène, URL, viewport, DPR, GPU et
 ANGLE identiques, Chrome 151 avec `Skia Backend = GraphiteDawnD3D11` produit une
@@ -105,10 +124,35 @@ les overrides existaient encore. L'état intermédiaire était donc de `751`
 dette(s) legacy et `16` erreur(s) strictes, soit `767` signaux réels (`−23`
 depuis `790`, et non `−39`). L'audit a ensuite supprimé les overrides devenus
 obsolètes ou replacé leur invariant structurel dans la recette commune, sans
-fingerprint ni rebaseline. Le résultat courant est de `741` dette(s) legacy et
-`0` erreur stricte, soit `−49` signaux réels depuis `790` (`−26` pendant cette
-clôture).
+fingerprint ni rebaseline. Le résultat de cette clôture était de `741` dette(s)
+legacy et `0` erreur stricte, soit `−49` signaux réels depuis `790` (`−26`
+pendant cette clôture). Le décompte courant est consigné dans l'état actuel,
+avec le périmètre Scroll promu depuis.
 ## Étapes terminées
+
+- **Dialogue Conditions — coque Liquid Overlay, 26 août 2026, COVERED :** la surface
+  extérieure utilise maintenant `DcOverlayDialog` / `DcLiquidOverlay` : mode
+  Overlay du matériau Liquid unique, rayon `18 px`, voile de profondeur
+  transparent `blur(10 px)`, aucune bordure CSS, réserve Liquid `1 px` puis
+  inset structurel utile `14 px` (distance extérieure → contenu `15 px`). Le X conserve son action commune
+  et son placement absolu, recalé à ce même inset. Les cartes, leur contenu et
+  la stratégie future de hauteur/réactivité restent **LEGACY / DIFFÉRÉS** ; la
+  liste est désormais la première occurrence `DcScrollArea` COVERED décrite
+  ci-dessous. La coque est **COVERED** pour le matériau Liquid Overlay, le
+  rayon `18 px`, la réserve `1 px` + inset structurel `14 px`, la fermeture
+  déjà couverte et sa géométrie structurelle. Cartes, header/contenu, tailles
+  finales adaptatives et future grille restent explicitement hors couverture.
+
+- **Scroll Conditions — `DcScrollArea` STABLE / COVERED, 26 août 2026 :** la liste du
+  dialogue consomme le contrat commun stable, verticalement dans son
+  inset structurel utile `14 px` : rail neutre `6 px`, centré `4 / 4`, piste
+  transparente et pouce `--dc-gray-165-045` (`165` sombre / `45` clair),
+  décision humaine désormais promue dans le contrat stable. L'audit du 26 août a
+  confirmé qu'un Overlay doit réserver son pixel d'arête optique avant ce
+  couloir, pour conserver la lecture réelle `4 / 6 / 4`. Il n'est rendu qu'en overflow et ne réserve aucune
+  largeur au contenu ; molette, clavier et drag restent disponibles. Aucun autre
+  scroll applicatif n'est migré. Conditions est l'occurrence **COVERED** ; les
+  cartes et toute stratégie future de hauteur/réactivité restent hors périmètre.
 
 - **Trigger Conditions — clôture COVERED, 25 août 2026 :** `DcAction` expose
   désormais la composition générique texte compacte colorée et délègue sa
@@ -328,7 +372,7 @@ clôture).
   (`UiCatalogHarness.vue`), déclare Vue et Quasar comme dépendances explicites
   et ne contient aucune dépendance inverse ni identité runtime BuildPlanner ;
   `npm run ui:boundaries` le verrouille. La matrice dérivée
-  `src/catalog/runtimeCertification.ts` couvre les **17** entrées `STABLE` du
+  `src/catalog/runtimeCertification.ts` couvre les **18** entrées `STABLE` du
   registre, chacune avec un statut explicite. Les sentinelles de mutation
   vérifient sombre/clair, tokens, variantes et états réellement couverts ; la
   certification package ne remplace pas la certification séparée des
@@ -337,7 +381,8 @@ clôture).
 - `Frost Tooltip simple` a été **FIXED_AND_CERTIFIED** : le portail global
   rendait auparavant sa forme simple avec la classe legacy `.frost-tooltip`,
   dont le fond dépendait de `--frost-base`. Il rend désormais `DcTooltip` pour
-  le seul cas simple ; fond `--dc-frost-base`, liseré `--dc-frost-rim`, rayon
+  le seul cas simple ; pigments gris `--dc-gray-024-243` et
+  `--dc-gray-040-235`, rayon
   `--dc-radius-action`, bord matériel et typographie Contenu UI proviennent du
   socle commun, même sous `Teleport`. Les tooltips riches et la fiche riche de
   slot restent explicitement legacy et hors de cette correction.
@@ -354,8 +399,8 @@ clôture).
   **Contenu UI** (`Roboto / 12 px / 700 / 1`) sont canoniques. Une aide,
   description ou tooltip réellement multiligne conserve Contenu UI avec la
   règle de composition `line-height: 1.5`, sans créer une troisième
-  typographie. La couleur reste indépendante via `--dc-text` ou
-  `--dc-text-muted`. `DcAction text`, DcField Search, Frost Tooltip simple et
+  typographie. La couleur reste indépendante via `--dc-gray-245-005` ou
+  `--dc-gray-165-045`. `DcAction text`, DcField Search, Frost Tooltip simple et
   les lignes compactes du menu contextuel couvert pointent désormais vers
   ces rôles ; micro-labels, uppercase, sous-titres, recettes métier et
   tooltips riches restent explicitement spécifiques / à auditer. Le layout,
@@ -482,8 +527,9 @@ clôture).
 - Les overlays Liquid Bibliothèque, Panoplie, conflit et remplacement gardent
   encore l'intégration legacy du renderer : ceci ne constitue pas une migration
   déclarative vers `DcLiquidOverlay`. Leur géométrie CSS est toutefois commune
-  et validée : `box-sizing: border-box`, aucune bordure CSS physique, contenu
-  à `14 px` depuis le border-box extérieur, header `34 px` en grille
+  et validée : `box-sizing: border-box`, aucune bordure CSS physique, réserve
+  Liquid `1 px` puis inset structurel utile `14 px` (distance extérieure →
+  contenu `15 px`), header `34 px` en grille
   `1fr auto 1fr`, action d'extrémité dans la dernière colonne avec `justify-self: end`,
   sans compensation locale `top`/`right`/`transform` et sur coordonnées
   finales entières. Les quatre mesures donnent `14 px` top/right. La bordure
@@ -626,7 +672,7 @@ clôture).
 - Décision DA humaine : le focus clavier canonique de `DcAction` est la
   proposition **B**. Il utilise exclusivement `:focus-visible` : fond,
   dimensions, rayon, ombre et glyph restent identiques au repos ; seule la
-  bordure unique devient la fondation commune `--dc-focus` (sombre
+  bordure unique devient le pigment commun `--dc-gray-255-000` (sombre
   `rgb(255 255 255)`, clair `rgb(0 0 0)`). Aucun ring, outline externe, halo, radial ou
   traitement au clic souris ne fait partie de ce contrat. Cette règle couvre
   `DcAction icon` et `DcAction text` neutre, jamais les futures actions Frost
@@ -680,7 +726,7 @@ clôture).
   variant="number-dense"` stabilise uniquement la capacité 3 (`0–995`) :
   `48 × 28 px`, rayon `10 px`, bord Frost unique, pigment de premier niveau,
   sans ombre/cursor light, Contenu UI `12 px / 700 / 1`, chiffres tabulaires,
-  padding spécifique `8 px × 2` et focus-visible par liseré `--dc-focus`.
+  padding spécifique `8 px × 2` et focus-visible par liseré `--dc-gray-255-000`.
   La prévérification navigateur a mesuré `995 = 20.65625 px` pour une avance
   tabulaire `6.890625 px`, dans les `30 px` disponibles après bordures et
   padding. Les douze témoins Base/Parcho emploient ce contrat sans modifier
@@ -946,18 +992,17 @@ clôture).
   future taille minimale, la stratégie reste **DIFFÉRÉE** sans shrink
   automatique. Les cartes/panneaux de panoplie et les autres composants
   historiques restent `LEGACY` ou `EXPERIMENTAL` jusqu'à leur migration dédiée.
-- Les overlays Liquid comparables emploient une géométrie CSS commune de
-  `14 px` top/right depuis leur border-box extérieur, sans bordure CSS et sans
-  compensation locale de l'action de fermeture. Leur renderer reste
+- Les overlays Liquid comparables dérivent la même géométrie CSS : réserve
+  `1 px` + inset structurel utile `14 px`, soit `15 px` depuis leur border-box
+  extérieur, sans bordure CSS et sans compensation locale de l'action de
+  fermeture. Leur renderer reste
   l'intégration legacy actuelle ; la migration déclarative `DcLiquidOverlay`
   n'est pas commencée.
-- Les scrolls sont volontairement différés : aucune standardisation ou
-  migration avant la reprise de la refonte minutieuse et la validation d'une
-  zone de référence. Les mesures actuelles (rail, pouce et décalage) sont une
-  **référence BuildPlanner provisoire**, pas un contrat universel STABLE ; les
-  invariants déjà canoniques restent l'absence de double marge artificielle,
-  l'absence de saut de layout et la géométrie entière. Le chantier scroll
-  reste un checkpoint obligatoire avant la conformité finale de BuildPlanner.
+- `DcScrollArea` est désormais **STABLE** : sa première occurrence Conditions
+  est **COVERED**, avec l'absence de double marge artificielle, l'absence de
+  saut de layout et la géométrie entière. Aucune autre surface ne peut en
+  déduire une migration automatique : les scrolls legacy restent à auditer et
+  à traiter dans leur passe dédiée.
 - La refonte visuelle des racks non équivalents reste volontairement différée.
   Un rack qui correspond déjà exactement au contrat `DcCompactRack` peut être
   migré vers le socle, mais aucun gap, inset, coque ou radial local ne doit être

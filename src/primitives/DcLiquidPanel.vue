@@ -18,6 +18,7 @@ const classes = computed(() => ['dc-liquid-panel', props.primary && 'dc-liquid-p
     v-bind="$attrs"
     :class="classes"
     data-liquid-panel
+    data-liquid-composition="structural"
     :data-liquid-primary="primary ? '' : undefined"
     :data-liquid-exterior-rim="exteriorRimOnly ? '' : undefined"
   >

@@ -1,3 +1,5 @@
+import { LIQUID_MATERIAL } from './contracts'
+
 /**
  * Sources de référence déplacées sans altération fonctionnelle depuis le
  * renderer historique. Les hash SHA-256 sont contrôlés par les tests de
@@ -7,6 +9,9 @@ export const VERTEX_SHADER_SOURCE = `#version 300 es
 in vec2 a_position;
 void main() { gl_Position = vec4(a_position, 0.0, 1.0); }`
 
+/* Le corps commun ci-dessous est la recette unique du verre. La sortie
+   Overlay est dérivée de cette même source et ne remplace que la composition
+   alpha/transmission, jamais SDF, rim, bevel ou lumière. */
 export const FRAGMENT_SHADER_SOURCE = `#version 300 es
 precision highp float;
 out vec4 outColor;
@@ -184,11 +189,11 @@ vec3 emitterCursorLight(vec2 p) {
     vec4 bounds = u_emitterBounds[i];
     float distance = roundedEmitterDistance(p, bounds, u_emitters[i].x);
     float distanceSquared = distance * distance;
-    float focused = 1.32 * exp(-distanceSquared / (2.0 * 50.0 * 50.0));
+    float focused = 1.32 * exp(-distanceSquared / (2.0 * ${LIQUID_MATERIAL.cursor.focusedRadius}.0 * ${LIQUID_MATERIAL.cursor.focusedRadius}.0));
     // Les éléments fixes conservent seulement le foyer du curseur. Sa portée
     // diffuse convient à une source unique mobile, mais s'additionnerait sur
     // toute la longueur de plusieurs cartes de pano.
-    float field = focused * (u_emitters[i].w / .56);
+    float field = focused * (u_emitters[i].w / ${LIQUID_MATERIAL.emitter.strength});
     light += u_emitterColors[i].rgb * field * emitterVisibility(p, bounds, u_emitters[i].x, u_emitters[i].y);
   }
   return light;
@@ -212,7 +217,7 @@ void main() {
   float nearestLensDistance = 1e6;
   float selectedLensArea = 1e20;
   float primaryLens = 0.0;
-  float lensRadius = 18.0;
+  float lensRadius = ${LIQUID_MATERIAL.radius}.0;
   float exteriorRimOnly = 0.0;
   bool selectedInside = false;
 
@@ -243,7 +248,7 @@ void main() {
   vec2 halfSize = .5 * lens.zw;
   float radius = min(halfSize.y, lensRadius);
   float d = sdRoundBox(local, halfSize, radius);
-  float edgeAA = 1.0;
+  float edgeAA = ${LIQUID_MATERIAL.sdf.edgeAA}.0;
   float inside = 1.0 - smoothstep(-edgeAA, edgeAA, d);
   float outside = smoothstep(9.0, 0.0, d) * (1.0 - inside);
 
@@ -253,7 +258,7 @@ void main() {
     sdRoundBox(local + e.yx, halfSize, radius) - sdRoundBox(local - e.yx, halfSize, radius)
   );
   vec2 normal = grad / max(length(grad), .0001);
-  float bevel = 1.0 - smoothstep(.5, 11.5, -d);
+  float bevel = 1.0 - smoothstep(${LIQUID_MATERIAL.bevel.near}, ${LIQUID_MATERIAL.bevel.far}, -d);
   float sizeFactor = clamp(halfSize.y / 33.0, .7, 1.3);
   float calibratedProfile = .28 * bevel + .72 * bevel * bevel;
   vec2 refractedPx = p + normal * calibratedProfile * 17.0 * sizeFactor;
@@ -267,7 +272,7 @@ void main() {
   float opacity = baseOpacity * (.26 + .74 * bevel);
 
   float key = 0.0;
-  float rimProfile = smoothstep(1.35, .10, abs(d));
+  float rimProfile = smoothstep(${LIQUID_MATERIAL.rim.outer}, ${LIQUID_MATERIAL.rim.inner}, abs(d));
   // Son bord reste neutre et uniforme, simplement plus présent afin de rester
   // lisible sur le fond sombre sans inventer une direction de lumière.
   float rim = rimProfile * (.22 + .88 * key);
@@ -316,8 +321,8 @@ void main() {
   float virtualField = traceEnabled * primaryLens * (virtualDiffuse + virtualFocused);
   // Hors du bouton, ce même point animé devient un émetteur Frost canonique :
   // même présence diffuse et même foyer que les slots colorés fixes.
-  float virtualEmitterDiffuse = traceEnabled * .56 * exp(-(virtualDistance * virtualDistance) / (2.0 * 184.0 * 184.0));
-  float virtualEmitterFocused = traceEnabled * 1.32 * exp(-(virtualDistance * virtualDistance) / (2.0 * 50.0 * 50.0));
+  float virtualEmitterDiffuse = traceEnabled * ${LIQUID_MATERIAL.emitter.strength} * exp(-(virtualDistance * virtualDistance) / (2.0 * ${LIQUID_MATERIAL.emitter.diffuseRadius}.0 * ${LIQUID_MATERIAL.emitter.diffuseRadius}.0));
+  float virtualEmitterFocused = traceEnabled * 1.32 * exp(-(virtualDistance * virtualDistance) / (2.0 * ${LIQUID_MATERIAL.cursor.focusedRadius}.0 * ${LIQUID_MATERIAL.cursor.focusedRadius}.0));
   float virtualEmitterEnergy = (virtualEmitterDiffuse + virtualEmitterFocused) * (1.0 - primaryLens);
   vec2 virtualDirection = virtualCursorDelta / max(virtualDistance, .001);
   // Les couleurs suivent le sens du trajet, et non l'axe de l'écran. Ainsi
@@ -334,8 +339,8 @@ void main() {
   // du panneau auquel il appartient. Cela rend la transition continue entre
   // les panneaux, y compris quand le curseur est à l'intérieur de l'un d'eux.
   float cursorDistance = length(cursorDelta);
-  float diffuseField = .78 * exp(-(cursorDistance * cursorDistance) / (2.0 * 250.0 * 250.0));
-  float focusedField = 1.32 * exp(-(cursorDistance * cursorDistance) / (2.0 * 50.0 * 50.0));
+  float diffuseField = .78 * exp(-(cursorDistance * cursorDistance) / (2.0 * ${LIQUID_MATERIAL.cursor.diffuseRadius}.0 * ${LIQUID_MATERIAL.cursor.diffuseRadius}.0));
+  float focusedField = 1.32 * exp(-(cursorDistance * cursorDistance) / (2.0 * ${LIQUID_MATERIAL.cursor.focusedRadius}.0 * ${LIQUID_MATERIAL.cursor.focusedRadius}.0));
   float cursorField = diffuseField + focusedField;
   float edgeReceiver = pow(bevel, .78);
   float cursorReflection = u_cursorActive * inside * min(cursorField, 1.0) * (1.0 - exteriorRimOnly);
@@ -423,7 +428,7 @@ export const OVERLAY_FRAGMENT_SHADER_SOURCE = FRAGMENT_SHADER_SOURCE.replace(
 
 export const LIQUID_SHADER_REFERENCE_HASHES = {
   vertex: '20eda84792fbcb420148252b3b609ef6f1df84e20311769843f5af616906c302',
-  fragment: '7bc6bf950daf32e27e66294536110ea8246c73b329a03cf09678c2d672a48c84',
+  fragment: '59c9377390858936a02063cfc58df8fec2ad15cb990f938cfab4a1e0cca6891c',
   // Sortie strictement transparente hors lentille.
-  overlay: 'd0d25e8da57a3479a8e48a96f14b6d995f051638e8c1293fbdcf65e57cfd1d22',
+  overlay: 'e84303b6b46ca1b9abaf5ab7be154800c63e9f3fd7d286392354dde28ea2fb32',
 } as const

@@ -4,8 +4,19 @@
      propriété ne rend pas la police monospace : les lettres et signes restent
      proportionnels. */
   font-variant-numeric: tabular-nums;
-  --dc-text: rgb(245 245 245);
-  --dc-text-muted: rgb(165 165 165);
+  /* Palette grise canonique : les noms décrivent uniquement le couple de
+     pigments sombre/clair, jamais leur usage. */
+  --dc-gray-245-005: rgb(245 245 245);
+  --dc-gray-165-045: rgb(165 165 165);
+  --dc-gray-024-243: rgb(24 24 24);
+  --dc-gray-030-240: rgb(30 30 30);
+  --dc-gray-050-230: rgb(50 50 50);
+  --dc-gray-040-235: rgb(40 40 40);
+  --dc-gray-255-000: rgb(255 255 255);
+  /* Alias de compatibilité, dépréciés : les recettes canoniques consomment
+     désormais les pigments numériques ci-dessus. */
+  --dc-text: var(--dc-gray-245-005);
+  --dc-text-muted: var(--dc-gray-165-045);
   /* Les deux seuls rôles typographiques génériques validés à ce stade. */
   --dc-type-label: 800 14px/1 var(--dc-font-ui);
   /* Rôle de contenu mono-ligne. Les contenus réellement multi-lignes
@@ -14,7 +25,7 @@
   /* Neutres de surface canoniques : x sombre pair, clair = 255 - x / 2.
      Texte, focus et danger gardent leurs contraintes propres et ne suivent
      pas cette dérivation. */
-  --dc-frost-base: rgb(24 24 24);
+  --dc-frost-base: var(--dc-gray-024-243);
   /* Frost accentué canonique : pigment opaque validé dans l'application
      pilote, distinct du neutre canonique. */
   --dc-frost-colored-base: rgb(23 24 30);
@@ -25,16 +36,17 @@
   --dc-frost-colored-rest-radial-stop: 73%;
   --dc-frost-colored-asserted-rim-accent-weight: 76%;
   --dc-frost-colored-asserted-rim-neutral: white;
-  --dc-frost-stacked-base: rgb(30 30 30);
-  --dc-frost-selected-base: rgb(50 50 50);
+  --dc-frost-stacked-base: var(--dc-gray-030-240);
+  --dc-frost-selected-base: var(--dc-gray-050-230);
   /* Même pigment résolu que la sélection neutre aujourd'hui, mais avec une
      sémantique distincte : l'état pressed d'une action reste transitoire. */
   --dc-frost-action-pressed-bg: var(--dc-frost-selected-base);
-  --dc-frost-rim: rgb(40 40 40);
+  --dc-frost-rim: var(--dc-gray-040-235);
   /* Rôle sémantique de focus partagé ; les primitives décident si elles
      utilisent réellement :focus-visible. */
-  --dc-focus: rgb(255 255 255);
-  /* Alias de compatibilité Frost : --dc-focus est l'autorité canonique. */
+  --dc-focus: var(--dc-gray-255-000);
+  /* Alias de compatibilité Frost : le pigment gris numérique est l'autorité
+     canonique ; le rôle Focus reste consommé par les primitives. */
   --dc-frost-focus-rim: var(--dc-focus);
   --dc-frost-focus-halo:
     0 0 3px rgb(255 255 255 / 82%),
@@ -74,6 +86,21 @@
   --dc-radius-compact: 10px;
   --dc-space-panel: 14px;
   --dc-space-content: 8px;
+  /* Liquid unique : la réserve d'arête, l'inset utile et la distance totale
+     vers le contenu sont dérivés une seule fois, pour Structural et Overlay. */
+  --dc-liquid-edge-reserve: 1px;
+  --dc-liquid-structural-inset: var(--dc-space-panel);
+  --dc-liquid-content-inset: calc(var(--dc-liquid-edge-reserve) + var(--dc-liquid-structural-inset));
+  /* Scroll — géométrie expérimentale issue de la décision humaine. Les deux
+     couloirs réemploient les gaps communs ; rail et marges se déduisent sans
+     jamais réserver de largeur au contenu. */
+  --dc-scroll-gap-8: var(--dc-space-content);
+  --dc-scroll-gap-14: var(--dc-space-panel);
+  --dc-scroll-size-gap-8: 4px;
+  --dc-scroll-size-gap-14: 6px;
+  /* La piste ne peint rien. Le pouce expérimental consomme directement le
+     pigment gris secondaire canonique, sans token de couleur Scroll dédié. */
+  --dc-scroll-track: transparent;
   --dc-space-compact-inset: 3px;
   --dc-material-border-width: 1px;
   --dc-catalog-backdrop: rgb(8 9 11);
@@ -89,20 +116,20 @@
 }
 
 .dc-theme-dark {
-  --dc-text: rgb(245 245 245);
-  --dc-text-muted: rgb(165 165 165);
-  --dc-frost-base: rgb(24 24 24);
+  --dc-gray-245-005: rgb(245 245 245);
+  --dc-gray-165-045: rgb(165 165 165);
+  --dc-gray-024-243: rgb(24 24 24);
+  --dc-gray-030-240: rgb(30 30 30);
+  --dc-gray-050-230: rgb(50 50 50);
+  --dc-gray-040-235: rgb(40 40 40);
+  --dc-gray-255-000: rgb(255 255 255);
   --dc-frost-colored-base: rgb(23 24 30);
   --dc-frost-colored-rest-radial-size: 118px;
   --dc-frost-colored-rest-radial-alpha: 15%;
   --dc-frost-colored-rest-radial-stop: 73%;
   --dc-frost-colored-asserted-rim-accent-weight: 76%;
   --dc-frost-colored-asserted-rim-neutral: white;
-  --dc-frost-stacked-base: rgb(30 30 30);
-  --dc-frost-selected-base: rgb(50 50 50);
   --dc-frost-action-pressed-bg: var(--dc-frost-selected-base);
-  --dc-frost-rim: rgb(40 40 40);
-  --dc-focus: rgb(255 255 255);
   --dc-frost-focus-rim: var(--dc-focus);
   --dc-danger: rgb(200 0 0);
   --dc-action-destructive-foreground: var(--dc-danger);
@@ -120,20 +147,20 @@
 .dc-theme-light {
   /* Neutres de surface canoniques : clair = 255 - sombre / 2.
      Les autres fondations conservent leurs contraintes propres. */
-  --dc-text: rgb(10 10 10);
-  --dc-text-muted: rgb(90 90 90);
-  --dc-frost-base: rgb(243 243 243);
+  --dc-gray-245-005: rgb(5 5 5);
+  --dc-gray-165-045: rgb(45 45 45);
+  --dc-gray-024-243: rgb(243 243 243);
+  --dc-gray-030-240: rgb(240 240 240);
+  --dc-gray-050-230: rgb(230 230 230);
+  --dc-gray-040-235: rgb(235 235 235);
+  --dc-gray-255-000: rgb(0 0 0);
   --dc-frost-colored-base: rgb(250 251 253);
   --dc-frost-colored-rest-radial-size: 118px;
   --dc-frost-colored-rest-radial-alpha: 12%;
   --dc-frost-colored-rest-radial-stop: 73%;
   --dc-frost-colored-asserted-rim-accent-weight: 64%;
   --dc-frost-colored-asserted-rim-neutral: rgb(29 29 31 / 34%);
-  --dc-frost-stacked-base: rgb(240 240 240);
-  --dc-frost-selected-base: rgb(230 230 230);
   --dc-frost-action-pressed-bg: var(--dc-frost-selected-base);
-  --dc-frost-rim: rgb(235 235 235);
-  --dc-focus: rgb(0 0 0);
   --dc-frost-focus-rim: var(--dc-focus);
   /* Danger est une exception chromatique sémantique : identique dans les deux thèmes. */
   --dc-danger: rgb(200 0 0);

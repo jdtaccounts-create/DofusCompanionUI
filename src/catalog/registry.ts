@@ -1,25 +1,25 @@
 import type { UiCatalogEntry } from './types'
 
 const commonTokens = [
-  '--dc-font-ui', '--dc-type-label', '--dc-type-content', '--dc-text', '--dc-text-muted',
+  '--dc-font-ui', '--dc-type-label', '--dc-type-content', '--dc-gray-245-005', '--dc-gray-165-045',
   '--dc-radius-liquid', '--dc-radius-action', '--dc-radius-compact',
   '--dc-space-panel', '--dc-space-content', '--dc-material-border-width',
 ] as const
 
 export const UI_CATALOG = [
   {
-    id: 'liquid-panel', role: 'Grand panneau structurel', material: 'liquid-structural', status: 'stable',
+    id: 'liquid-panel', role: 'Grand panneau structurel', material: 'liquid', status: 'stable',
     variants: ['default', 'primary-action'], allowedProps: ['as', 'primary', 'exteriorRimOnly'],
-    tokenRefs: ['--dc-radius-liquid'], states: ['idle', 'cursor-lit'],
-    foundationRefs: ['radius-liquid', 'integer-geometry'],
+    tokenRefs: ['--dc-radius-liquid', '--dc-liquid-edge-reserve', '--dc-liquid-structural-inset', '--dc-liquid-content-inset'], states: ['idle', 'cursor-lit'],
+    foundationRefs: ['radius-liquid', 'liquid-edge-reserve', 'space-panel', 'integer-geometry'],
     documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#2-liquide-glass',
     forbiddenCustomizations: ['rayon local', 'bord CSS de secours', 'halo local'],
   },
   {
-    id: 'liquid-overlay', role: 'Fenêtre Liquid Glass superposée', material: 'liquid-overlay', status: 'stable',
+    id: 'liquid-overlay', role: 'Fenêtre Liquid Glass superposée', material: 'liquid', status: 'stable',
     variants: ['context-menu', 'dialog', 'workspace'], allowedProps: ['as'],
-    tokenRefs: ['--dc-radius-liquid', '--dc-space-panel'], states: ['open', 'cursor-lit'],
-    foundationRefs: ['radius-liquid', 'space-panel', 'integer-geometry'],
+    tokenRefs: ['--dc-radius-liquid', '--dc-liquid-edge-reserve', '--dc-liquid-structural-inset', '--dc-liquid-content-inset'], states: ['open', 'cursor-lit'],
+    foundationRefs: ['radius-liquid', 'liquid-edge-reserve', 'space-panel', 'integer-geometry'],
     documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#3-frost',
     forbiddenCustomizations: ['fond opaque noir', 'contour CSS de secours', 'position demi-pixel'],
   },
@@ -50,6 +50,13 @@ export const UI_CATALOG = [
     foundationRefs: ['frost-base', 'frost-rim', 'radius-action', 'radius-compact', 'control-compact-height', 'material-border-width', 'focus', 'type-content-ui', 'numeric-tabular', 'integer-geometry'],
     states: ['idle', 'hover', 'focus-visible'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#35-frost-field',
     forbiddenCustomizations: ['fond focus opaque', 'double contour', 'halo interne'],
+  },
+  {
+    id: 'scroll-area', role: 'Zone de défilement neutre', material: 'composition', status: 'stable',
+    variants: ['vertical-gap-8', 'vertical-gap-14', 'horizontal-gap-8', 'horizontal-gap-14'], allowedProps: ['axis', 'gap', 'label'], tokenRefs: ['--dc-scroll-gap-8', '--dc-scroll-gap-14', '--dc-scroll-size-gap-8', '--dc-scroll-size-gap-14', '--dc-scroll-track', '--dc-gray-165-045'],
+    foundationRefs: ['space-content', 'space-panel', 'text-muted', 'scroll-geometry', 'integer-geometry'],
+    states: ['no-overflow', 'overflow', 'wheel', 'keyboard', 'drag'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#8-scroll-marges-et-densité',
+    forbiddenCustomizations: ['scrollbar globale', 'largeur réservée au contenu', 'ombre ou halo', 'couleur métier', 'cursor light'],
   },
   {
     id: 'segmented-choice', role: 'Choix exclusif segmenté', material: 'frost-colored', status: 'stable',
@@ -107,9 +114,9 @@ export const UI_CATALOG = [
     forbiddenCustomizations: ['promotion stable avant standardisation validée'],
   },
   {
-    id: 'context-menu', role: 'Template de menu contextuel', material: 'liquid-overlay', status: 'stable',
-    variants: ['context-menu'], allowedProps: ['as'], tokenRefs: ['--dc-radius-liquid', '--dc-space-panel'],
-    foundationRefs: ['radius-liquid', 'space-panel', 'space-content', 'integer-geometry'],
+    id: 'context-menu', role: 'Template de menu contextuel', material: 'liquid', status: 'stable',
+    variants: ['context-menu'], allowedProps: ['as'], tokenRefs: ['--dc-radius-liquid', '--dc-liquid-edge-reserve', '--dc-liquid-structural-inset', '--dc-liquid-content-inset'],
+    foundationRefs: ['radius-liquid', 'liquid-edge-reserve', 'space-panel', 'space-content', 'integer-geometry'],
     states: ['open'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#35-templates-de-composition',
     forbiddenCustomizations: ['nouveau matériau de menu', 'recette locale de déclencheur'],
   },
@@ -121,16 +128,16 @@ export const UI_CATALOG = [
     forbiddenCustomizations: ['variante descriptive', 'sous-texte', 'ombre locale', 'ripple', 'cursor light', 'foreground destructif local'],
   },
   {
-    id: 'overlay-dialog', role: 'Template de dialogue superposé', material: 'liquid-overlay', status: 'stable',
-    variants: ['dialog'], allowedProps: ['as'], tokenRefs: ['--dc-radius-liquid', '--dc-space-panel'],
-    foundationRefs: ['space-panel', 'integer-geometry'],
+    id: 'overlay-dialog', role: 'Template de dialogue superposé', material: 'liquid', status: 'stable',
+    variants: ['dialog'], allowedProps: ['as'], tokenRefs: ['--dc-radius-liquid', '--dc-liquid-edge-reserve', '--dc-liquid-structural-inset', '--dc-liquid-content-inset'],
+    foundationRefs: ['radius-liquid', 'liquid-edge-reserve', 'space-panel', 'integer-geometry'],
     states: ['open'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#35-templates-de-composition',
     forbiddenCustomizations: ['bordure CSS de secours', 'géométrie de header locale'],
   },
   {
-    id: 'workspace-overlay', role: 'Template de surface de travail superposée', material: 'liquid-overlay', status: 'stable',
-    variants: ['workspace'], allowedProps: ['as'], tokenRefs: ['--dc-radius-liquid', '--dc-space-panel'],
-    foundationRefs: ['radius-liquid', 'space-panel', 'integer-geometry'],
+    id: 'workspace-overlay', role: 'Template de surface de travail superposée', material: 'liquid', status: 'stable',
+    variants: ['workspace'], allowedProps: ['as'], tokenRefs: ['--dc-radius-liquid', '--dc-liquid-edge-reserve', '--dc-liquid-structural-inset', '--dc-liquid-content-inset'],
+    foundationRefs: ['radius-liquid', 'liquid-edge-reserve', 'space-panel', 'integer-geometry'],
     states: ['open', 'cursor-lit'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#35-templates-de-composition',
     forbiddenCustomizations: ['matériau local', 'canvas par workspace'],
   },

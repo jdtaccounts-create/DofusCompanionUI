@@ -1,10 +1,13 @@
-/* Liquid templates own the neutral CSS shell required by the shared renderer:
-   the visual contour itself remains exclusively in the Liquid renderer. */
-.dc-context-menu {
+/* Liquid unique : Structural et Overlay réservent le même pixel de bord et
+   conservent le même inset utile. Les variables sont définies dans theme.css,
+   source commune de la géométrie : 1 px + 14 px = 15 px vers le contenu. */
+
+.dc-liquid-overlay {
   box-sizing: border-box;
   border: 0;
   border-radius: var(--dc-radius-liquid);
   background: transparent;
   box-shadow: none;
   overflow: hidden;
+  padding: var(--dc-liquid-edge-reserve);
 }
