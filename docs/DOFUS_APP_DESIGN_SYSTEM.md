@@ -5,7 +5,7 @@ Output:
 # Dofus Apps — système de design commun
 
 > **Statut :** règle canonique active pour les nouvelles interfaces et les
-> migrations. Dernière mise à jour canonique : **27 août 2026**.
+> migrations. Dernière mise à jour canonique : **28 août 2026**.
 >
 > **Portée :** BuildPlanner, CraftPlanner, Almanax et QuestPlanner. Une app peut
 > avoir ses propres composants métier, jamais sa propre grammaire visuelle.
@@ -125,18 +125,23 @@ aux superpositions. Ce ne sont pas deux recettes de verre.
   traverser la vue déjà présente, et cette vue reçoit un voile de profondeur
   transparent, flouté (`10 px`, sans teinte noire ajoutée) avant le verre. Une lentille structurelle est directement
   posée sur le fond de l'application et n'a pas ce voile.
-- **Géométrie commune Liquid (obligatoire) :** `--dc-liquid-edge-reserve`
-  vaut `1 px` et `--dc-liquid-structural-inset` vaut `14 px`. Toute surface
-  Liquid dérive donc sa distance extérieure → contenu unique à `15 px` via
-  `--dc-liquid-content-inset`. Structural peut matérialiser la réserve par une
-  bordure CSS transparente si son chemin historique l’exige ; Overlay la réserve
-  géométriquement sans bordure CSS physique. Aucun consommateur ne code `+1`,
-  `15 px`, un rayon ou un inset Liquid local. Un header de dialogue fait `34 px`
+- **Géométrie commune Liquid (obligatoire) :** toute surface Liquid compose une
+  **réserve d’arête de `1 px`** (`--dc-liquid-edge-reserve`) et un **inset
+  structurel de `14 px`** (`--dc-liquid-structural-inset`). Leur somme est une
+  mesure géométrique dérivée, jamais un gap ni un inset autonome. Structural peut
+  matérialiser la réserve par une bordure CSS transparente si son chemin historique
+  l’exige ; Overlay la réserve géométriquement sans bordure CSS physique. Aucun
+  consommateur ne code `+1`, la somme dérivée, un rayon ou un inset Liquid local.
+  Un header de dialogue fait `34 px`
   et emploie la grille
   `1fr auto 1fr` : titre en colonne centrale, action de fermeture en colonne
   droite avec `justify-self: end`. La grille est seule propriétaire de cette
   position : aucune compensation `top`, `right` ou `transform` ne lui est
-  ajoutée. Le shell final tombe sur des coordonnées CSS entières.
+  ajoutée. Le shell final tombe sur des coordonnées CSS entières. Le matériau
+  `DcLiquidOverlay` ne porte que la réserve d'arête ; `DcOverlayDialog` pose
+  son header à l'inset utile et compose sa zone de contenu sans compensation
+  locale. Lorsqu'elle est un `DcScrollArea`, son couloir stable de `14 px`
+  fournit l'unique séparation header → viewport, sans double inset.
 - Le bord neutre est une arête optique d'environ **1 px**. Ce n'est pas une
   bordure blanche : sa visibilité provient de l'anti-aliasing, du bevel, du
   contraste et des sources proches.
@@ -846,7 +851,8 @@ menus, modales et états sémantiques.
 | **Choix de genre BuildPlanner** | Frost segmenté | **COVERED par `DcSegmentedChoice`.** L'hôte compose la largeur métier `130 px` et mappe seulement ses deux valeurs métier vers les accents résolus cyan `rgb(26 184 255)` et rose `rgb(255 61 186)`. La primitive générique porte le choix exclusif, la coque `28 px`, le rim asserted de l'accent actif, le segment interne Frost coloré et le focus ; elle ne connaît ni genre, ni personnage, ni couleur métier. **Aucune émission, aucun `data-frost-surface`, aucun glow cursor.** |
 | **Cartes / panneaux de panoplie** | Frost coloré | **RÉFÉRENCE DE CHANTIER / EXPERIMENTAL / À REVALIDER.** Leur matériau et leur composition restent hors migration. Les **Item Slots d'équipement** associés à une panoplie sont distincts : ils sont `COVERED` par `frost-colored`, avec `tinted` sans palier actif et `asserted` dès qu'un palier est réellement actif. La couleur est toujours résolue par l'hôte ; la représentation matérielle Over/Exo FM reste différée. |
 | **Équipement avec condition non satisfaite** | Frost coloré | **STABLE / CANONIQUE pour les Item Slots COVERED.** L'hôte dérive la présence par slot depuis l'unique collection `conditionIssues`, puis applique le seul état générique `semanticState="danger"`. Danger masque temporairement toute identité accentuée : tous les profils, y compris le preset, reçoivent un seul radial et liseré Danger, sans émission ; fond Frost, ombre neutre, image et géométrie restent ceux du slot. Cette exception ne redéfinit ni les calculs de conditions, ni les cartes/panneaux de panoplie. |
-| **Trigger « Conditions (n) »** | Frost coloré | **COVERED par `DcAction` texte compacte colorée.** La variante générique compose `DcColoredFrost` avec `material="colored"`, `semanticState="danger"`, `density="dense"` et `variant="text"` : hauteur compacte `28 px`, rayon `10 px`, Contenu UI, padding/gap d'action texte et glyph `20 px`, sans identité métier dans le package. Danger décrit un état visuel d'alerte informative, non une action destructive. BuildPlanner garde l'unique collection `conditionIssues`, le compteur par source invalide, le libellé, l'icône, le placement dans la ligne des classes et l'ouverture du dialogue. Le dialogue « Problèmes de conditions » reste **LEGACY / FUTURE PASSE DA** ; seul son X déjà couvert conserve `DcAction icon`. |
+| **Trigger « Conditions (n) »** | Frost coloré | **COVERED par `DcAction` texte compacte colorée.** La variante générique compose `DcColoredFrost` avec `material="colored"`, `semanticState="danger"`, `density="dense"` et `variant="text"` : hauteur compacte `28 px`, rayon `10 px`, Contenu UI, padding/gap d'action texte et glyph `20 px`, sans identité métier dans le package. Danger décrit un état visuel d'alerte informative, non une action destructive. BuildPlanner garde l'unique collection `conditionIssues`, le compteur par source invalide, le libellé, l'icône, le placement dans la ligne des classes et l'ouverture du dialogue. |
+| **Dialogue « Problèmes de conditions »** | Liquid Overlay + Frost passive | **COVERED / STABLE pour son périmètre BuildPlanner validé.** Il assemble le template `DcOverlayDialog`, `DcScrollArea`, une grille dynamique de quatre cartes au plus et des primitives Frost existantes. Sa carte mesure `146 px` de haut, avec bord Frost `1 px` puis inset utile `14 px`, slot `116 × 116 px`, identité `58 + 58 px` et relevé dense local. Le corpus est exclusivement `conditionIssues` courant ; sa largeur commune runtime, son wrap naturel et la détection explicite des contradictions protègent le rendu réel. Cette composition applicative ne promeut pas la famille générique `item-card`, qui reste **EXPERIMENTAL / À REVALIDER**. L’icône Niveau demeure une dette visuelle séparée. |
 | **Item Slot d'équipement hors panoplie** | Frost neutre | **COVERED.** Au repos, il consomme le Frost neutre canonique, sans code couleur décoratif lié à un Over/Exo FM et sans hover visuel. Son pressed suit le contrat Item Slot lorsque l'occurrence est pressable ; `semanticState="danger"` peut temporairement prendre priorité si ses conditions sont invalides. Un Over ou un Exo de forgemagie ne modifie pas le matériau du Slot ; leur future représentation visuelle est **DEFERRED**. Les paramètres historiques rejetés (`saturate(1.42) brightness(1.14) contrast(1.06)`, radial, halo) sont conservés uniquement comme traçabilité et ne constituent ni une recette actuelle ni un backlog Slot. Les **cartes d'items hors panoplie** restent, elles, hors couverture. |
 | **Dofus, trophées et prysmaradites équipés** | Frost coloré | **COVERED.** Leur intégration consomme `DcColoredFrost` au rayon compact avec `accentLevel="asserted"`. La couleur dominante reste résolue par l'hôte depuis leur propre icône, jamais par le package commun. Le hover est stable ; le pressed est opt-in et conserve le liseré accentué et l'émission. |
 | **Objet légendaire** | Frost coloré | **COVERED.** L'hôte associe la palette fixe cyan/blanc/rose au profil générique `preset-gradient` et au niveau générique `asserted`, sans extraction depuis l'icône. Ses trois radials et son liseré conique mono-arête sont intégrés sans glow CSS extérieur ; le dégradé diagonal de nom reste hors de la primitive. |
@@ -984,6 +990,15 @@ Les rôles sont consommés par les classes communes
 certifiées par mutation runtime. Un panneau de données répétitives ne reçoit
 pas de titre décoratif par défaut : seul un header qui explique réellement sa
 structure est conservé.
+
+`dense-data` ne définit aucune hauteur de ligne ni gap vertical générique :
+la géométrie reste celle de la composition hôte. Par défaut, une ligne suit
+donc la hauteur intrinsèque de son contenu. Un `min-height` local ne peut être
+introduit que lorsqu'une nécessité de composition ou une décision DA est
+explicitement documentée. Dans les cinq relevés BuildPlanner actuellement
+`COVERED` (statistiques principales et secondaires, Dommages, Résistances,
+Forgemagie globale), l'icône `18 px` détermine une ligne naturelle de `18 px`
+et le gap vertical local de données denses reste `4 px`.
 
 ## 8. Scroll, marges et densité
 

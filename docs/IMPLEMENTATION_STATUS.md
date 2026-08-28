@@ -1,6 +1,6 @@
 # Implementation status
 
-> Dernière mise à jour : **27 août 2026**.
+> Dernière mise à jour : **28 août 2026**.
 
 ## État actuel
 
@@ -47,16 +47,56 @@ et le thumb Scroll (`165` sombre / `45` clair), tandis que Danger reste
 compatibilité tant qu'ils ont des consommateurs. Le matériau Liquid unique et
 ses deux modes de composition **Structural / Overlay** sont **STABLES** : ils
 partagent rayon `18 px`, réserve d'arête `1 px`, inset structurel `14 px`,
-distance extérieure → contenu `15 px`, SDF, rim, bevel, réponse curseur,
-modèle d'émetteur et géométrie entière. `DcScrollArea` est **STABLE** ;
+SDF, rim, bevel, réponse curseur, modèle d'émetteur et géométrie entière.
+La somme des deux premières mesures est seulement une conséquence physique,
+jamais un gap ni un inset auteur. `DcScrollArea` est **STABLE** ;
 Conditions est sa première occurrence **COVERED**. Sa coque `DcOverlayDialog`
 est également **COVERED** pour matériau, rayon, inset, fermeture déjà couverte
-et géométrie structurelle. Les cartes, le contenu/header, les dimensions
-adaptatives et la future grille Conditions restent **LEGACY / DIFFÉRÉS**. La
+et géométrie structurelle : après la réserve d’arête, le template pose le
+header à l’inset structurel `14 px` et le couloir interne stable de
+`DcScrollArea` fournit l'unique gap header → viewport de `14 px`, sans double
+inset. Les cartes, les dimensions adaptatives et la future grille Conditions
+étaient alors **EXPERIMENTAL / DIFFÉRÉS**. La
 validation de clôture est acquise : `115/115` tests, build/typecheck,
 validateurs normal et strict à `0` erreur stricte (`742` dettes legacy,
 `29` styles dynamiques non résolus), frontières, certification runtime et
 `git diff --check` conformes ; baseline COVERED vide.
+
+**Conditions — dialogue et cartes, clôture humaine acquise le 28 août 2026 :**
+le dialogue réel est **COVERED / STABLE pour le périmètre BuildPlanner validé**,
+sans promotion d’une primitive générique `item-card`. Il assemble le template
+Liquid Overlay, `DcScrollArea` et des primitives Frost existantes. Chaque carte
+Frost passive fait `146 px` de haut : bord Frost `1 px`, inset utile `14 px`,
+slot `116 × 116 px`, identité `116 px` en deux zones `58 + 58 px` dont le nom
+Label UI et le type métier Contenu UI sont centrés verticalement. Horizontalement,
+le slot → identité fait `8 px`; identité → Conditions conserve le gap sémantique
+minimal `8 px`, auquel seul l’éventuel surplus d’égalisation des cartes peut
+s’ajouter. Le relevé dense local fait `16 px` d’icône, puis `4 px`, expression,
+`4 px`, valeur actuelle ; aucune collision n’est possible et seule cette valeur
+entre parenthèses consomme Danger. Le slot réemploie profil, niveau et pipeline
+d’accent du slot équipé homologue, sans Danger injecté par la carte ni fallback
+violet local.
+
+Le corpus est exclusivement la collection runtime `conditionIssues` des items
+invalides actuellement affichés, jamais le dataset global. Les noms et catégories
+réels sont mesurés : médiane courante, minimum sûr à quatre lignes, wrap naturel
+(`overflow-wrap: normal`, `word-break: normal`) et contrainte physique de quatre
+cartes. Une contradiction impossible est signalée explicitement. Toutes les cartes
+d’un même rendu reçoivent la largeur naturelle la plus exigeante après ce calcul ;
+ni slot, ni identité, ni Conditions ne s’étirent et le surplus va uniquement dans
+l’espace identité → Conditions. La grille Flex affiche au plus quatre cartes,
+centre la dernière rangée et dérive la largeur du dialogue de la rangée la plus
+large, `DcScrollArea` restant le garde-fou d’overflow. Les laboratoires,
+prévisualisations, scans globaux et mesures temporaires ont été retirés.
+
+Ce périmètre ne couvre pas la famille générale des cartes item, qui reste
+**EXPERIMENTAL / À REVALIDER**. L’icône Niveau des Conditions reste une dette
+visuelle séparée, sans changement de rendu dans cette clôture. Les titres de
+Panoplie, Bibliothèque, Conflit et Remplacement consomment Label UI
+(`14 px / 800 / 1`) et le pigment principal `--dc-gray-245-005`. « Ajouter la
+sélection » de Panoplie est couverte par `DcAction text` neutre; les cartes
+internes Panoplie/Bibliothèque et les contenus des dialogues de choix restent
+**LEGACY / HORS PÉRIMÈTRE**.
 
 **Compatibilité connue — Skia Graphite :** à scène, URL, viewport, DPR, GPU et
 ANGLE identiques, Chrome 151 avec `Skia Backend = GraphiteDawnD3D11` produit une
@@ -114,7 +154,8 @@ l'occurrence est `COVERED`. Les anciens laboratoires Niveau A/B/C, B1/B2/B3 et
 préviews d'en-tête ont été retirés du catalogue, remplacés par des specimens
 STABLE neutres. Le trigger **Conditions (n)** est désormais **COVERED** dans
 la ligne des classes par la composition `DcAction` texte compacte colorée ; le
-dialogue associé reste **LEGACY / FUTURE PASSE DA**.
+dialogue associé est désormais **COVERED / STABLE** dans son périmètre
+BuildPlanner validé, sans ouvrir la famille générale des cartes item.
 
 **Dette de validateur après promotion et clôture :** la baseline historique de
 passe était de `790` signaux. Le retrait initial des `16` fingerprints COVERED
@@ -134,14 +175,18 @@ avec le périmètre Scroll promu depuis.
   extérieure utilise maintenant `DcOverlayDialog` / `DcLiquidOverlay` : mode
   Overlay du matériau Liquid unique, rayon `18 px`, voile de profondeur
   transparent `blur(10 px)`, aucune bordure CSS, réserve Liquid `1 px` puis
-  inset structurel utile `14 px` (distance extérieure → contenu `15 px`). Le X conserve son action commune
-  et son placement absolu, recalé à ce même inset. Les cartes, leur contenu et
-  la stratégie future de hauteur/réactivité restent **LEGACY / DIFFÉRÉS** ; la
+  inset structurel utile `14 px`. Leur somme est une mesure dérivée, jamais un
+  gap ni un inset auteur. Le template
+  `DcOverlayDialog` porte le placement du header ; le couloir interne stable
+  de `DcScrollArea` fournit le seul gap header → viewport `14 px`. Le X
+  conserve son action commune et sa grille de header `34 px` centrée, sans
+  placement absolu. Les cartes et
+  leur stratégie future de hauteur/réactivité restent **EXPERIMENTAL / DIFFÉRÉS** ; la
   liste est désormais la première occurrence `DcScrollArea` COVERED décrite
   ci-dessous. La coque est **COVERED** pour le matériau Liquid Overlay, le
   rayon `18 px`, la réserve `1 px` + inset structurel `14 px`, la fermeture
-  déjà couverte et sa géométrie structurelle. Cartes, header/contenu, tailles
-  finales adaptatives et future grille restent explicitement hors couverture.
+  déjà couverte et sa géométrie structurelle. La carte, ses tailles finales
+  adaptatives et sa future grille restent explicitement hors couverture.
 
 - **Scroll Conditions — `DcScrollArea` STABLE / COVERED, 26 août 2026 :** la liste du
   dialogue consomme le contrat commun stable, verticalement dans son
@@ -165,12 +210,13 @@ avec le périmètre Scroll promu depuis.
   portées invalides, jamais le nombre de critères échoués ; le budget négatif
   reste indépendant. À `1920 × 1080` / DPR1, sombre et clair, le trigger
   apparaît à gauche sans déplacer la ligne des classes ni le cadre personnage;
-  clic, clavier, pressed et focus ouvrent toujours le dialogue legacy inchangé.
+  clic, clavier, pressed et focus ouvraient alors le dialogue legacy inchangé.
   Tests complets (`106/106`), typecheck, build, validateurs normal/strict
   (`0` erreur stricte ; `741` dettes legacy, `27` styles dynamiques non
   résolus), frontières, certification runtime et `git diff --check` sont
-  acquis. Le dialogue « Problèmes de conditions » reste **LEGACY / FUTURE
-  PASSE DA** hors son X couvert.
+  acquis. Le dialogue « Problèmes de conditions » est maintenant
+  **COVERED / STABLE** dans son périmètre validé ; cette promotion ne couvre
+  pas la famille générale des cartes item.
 
 - **Durcissement du validateur frontend — 24 août 2026 :** le parseur CSS lit
   désormais les déclarations multilignes, commentaires, fonctions imbriquées,
@@ -337,8 +383,10 @@ avec le périmètre Scroll promu depuis.
   `semanticState="danger"`, rayon compact et pressed natif, sans modifier le
   calcul de `conditionIssues`. Son compteur reste le nombre de sources
   invalides, jamais le nombre de critères échoués. La fenêtre « Problèmes de
-  conditions » reste **LEGACY / FUTURE PASSE DA**, hors son X déjà couvert par
-  `DcAction icon`. La validation technique du matériau Danger est acquise
+  conditions » est maintenant une composition **COVERED / STABLE** dans son
+  périmètre BuildPlanner validé, sans promotion de la famille générale
+  `item-card`. Le Danger reste exclusivement porté par les vrais Item Slots et
+  le trigger ; la validation technique du matériau Danger est acquise
   : build, `94/94` tests, validateurs normal et strict (zéro erreur stricte,
   `656` dettes legacy signalées), frontières du package et `git diff --check`
   sont conformes. En runtime, un équipement ordinaire valide → invalide →
@@ -528,8 +576,8 @@ avec le périmètre Scroll promu depuis.
   encore l'intégration legacy du renderer : ceci ne constitue pas une migration
   déclarative vers `DcLiquidOverlay`. Leur géométrie CSS est toutefois commune
   et validée : `box-sizing: border-box`, aucune bordure CSS physique, réserve
-  Liquid `1 px` puis inset structurel utile `14 px` (distance extérieure →
-  contenu `15 px`), header `34 px` en grille
+  Liquid `1 px` puis inset structurel utile `14 px`; leur somme est une mesure
+  dérivée, jamais un gap ni un inset auteur. Header `34 px` en grille
   `1fr auto 1fr`, action d'extrémité dans la dernière colonne avec `justify-self: end`,
   sans compensation locale `top`/`right`/`transform` et sur coordonnées
   finales entières. Les quatre mesures donnent `14 px` top/right. La bordure
@@ -751,6 +799,10 @@ avec le périmètre Scroll promu depuis.
   globale. Les titres décoratifs Dommages, Résistances et Tags sont retirés :
   la structure reste lisible par ses lignes ou contrôles. « Forgemagie
   globale » est conservé, car il identifie une agrégation métier autonome.
+  Les cinq relevés de statistiques ne possèdent aucun `min-height` de ligne
+  local : leur hauteur est intrinsèque à leur icône `18 px`; leur gap vertical
+  local de données denses reste `4 px`. Cette géométrie ne crée pas un second
+  profil de ligne dense-data et ne redéfinit pas le gap fonctionnel commun.
   Tags actifs et FM globale restent les régions flexibles gauche/droite ; aucun
   padding, min-height ou gap compensatoire ne comble la hauteur libérée.
   Micro-labels et compteur hors budget restent explicitement legacy / à
@@ -993,8 +1045,8 @@ avec le périmètre Scroll promu depuis.
   automatique. Les cartes/panneaux de panoplie et les autres composants
   historiques restent `LEGACY` ou `EXPERIMENTAL` jusqu'à leur migration dédiée.
 - Les overlays Liquid comparables dérivent la même géométrie CSS : réserve
-  `1 px` + inset structurel utile `14 px`, soit `15 px` depuis leur border-box
-  extérieur, sans bordure CSS et sans compensation locale de l'action de
+  d’arête `1 px` puis inset structurel utile `14 px`, sans bordure CSS et sans
+  compensation locale de l'action de
   fermeture. Leur renderer reste
   l'intégration legacy actuelle ; la migration déclarative `DcLiquidOverlay`
   n'est pas commencée.
