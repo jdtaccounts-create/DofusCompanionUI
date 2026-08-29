@@ -1,6 +1,6 @@
 # Dofus Companion — playbook frontend
 
-> **Statut :** méthode de travail active. Dernière mise à jour : **26 août 2026**.
+> **Statut :** méthode de travail active. Dernière mise à jour : **28 août 2026**.
 >
 > Ce document décrit **comment** faire évoluer le frontend. Les valeurs de matériau, de géométrie, de typographie et d’état restent définies dans le [design system](./DOFUS_APP_DESIGN_SYSTEM.md) et son registre.
 
@@ -26,6 +26,63 @@ En cas d’ambiguïté, une valeur ou une recette canonique vient du design syst
 ## C. Legacy, canonique et qualité
 
 `legacy` ne signifie ni « canonique », ni « mauvais ». Tant qu’une famille n’a pas eu sa passe dédiée, son rendu historique reste la référence de comparaison : il ne doit pas être amélioré opportunément. Une différence visuelle volontaire est autorisée seulement lorsqu’elle a été décidée dans une passe DA explicite, validée humainement, puis promue dans le contrat commun. Ce nouveau contrat remplace alors la référence legacy pour le périmètre concerné.
+
+### C.1 Audit de conformité complète
+
+Cette règle s’applique lorsque la demande porte sur la **conformité complète**
+d’un élément, d’une composition ou d’une famille. Une valeur runtime identique
+à une valeur canonique ne constitue pas, seule, une preuve de conformité :
+`padding: 14px`, par exemple, reste non conforme si le contrat exige que cette
+propriété provienne d’un token, d’une primitive, d’un template ou d’une variante
+canonique et qu’une recette locale la reproduit inutilement.
+
+Un audit complet vérifie simultanément :
+
+1. **Le rendu** : valeur calculée, géométrie, apparence et position finale.
+2. **Le câblage** : bonne source de vérité, token, primitive, template,
+   adaptateur ou variante ; aucune réimplémentation locale superflue d’un
+   contrat commun.
+3. **Les états pertinents** : repos, hover, active/pressed, disabled,
+   focus, variantes conditionnelles, overflow/scroll, responsive ou media
+   queries applicables, et thèmes sombre/clair lorsque le périmètre les rend
+   pertinents.
+
+L’audit parcourt l’intégralité de l’arbre UI utile, et non la seule coque ou
+le seul nœud racine : matériaux, pigments, typographies (taille, poids,
+line-height, `tabular-nums`), rayons, bords, insets, gaps, dimensions,
+pistes Grid/Flex, alignements, min/max sizing, icônes, contrôles, champs,
+scrolls, pseudo-éléments, classes conditionnelles et responsive en font partie
+lorsqu’ils participent au rendu ou au comportement.
+
+Pour chaque propriété couverte, le rapport doit préciser l’élément, la valeur
+runtime, sa source dans le code, la source canonique attendue lorsqu’elle
+existe, son effet concret et l’un des quatre classements exclusifs :
+
+- **A. CANONIQUE** : valeur correcte et réellement câblée à sa source de
+  vérité canonique.
+- **B. LOCAL JUSTIFIÉ** : valeur locale volontaire, hors fondation globale,
+  dont la nécessité structurelle est démontrée.
+- **C. LEGACY / NON CONFORME** : hardcode dupliquant un contrat, alias
+  déprécié, composant legacy équivalent, compensation historique, ou valeur
+  devenue inutile ou sans justification.
+- **D. DÉCISION HUMAINE REQUISE** : aucune règle ne permet de conclure ;
+  valeur répétée potentiellement partagée ou exception non démontrée.
+
+Une répétition ne justifie jamais à elle seule un nouveau token, une variante
+ou une fondation : elle est classée D jusqu’à décision humaine explicite. De
+même, si un composant commun couvre réellement un rôle, une implémentation
+locale visuellement identique n’est pas conforme sans justification
+architecturale explicite. Les aliases dépréciés, compensations `has-scroll`,
+min/max inutiles et recettes locales duplicatives doivent être signalés même
+si le rendu actuel paraît correct.
+
+La promotion exige une portée explicite : **COQUE COVERED** signifie que seule
+la surface a été auditée et câblée correctement ; **COMPOSITION COVERED**
+signifie que la coque et tous ses descendants participants le sont. Une
+occurrence ou famille ne peut être promue `COVERED`/`STABLE` qu’après rendu,
+géométrie, câblage et états pertinents validés, dette legacy supprimée ou
+explicitement hors périmètre/documentée, et validation humaine lorsqu’une DA
+est concernée.
 
 ## D. Classer le rôle avant l’apparence
 
@@ -54,7 +111,10 @@ Inversement, les occurrences du même rôle doivent partager le même contrat, s
 Une famille n’est pas terminée parce que la liste de travail connue est vide. Elle l’est seulement si son rôle est défini, son contrat est stable lorsqu’il doit être réutilisable, ses occurrences applicables sont couvertes ou explicitement classées ailleurs, les validations requises sont acquises, un audit de clôture n’a trouvé aucun membre comparable restant et le suivi persistant le reflète.
 
 - **STABLE** : contrat canonique réutilisable.
-- **COVERED** : occurrence/famille applicative utilisant correctement un contrat.
+- **COVERED** : occurrence/famille applicative dont le rendu, le câblage
+  canonique et les états pertinents ont été vérifiés sur le périmètre annoncé.
+  Employer explicitement `COQUE COVERED` si les descendants n’ont pas été
+  audités, et `COMPOSITION COVERED` seulement après audit de l’arbre utile.
 - **LEGACY** : compatibilité historique non migrée.
 - **EXPERIMENTAL** : recette visible ou référence de chantier non promue.
 - **UNCERTAIN** : validation humaine encore nécessaire.
