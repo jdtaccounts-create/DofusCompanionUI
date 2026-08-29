@@ -50,6 +50,30 @@ réutilisable. Ces valeurs ne servent jamais à faire artificiellement entrer un
 colonne dans la hauteur disponible : ce rôle appartient à une région
 explicitement flexible.
 
+### App Shell desktop BuildPlanner
+
+La grille principale desktop est une composition BuildPlanner canonique, pas
+une primitive générique. Ses deux panneaux Liquid Structural latéraux font
+chacun exactement `var(--dc-shell-side-panel-width)`, soit **`400 px`**. Les
+quatre espaces structurels — bords extérieur gauche/droit et séparations
+latéral → centre — consomment tous `var(--dc-space-panel)`, soit **`14 px`**.
+
+La seule règle de dimensionnement est :
+
+```css
+grid-template-columns:
+  var(--dc-shell-side-panel-width)
+  minmax(0, 1fr)
+  var(--dc-shell-side-panel-width);
+```
+
+Le centre est donc l'unique piste flexible ; il ne possède aucun token ou
+largeur propriétaire. À `1920 px`, son témoin runtime est seulement dérivé :
+`1920 − 2 × 400 − 4 × 14 = 1064 px`. Les panneaux latéraux ne se compriment
+pas en desktop et les gaps structurels ne s'écrasent pas. Le responsive actuel
+reste hors contrat : son futur breakpoint devra dériver de `2 × 400 + 4 × 14 +
+CENTER_MIN_FUNCTIONAL_WIDTH`, cette dernière valeur n'étant pas encore décidée.
+
 ## 3. Contrat des matériaux : deux blocs, jamais un troisième
 
 Toute surface d'interface appartient à **un seul** matériau : **Liquid Glass**

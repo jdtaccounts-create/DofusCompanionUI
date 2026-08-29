@@ -19,6 +19,16 @@ contrôles voisins des Tags actifs utilisent ce rythme et ont été validés
 visuellement. Les valeurs locales de `4 px` conservent uniquement leur propre
 géométrie documentée ; elles ne constituent plus une fondation commune.
 
+**App Shell desktop — CANONIQUE / STABLE :** les deux panneaux Liquid
+Structural latéraux de BuildPlanner sont fixes à
+`--dc-shell-side-panel-width: 400px`. L'inset extérieur et les deux séparations
+latéral → centre consomment tous `--dc-space-panel: 14px`; le centre est
+strictement la piste résiduelle `minmax(0, 1fr)`, sans constante `1064 px`.
+À `1920 × 1080` / DPR 1, `1064 px` est uniquement le résultat dérivé de la
+grille. Le breakpoint responsive historique sous `1280 px` reste **NON
+CANONIQUE / À AUDITER** : aucun `CENTER_MIN_FUNCTIONAL_WIDTH` n'est encore
+validé et cette passe ne le modifie pas.
+
 **Hauteur de contrôle compact — CANONIQUE / STABLE :**
 `--dc-control-compact-height: 28px` est désormais l'unique fondation physique
 de hauteur des coques compactes couvertes. `DcCompactControl`,

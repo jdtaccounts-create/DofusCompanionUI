@@ -57,6 +57,16 @@ un inset structurel. Une valeur locale de `4 px` ne constitue pas une fondation
 générique. Le Rack compact reste une composition dérivée distincte : `1 px` de
 bord + `2 px` de padding = `3 px` visuels autour de ses enfants.
 
+## App Shell desktop BuildPlanner
+
+Le shell BuildPlanner est une composition applicative **stable**, distincte du
+registre des primitives communes : deux panneaux Liquid Structural latéraux
+fixes de `var(--dc-shell-side-panel-width)` (`400 px`) encadrent une seule
+piste centrale `minmax(0, 1fr)`. Les quatre espaces structurels consomment
+`var(--dc-space-panel)` (`14 px`). À `1920 px`, le centre mesure donc `1064 px`
+par dérivation ; cette valeur n'est ni un token ni une règle CSS. Le breakpoint
+responsive actuel demeure non canonique et n'est pas exposé comme contrat.
+
 La fondation géométrique `--dc-control-compact-height` vaut `28 px` et décrit
 la hauteur extérieure des coques de contrôle compactes réellement couvertes :
 `DcCompactControl`, `DcSegmentedChoice`, `DcCompactLabeledNumber`, `DcField`
