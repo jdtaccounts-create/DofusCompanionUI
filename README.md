@@ -13,13 +13,14 @@ contrats communs. Les compositions, données, règles métier et occurrences
 
 ## Statut
 
-- dépôt local extrait avec son historique par chemin ;
-- package privé, version `0.0.0`, non publié ;
+- dépôt privé autonome avec son historique extrait par chemin ;
+- package privé, version `0.1.1`, non publié sur un registre ;
 - package autonome : installation npm verrouillée, build ESM/CSS, déclarations,
   tests et validateurs locaux ;
 - exports distribuables dirigés vers `dist/` ;
 - aucune CI de publication n'est encore définie ;
-- aucun remote ni régime de licence n'est défini par cette extraction.
+- remote privé `jdtaccounts-create/DofusCompanionUI` et licence
+  `UNLICENSED`.
 
 Voir [`docs/IMPLEMENTATION_STATUS.md`](./docs/IMPLEMENTATION_STATUS.md) pour
 l'état exact des contrats et des travaux d'autonomisation.
@@ -58,7 +59,8 @@ npm run pack:check
 
 `npm run build` produit le JavaScript ESM, `dist/styles.css` et les déclarations
 TypeScript. `npm run pack:check` reconstruit puis inspecte le tarball sans le
-publier.
+publier. Le lifecycle npm `prepare` réutilise ce même pipeline complet afin
+qu'une installation Git construise les artefacts `dist/` avant packaging.
 
 ## Consommation
 
@@ -80,6 +82,9 @@ Exports déclarés actuellement :
 
 Ces exports ciblent exclusivement le build distribué. Le package n'étant pas
 publié, la consommation depuis un registre reste volontairement hors périmètre.
+La consommation privée actuelle utilise une dépendance Git verrouillée sur un
+commit exact et nécessite donc un accès au dépôt GitHub lors d'une installation
+neuve.
 L'export racine historique inclut encore l'adaptateur Quasar et le catalogue :
 Vue et Quasar restent donc tous deux des peer dependencies obligatoires.
 

@@ -7,11 +7,12 @@
 ## État du dépôt
 
 - package : `@dofus-companion/ui` ;
-- version : `0.0.0` ;
+- version : `0.1.1` ;
+- dépôt GitHub : privé ;
 - visibilité npm : `private` ;
 - publication : aucune ;
 - historique : extrait avec les fichiers du package depuis son incubateur ;
-- licence : non définie par l'extraction ;
+- licence : `UNLICENSED` ;
 - API : JavaScript ESM et déclarations TypeScript construits dans `dist/` ;
 - peer dependencies : Vue `^3.5.0`, Quasar `^2.19.0`.
 
@@ -110,14 +111,16 @@ Le dépôt contient maintenant :
 - un `package-lock.json` autonome sans workspace ni chemin hôte ;
 - un typecheck Vue/TypeScript autonome ;
 - un build Vite de bibliothèque ESM, CSS et déclarations ;
+- un lifecycle `prepare` qui réutilise le build complet pour les installations
+  Git ;
 - cinq exports distribuables ;
 - une suite de 58 tests génériques ;
 - un validateur design system normal/strict sans baseline ni fingerprint ;
 - un validateur de frontières du package ;
 - un contrôle de tarball et un smoke d'installation hors workspace.
 
-Restent volontairement indécis : CI, remote, visibilité de publication,
-première version distribuée et licence.
+Restent volontairement indécis : CI et mécanisme durable de distribution par
+registre ou artefact. La consommation Git privée est la solution transitoire.
 
 ## Frontières à maintenir pendant l'autonomisation
 
@@ -128,7 +131,7 @@ première version distribuée et licence.
 - garder les occurrences `COVERED` et leurs fingerprints chez les hôtes ;
 - neutraliser ou sortir du catalogue commun tout specimen/laboratoire qui
   encode une composition applicative ;
-- ne pas décider version, publication, remote ou licence sans validation
+- ne pas modifier version, publication, remote ou licence sans validation
   explicite.
 
 ## Documentation autonome
