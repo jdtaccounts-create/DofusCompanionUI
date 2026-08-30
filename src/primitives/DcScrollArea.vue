@@ -29,6 +29,12 @@ const verticalScrollTop = ref(0)
 const horizontalScrollLeft = ref(0)
 const draggingAxis = ref<'vertical' | 'horizontal' | null>(null)
 
+defineExpose({
+  get viewportElement() {
+    return viewport.value
+  },
+})
+
 const supportsVertical = computed(() => props.axis === 'vertical' || props.axis === 'both')
 const supportsHorizontal = computed(() => props.axis === 'horizontal' || props.axis === 'both')
 const verticalThumb = computed(() => {

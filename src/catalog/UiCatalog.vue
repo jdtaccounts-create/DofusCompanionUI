@@ -89,7 +89,7 @@ const workReferences = [
   {
     name: "Scrolls",
     status: "stable",
-    note: "DcScrollArea est le contrat commun stable : Conditions en est la première occurrence applicative COVERED. Les autres scrolls legacy restent à traiter par famille.",
+    note: "DcScrollArea est le contrat commun stable : Conditions et la géométrie Scroll gap 8 de la Forgemagie globale sont COVERED. La composition FM complète reste non couverte ; les autres scrolls legacy restent à traiter par famille.",
   },
 ] as const;
 /* Laboratoire autonome : profils génériques uniquement. Les couleurs et les
@@ -1041,12 +1041,33 @@ function returnToComponent() {
             </footer>
           </div>
         </DcFrostPanel>
+        <DcFrostPanel as="article" :surface="false" class="catalog-dense-stat-readout dc-dense-stat-readout dc-dense-stat-readout__grid" aria-label="Relevé de statistiques dense">
+          <div class="dc-dense-stat-readout__column">
+            <div class="dc-dense-stat-readout__row" data-dense-stat-state="normal">
+              <strong class="dc-dense-data-value">99 999</strong><span class="catalog-dense-stat-icon material-icons" aria-hidden="true">favorite</span><span class="dc-dense-data-label">Normal</span>
+            </div>
+            <div class="dc-dense-stat-readout__row" data-dense-stat-state="buff">
+              <strong class="dc-dense-data-value">12</strong><span class="catalog-dense-stat-icon material-icons" aria-hidden="true">bolt</span><span class="dc-dense-data-label">Buff</span>
+            </div>
+          </div>
+          <div class="dc-dense-stat-readout__column">
+            <div class="dc-dense-stat-readout__row" data-dense-stat-state="capped">
+              <strong class="dc-dense-data-value">51</strong><span class="catalog-dense-stat-icon material-icons" aria-hidden="true">shield</span><span class="dc-dense-data-label">Capped</span>
+            </div>
+            <div class="dc-dense-stat-readout__row" data-dense-stat-state="negative">
+              <strong class="dc-dense-data-value">-9 999</strong><span class="catalog-dense-stat-icon material-icons" aria-hidden="true">remove_circle</span><span class="dc-dense-data-label">Negative</span>
+            </div>
+          </div>
+        </DcFrostPanel>
         <p class="catalog-dense-data-links">
           Fondations consommées : <a href="#foundation-type-label-ui">Label UI</a>
           · <a href="#foundation-type-content-ui">Contenu UI</a>
           · <a href="#foundation-text-muted">Texte secondaire</a>
           · <a href="#foundation-text-primary">Texte principal</a>
-          · <a href="#foundation-numeric-tabular">Chiffres tabulaires</a>.
+          · <a href="#foundation-numeric-tabular">Chiffres tabulaires</a>
+          · <a href="#foundation-data-state-negative">Negative</a>
+          · <a href="#foundation-data-state-capped">Capped</a>
+          · <a href="#foundation-data-state-buff">Buff</a>.
         </p>
       </section>
       <section :id="`catalog-${theme.id}-tooltips`" class="catalog-section">
@@ -1628,6 +1649,12 @@ function returnToComponent() {
 }
 .catalog-dense-data-specimen {
   padding: var(--dc-space-content);
+}
+.catalog-dense-stat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+  line-height: 1;
 }
 .catalog-dense-data-links {
   margin: 0;

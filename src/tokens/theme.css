@@ -40,7 +40,7 @@
   --dc-frost-selected-base: var(--dc-gray-050-230);
   /* Même pigment résolu que la sélection neutre aujourd'hui, mais avec une
      sémantique distincte : l'état pressed d'une action reste transitoire. */
-  --dc-frost-action-pressed-bg: var(--dc-frost-selected-base);
+  --dc-frost-action-pressed-bg: var(--dc-gray-050-230);
   --dc-frost-rim: var(--dc-gray-040-235);
   /* Rôle sémantique de focus partagé ; les primitives décident si elles
      utilisent réellement :focus-visible. */
@@ -80,6 +80,20 @@
   --dc-danger: rgb(200 0 0);
   /* Alias de compatibilité DcAction : --dc-danger est l'autorité canonique. */
   --dc-action-destructive-foreground: var(--dc-danger);
+  /* États de valeur/donnée, distincts des actions et de Danger. Cette famille
+     est l'exception OKLCH explicitement décidée ; le reste de la palette
+     sombre/claire conserve son contrat actuel. */
+  --dc-data-state-negative: oklch(70% 0.17 25);
+  --dc-data-state-capped: oklch(70% 0.17 55);
+  --dc-data-state-buff: oklch(70% 0.17 145);
+  /* Micro-géométrie inline partagée par les compositions denses couvertes.
+     Ce token n'appartient pas à l'échelle globale de spacing. */
+  --dc-dense-inline-gap: 4px;
+  /* Capacité numérique dense partagée, mesurée en Roboto 12/700
+     tabular-nums : 99 999 = 35.921875 px, -9 999 = 33.75 px, soit une piste
+     entière de 36 px. Elle gouverne les relevés denses ainsi que Total et
+     Puissance dans Allocation, sans devenir une taille numérique globale. */
+  --dc-dense-stat-value-track-width: 36px;
   --dc-disabled-opacity: .50;
   --dc-radius-liquid: 18px;
   --dc-radius-action: 14px;
@@ -91,14 +105,14 @@
   --dc-liquid-edge-reserve: 1px;
   --dc-liquid-structural-inset: var(--dc-space-panel);
   --dc-liquid-content-inset: calc(var(--dc-liquid-edge-reserve) + var(--dc-liquid-structural-inset));
-  /* Scroll — géométrie expérimentale issue de la décision humaine. Les deux
+  /* Scroll stable — géométrie issue de la décision humaine. Les deux
      couloirs réemploient les gaps communs ; rail et marges se déduisent sans
      jamais réserver de largeur au contenu. */
   --dc-scroll-gap-8: var(--dc-space-content);
   --dc-scroll-gap-14: var(--dc-space-panel);
   --dc-scroll-size-gap-8: 4px;
   --dc-scroll-size-gap-14: 6px;
-  /* La piste ne peint rien. Le pouce expérimental consomme directement le
+  /* La piste ne peint rien. Le pouce stable consomme directement le
      pigment gris secondaire canonique, sans token de couleur Scroll dédié. */
   --dc-scroll-track: transparent;
   --dc-space-compact-inset: 3px;
@@ -129,7 +143,7 @@
   --dc-frost-colored-rest-radial-stop: 73%;
   --dc-frost-colored-asserted-rim-accent-weight: 76%;
   --dc-frost-colored-asserted-rim-neutral: white;
-  --dc-frost-action-pressed-bg: var(--dc-frost-selected-base);
+  --dc-frost-action-pressed-bg: var(--dc-gray-050-230);
   --dc-frost-focus-rim: var(--dc-focus);
   --dc-danger: rgb(200 0 0);
   --dc-action-destructive-foreground: var(--dc-danger);
@@ -160,7 +174,7 @@
   --dc-frost-colored-rest-radial-stop: 73%;
   --dc-frost-colored-asserted-rim-accent-weight: 64%;
   --dc-frost-colored-asserted-rim-neutral: rgb(29 29 31 / 34%);
-  --dc-frost-action-pressed-bg: var(--dc-frost-selected-base);
+  --dc-frost-action-pressed-bg: var(--dc-gray-050-230);
   --dc-frost-focus-rim: var(--dc-focus);
   /* Danger est une exception chromatique sémantique : identique dans les deux thèmes. */
   --dc-danger: rgb(200 0 0);

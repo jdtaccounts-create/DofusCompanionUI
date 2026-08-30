@@ -1,6 +1,6 @@
 # Catalogue UI
 
-> Dernière mise à jour : **28 août 2026**. Le registre
+> Dernière mise à jour : **30 août 2026**. Le registre
 > `src/catalog/registry.ts` est la source machine-readable de ces statuts.
 
 Le registre machine-readable est `src/catalog/registry.ts`. Ce document en est
@@ -33,13 +33,14 @@ via `src/catalog/UiCatalogHarness.vue`; `?ui-catalog` reste son hôte pratique.
 | `frost-overlay` | Frost overlay | stable | Petite boîte de dialogue. |
 | `frost-action` | Frost / Frost coloré composé | stable | Action icône neutre/destructive, icône dense, texte neutre et texte compacte colorée Danger. Shell icon standard 34 px / rayon 14 ; icon dense 28 px / rayon 10 ; glyph canonique **20 × 20 px**. Le foreground neutre consomme explicitement `--dc-gray-245-005`, y compris sous un parent métier coloré ; le destructif ne remplace que ce foreground par `--dc-danger`. Texte neutre : Label UI (`14 px / 800 / 1`), icône 20 px, padding horizontal 8 px, gap 8 px et largeur au contenu. La composition texte compacte colorée garde la coque `28 px / rayon 10`, Contenu UI, la largeur intrinsèque entière et délègue intégralement base opaque, radial mono, liseré, ombre, pressed et focus à `DcColoredFrost`; `semanticState="danger"` décrit une alerte informative non destructive et n'émet pas. Hover reste fonctionnel sans variation visuelle ; focus remplace le bord unique par `--dc-gray-255-000`; aucun ripple ni cursor light. |
 | `frost-field` | Frost | stable | Recherche 40 px / rayon 14 avec adaptateur Quasar ; texte natif 28 px / rayon 10, largeur fournie par l'hôte, sans ombre ni radial ; et nombre dense capacité 3 : 48 × 28 px / rayon 10 / padding horizontal 8 px / Contenu UI tabulaire, sans ombre. Texte et placeholder : Contenu UI (`12 px / 700 / 1`) ; alignement vertical par layout, jamais par line-height. |
-| `scroll-area` | Neutre structurel | stable | `DcScrollArea` : contrat commun stable. Rail superposé dans le couloir existant, piste transparente, sans réservation de largeur ni lumière. Le pouce consomme `--dc-gray-165-045` (`165` sombre / `45` clair), sans pigment Scroll dédié. Conditions en est la première occurrence applicative `COVERED`; les autres scrolls legacy restent hors migration. |
+| `scroll-area` | Neutre structurel | stable | `DcScrollArea` : contrat commun stable. Rail superposé dans le couloir existant, piste transparente, sans réservation de largeur ni lumière. Le pouce consomme `--dc-gray-165-045` (`165` sombre / `45` clair), sans pigment Scroll dédié. Conditions et Forgemagie globale sont `COVERED` dans leurs périmètres applicatifs ; FM valide le couloir gap 8 (`2 / 4 / 2`), puis le bord Frost `1 px`, soit `3 px` du pouce au bord extérieur. Sa ligne consomme la capacité numérique 36 px, le micro-gap inline partagé et le gap fonctionnel intercolonnes. Ses pigments Exo / Overmage / Undermage restent des sémantiques BuildPlanner, non des états du package commun. Les autres scrolls legacy restent hors migration. |
 | `segmented-choice` | Frost segmenté | stable | Choix exclusif générique à N options, hauteur 28 px / rayon 10 / pistes égales. L'hôte fournit valeurs, libellés et accents résolus ; l'option active réutilise la physique mono Frost coloré, sans émission, glow ou vocabulaire métier. |
 | `compact-labeled-number` | Frost | stable | Contrôle `[label | valeur]` à coque unique, hauteur 28 px / rayon 10. Label Contenu UI secondaire, valeur Contenu UI primaire tabulaire, piste numérique capacité 3 de 48 px, sans shell interne ni séparateur. |
 | `frost-compact-control` | Frost | stable | Contrôle compact 28 px, profondeur `base` ou `stacked`, sélection neutre via `aria-pressed`. Tout libellé textuel consomme Contenu UI (`12 px / 700 / 1`). |
 | `frost-compact-rack` | Frost | stable | Rack compact passif `34 px` en `border-box` : liseré `1 px`, padding `2 px`, donc inset visuel dérivé `3 px`. Il accueille uniquement des contrôles compacts `28 px` dont la composition correspond exactement au contrat. |
 | `frost-tooltip` | Frost | stable | Infobulle **simple** en Contenu UI (`12 px / 700 / 1`) et composition multiligne `1.5`, directement rendue par `DcTooltip`. Les fiches riches sont legacy et hors de ce contrat. |
 | `dense-data` | Composition | stable | Hiérarchie de données répétitives : en-tête fonctionnel Label UI / texte principal ; libellé et footer Contenu UI / texte secondaire ; valeur et budget Contenu UI / texte principal / tabular-nums. Aucun matériau, grille métier, hauteur de ligne, gap vertical générique ni compteur générique ne sont créés : la ligne suit intrinsèquement son contenu sauf nécessité de composition explicitement documentée. |
+| `dense-stat-readout` | Composition | stable | Relevé dense à N colonnes égales dérivées, gap intercolonnes `--dc-space-content`, ligne intrinsèque `18 px`, rythme vertical `--dc-dense-stat-row-gap: 4px` local à la famille, micro-gap inline partagé `--dc-dense-inline-gap: 4px` et piste numérique commune `36 px`. Le micro-gap relie valeur → icône → libellé et partage sa source avec la même micro-géométrie d'Allocation sans devenir une fondation globale. La capacité `--dc-dense-stat-value-track-width` vient des mesures Roboto 12/700 tabular-nums (`99 999` = `35.921875 px`, `-9 999` = `33.75 px`), jamais de `ch`; Allocation la consomme également pour Total et Puissance sans hériter du contrat complet du relevé. Un état unique suit `Negative > Buff > Capped > Normal` via les pigments OKLCH de donnée ; aucun glow. Les quatre relevés BuildPlanner sont `COVERED` pour ce périmètre, tandis que leurs icônes et tooltips riches restent hors contrat. |
 | `frost-colored` | Frost coloré | stable | Extension stable du Frost, jamais un troisième matériau : profils résolus `icon-dominant`, `set-dominant` ou `preset-gradient`, sans association métier dans le package. `accentLevel="tinted"` peint la base colorée opaque et le radial mono fixe `118 × 118 px / 15 %` sombre ou `12 %` clair, conserve le liseré Frost neutre et n'émet pas ; il reste localisé sur une surface longue, sans étirement. `asserted` conserve ce fond, applique le liseré accentué et autorise seul le marqueur d'émetteur générique. Hover reste visuellement inchangé. `pressed` est opt-in : `124 px / 36 %` sombre ou `30 %` clair, sans translation, filtre image ni glow CSS ; un toggle persistant n'emploie pas pressed. `semanticState="danger"` est stable et prioritaire : il masque identité, topologie et émission, y compris le preset-gradient, puis applique un seul radial et un seul liseré Danger ; au focus-visible, ce liseré devient temporairement Focus ; à la sortie, le profil exact est restauré. Le rayon consomme Action ou Compact. `emitterColor` peut résoudre une couleur mono distincte des pigments peints ; portée et intensité restent celles du renderer, non simulées en CSS. Dans BuildPlanner, Item Slots, Exos rapides et le trigger Conditions validés sont `COVERED`; le dialogue Conditions validé assemble ce matériau uniquement par ses primitives existantes, sans promouvoir `item-card`. Les cartes/panneaux de panoplie restent hors contrat. La stratégie petite fenêtre, scroll et représentation Over/Exo FM restent différés. |
 | `item-card` | Frost | experimental | Réservé au chantier de standardisation des cartes d’items. |
 | `context-menu` | Liquid overlay | stable | Template contrôlé de menu contextuel, rendu dans sa passe Overlay haute ; le déclencheur et ses lignes restent des contrats distincts. |
@@ -66,6 +67,43 @@ piste centrale `minmax(0, 1fr)`. Les quatre espaces structurels consomment
 `var(--dc-space-panel)` (`14 px`). À `1920 px`, le centre mesure donc `1064 px`
 par dérivation ; cette valeur n'est ni un token ni une règle CSS. Le breakpoint
 responsive actuel demeure non canonique et n'est pas exposé comme contrat.
+
+Allocation caractéristiques est également une composition applicative
+**STABLE / COVERED**, recensée dans `src/adapters/ui/coveredContracts.ts` par
+ses consommateurs `frost-panel`, `dense-data`, `frost-field` et
+`frost-action`. Ce statut ne crée aucune entrée de catalogue ou primitive
+`Allocation`. La composition partage avec `dense-stat-readout` la capacité
+numérique et `--dc-dense-inline-gap`, mais ne consomme pas son contrat complet.
+Ses états finaux suivent `Negative > Buff > Normal`, sans `Capped` ni glow ;
+ses micro-labels utilisent les rôles `dense-data`. Le compteur usuel
+`max-content` est couvert, tandis que les imports volontairement extrêmes sont
+hors garantie de layout. La famille d'icônes, le traitement visuel du header
+Puissance et les tooltips riches restent des frontières séparées.
+
+Tags actifs est une composition applicative **STABLE / COVERED**, sans entrée
+de registre ni primitive package propre. Sa coque et ses contrôles sont
+recensés dans `src/adapters/ui/coveredContracts.ts` comme consommateurs de
+`frost-panel` et `frost-compact-control`. Trois pistes égales séparées par
+`--dc-space-content` accueillent des sous-grilles centrées `1 / 3 / 1` ; les
+contrôles Usage partagent une largeur intrinsèque dérivée du libellé le plus
+large, du padding fonctionnel et des bordures, puis snappée au multiple pair
+supérieur pour conserver les arêtes centrées sur la grille de pixels. Le
+panneau reste flexible via `flex: 1 0 auto`, sans base ou hauteur minimale
+arbitraire. Les minima `154 px` (normal) et `30 px` (vide) sont uniquement des
+conséquences runtime. Les icônes et la future famille Empty State restent hors
+de cette certification.
+
+Forgemagie globale est une composition applicative **STABLE / COVERED**, sans
+entrée ni vocabulaire métier dans le registre commun. Sa coque et son scroll
+sont recensés dans `src/adapters/ui/coveredContracts.ts` comme consommateurs de
+`frost-panel` et `scroll-area`. Ses lignes ont une piste numérique commune de
+`36 px`, une icône/placeholder de `18 px`, un libellé flexible et le micro-gap
+`--dc-dense-inline-gap`; une ou deux colonnes égales sont dérivées du viewport,
+séparées par `--dc-space-content`. Les pigments métier applicatifs Exo
+(`oklch(70% 0.17 250)`), Overmage (`oklch(70% 0.17 145)`) et Undermage
+(`oklch(70% 0.17 25)`) restent sémantiquement distincts de `Capped`, `Buff` et
+`Negative`, même à pigment identique. Le cadre visuel Empty State reste hors de
+ce périmètre.
 
 La fondation géométrique `--dc-control-compact-height` vaut `28 px` et décrit
 la hauteur extérieure des coques de contrôle compactes réellement couvertes :

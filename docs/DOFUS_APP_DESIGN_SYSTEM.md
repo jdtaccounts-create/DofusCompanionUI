@@ -5,7 +5,7 @@ Output:
 # Dofus Apps — système de design commun
 
 > **Statut :** règle canonique active pour les nouvelles interfaces et les
-> migrations. Dernière mise à jour canonique : **28 août 2026**.
+> migrations. Dernière mise à jour canonique : **30 août 2026**.
 >
 > **Portée :** BuildPlanner, CraftPlanner, Almanax et QuestPlanner. Une app peut
 > avoir ses propres composants métier, jamais sa propre grammaire visuelle.
@@ -598,8 +598,9 @@ menus, modales et états sémantiques.
   le seul liseré par Focus. Il s'agit d'un contrat distinct de
   `DcField number-dense`, qui reste un champ autonome.
 - **Formats historiques non stabilisés** : les nombres non bornés et les
-  champs décimaux restent hors contrat. Base/Parcho conservent leurs
-  micro-labels et leur compteur dans leur chantier propre.
+  champs décimaux restent hors contrat. Le contrat de champ n'absorbe ni les
+  micro-labels ni le compteur Base/Parcho : leur composition hôte est désormais
+  fermée séparément par Allocation et les rôles `dense-data`.
 - **DcCompactControl — profondeur, sélection et typographie stables** : sa
   coque consomme la fondation de hauteur compacte `28 px`. Tout libellé
   textuel consomme `Contenu UI` (`Roboto / 12 px / 700 / 1`) depuis le
@@ -745,10 +746,12 @@ menus, modales et états sémantiques.
   rack mesure `34 px` de haut et protège ses contrôles `28 px` par l'inset
   visuel commun de `3 px`; il ne se comporte donc pas comme un sous-panneau à
   marge `8 px`.
-- Les boutons de filtrage de tags réutilisent **strictement** le composant
-  `Frost Button compact` des choix de tags de la page principale : `28 × 28 px`,
-  rayon `10 px`, un seul contour et mêmes états repos/survol/sélection. Les tags
-  textuels conservent une largeur de `56 px` sans changer de hauteur ni de rayon.
+- Les boutons de filtrage de tags de la Bibliothèque et les choix de Tags
+  actifs réutilisent le même `DcCompactControl` : `28 px` de haut, rayon
+  `10 px`, contour unique et mêmes états repos/survol/sélection. Leur
+  géométrie hôte reste distincte : la Bibliothèque conserve localement ses
+  tags textuels `56 px` / padding `5 px`, tandis que Tags actifs emploie sa
+  largeur intrinsèque décrite dans la composition latérale ci-dessous.
 - Une carte sauvegardée est un Frost de rayon `14 px`, avec contenu à `14 px`.
   Sa sélection éclaircit légèrement son fond ; elle n'ajoute ni contour blanc,
   ni bord accentué, ni coche persistante.
@@ -805,18 +808,79 @@ menus, modales et états sémantiques.
   L'inset est mesuré depuis le bord **intérieur** du liseré physique de `1 px`
   (soit `9 px` si l'on mesure depuis l'extérieur). Ses deux champs `28 px`
   forment un bloc `[48 px] — 8 px — [48 px]`, aligné à droite de cet inset.
-  Header, lignes et footer partagent les pistes
-  `36 px / 24 px / minmax(0, 1fr) / 42 px / 104 px` : **Total** est dans la
-  première piste, aligné comme sa valeur ; **Base/Parcho** partagent exactement
-  le bloc des deux champs ; le compteur est sous Base et le déclencheur `…` des
-  actions rapides sous Parcho. Aucune marge, translation ou compensation locale
-  ne participe à cet alignement.
+  Header, lignes et footer partagent une seule grille à pistes nommées :
+  **Total** consomme la capacité numérique
+  `--dc-dense-stat-value-track-width` (`36 px`), puis
+  `--dc-dense-inline-gap` (`4 px`), l'icône locale `24 px`, le même micro-gap,
+  le libellé `minmax(0, 1fr)`, puis trois séparations fonctionnelles
+  `--dc-space-content` (`8 px`) autour de **Puissance**, **Base** et
+  **Parcho**. Puissance réemploie la même capacité numérique `36 px` ; Base et
+  Parcho restent chacun à la capacité de champ `48 px`. À `352 px` utiles, le
+  libellé mesure donc `128 px` par dérivation :
+  `36 + 4 + 24 + 4 + 128 + 8 + 36 + 8 + 48 + 8 + 48 = 352`.
+  Cette source `4 px` partagée porte uniquement la micro-géométrie Total →
+  icône → libellé et n'est pas une fondation globale de spacing.
+  Le footer commence au bord utile gauche ; son compteur `max-content`,
+  tabulaire et non contraint à `48 px`, est centré sur l'axe Base, tandis que
+  l'action dense `28 × 28 px` s'aligne en fin de Parcho. Aucune marge,
+  translation, piste `42 px` ou compensation locale ne participe à cet
+  alignement.
   Le menu contextuel compact conserve les deux opérations existantes : mettre
   tous les parchemins à `0` ou à `100`. Les lignes ne portent pas de séparateur
   horizontal et toutes les arêtes restent sur des coordonnées entières.
+- **Allocation est une composition applicative STABLE / COVERED** dans cette
+  géométrie validée. Ce statut ne crée aucun contrat `Allocation` dans le
+  package et ne l'assimile pas à `dense-stat-readout` : elle en partage
+  uniquement la capacité numérique et le micro-gap, puis assemble
+  `frost-panel`, `dense-data`, `frost-field` et `frost-action` comme occurrences
+  BuildPlanner recensées dans `src/adapters/ui/coveredContracts.ts`.
+  Les micro-labels consomment exactement les rôles `dense-data` : `Total`,
+  `Base` et `Parcho` sont des en-têtes Label UI / pigment principal ; les
+  libellés de ligne et « Points à répartir » sont Contenu UI / pigment
+  secondaire ; les valeurs et le ratio sont Contenu UI / pigment principal /
+  chiffres tabulaires. Le composite visuel du header Puissance n'est pas un
+  micro-label et reste dans la future famille d'icônes. Total est aligné à
+  droite sur sa piste ; Base et Parcho sont centrés sur leurs champs. Chaque
+  libellé de ligne est aligné au début de la piste résiduelle, mono-ligne avec
+  ellipsis, et le footer commence au bord utile gauche jusqu'à l'axe Puissance.
+  Aucun de ces libellés ne reçoit un état chromatique numérique.
+  Total, Puissance et Budget résolvent un seul état visible. Une valeur finale
+  négative consomme `--dc-data-state-negative`; sinon une source modificatrice
+  applicable à Total ou Puissance consomme `--dc-data-state-buff`; sinon la
+  valeur reste normale. La priorité effective est
+  `Negative > Buff > Normal`, sans glow ni shadow colorée. Aucun état `Capped`
+  n'est inventé : Allocation ne possède pas de plafond métier correspondant.
+  Le libellé du budget reste secondaire ; seule sa valeur finale reçoit
+  `Negative` lorsqu'elle passe sous zéro.
+  Le compteur reste `max-content`, tabulaire et centré sur Base. Son enveloppe
+  métier usuelle est couverte ; les imports volontairement extrêmes sont
+  explicitement hors garantie de layout et ne déclenchent ni clamp, ni
+  ellipsis, ni largeur arbitraire. Les choix visuels d'icônes et du header
+  Puissance, ainsi que les tooltips riches, sont des familles séparées : ils
+  n'imposent aucune géométrie à Allocation et ne bloquent pas sa certification.
 - L'espace vertical restant de la colonne gauche appartient aux Tags actifs,
   région flexible ; aucun gap ou inset du panneau Caractéristiques ne compense
   ce surplus ou déficit.
+- **Tags actifs est une composition applicative STABLE / COVERED.** Sa coque
+  consomme `frost-panel` et son inset Frost `8 px`. La grille principale
+  utilise trois pistes égales `repeat(3, minmax(0, 1fr))`, séparées par
+  `--dc-space-content` (`8 px`) ; à `352 px` utiles, chaque piste mesure
+  `112 px` par dérivation, jamais par token ou hardcode. Les sous-grilles
+  Éléments, Orientation et Usage possèdent respectivement `1 / 3 / 1`
+  colonnes et sont chacune centrées dans leur piste. Les contrôles icône
+  restent des `DcCompactControl` `28 × 28 px`. PvM et PvP partagent une
+  largeur issue du libellé `max-content` le plus large, de deux paddings
+  `--dc-space-content` et des deux bordures ; la coque est arrondie vers le
+  prochain multiple de `2 px` afin que sa largeur et sa position centrée
+  restent entières. Au témoin actuel, cette dérivation donne `44 px`, sans
+  constante produit.
+  Le panneau consomme `flex: 1 0 auto` : il absorbe le surplus vertical sans
+  `flex-basis` ni `min-height` arbitraire. L'état normal mesure naturellement
+  `154 px` au minimum (`136 px` de contenu + deux paddings `8 px` + deux
+  bordures `1 px`) et l'état vide `30 px`; ces mesures sont des conséquences
+  runtime, pas des dimensions canoniques. La DA des icônes et la future
+  famille Empty State restent explicitement hors de cette certification de
+  composition.
 
 ### Insets des Frost latéraux
 
@@ -963,9 +1027,11 @@ Règles :
   Contenu UI peut employer `--dc-gray-245-005` ou `--dc-gray-165-045`. Une couleur d'accent reste réservée à une information
   métier, jamais à un sous-texte.
 - Les micro-labels, uppercase, sous-titres compacts, headings métier et autres
-  typographies spécifiques restent **SPÉCIFIQUES / À AUDITER**. Ils ne forment
-  pas une troisième fondation générale et ne sont créés ou promus qu'après une
-  décision DA explicite.
+  typographies spécifiques qui ne correspondent à aucun rôle existant restent
+  **SPÉCIFIQUES / À AUDITER**. Ils ne forment pas une troisième fondation
+  générale. Les micro-labels Allocation sont une occurrence explicitement
+  classifiée : ils consomment les rôles existants `dense-data`, sans nouvelle
+  typo ni token.
 - Le `line-height` est une propriété de lecture typographique. Il ne sert
   jamais à centrer ou positionner un texte dans un contrôle : boutons/actions
   et groupes icône + texte s'alignent verticalement par flex ou grid et leur
@@ -1015,21 +1081,85 @@ certifiées par mutation runtime. Un panneau de données répétitives ne reçoi
 pas de titre décoratif par défaut : seul un header qui explique réellement sa
 structure est conservé.
 
-`dense-data` ne définit aucune hauteur de ligne ni gap vertical générique :
+`dense-data` ne définit aucune hauteur de ligne ni gap vertical générique et
+ne couvre jamais, à lui seul, la composition hôte :
 la géométrie reste celle de la composition hôte. Par défaut, une ligne suit
 donc la hauteur intrinsèque de son contenu. Un `min-height` local ne peut être
 introduit que lorsqu'une nécessité de composition ou une décision DA est
-explicitement documentée. Dans les cinq relevés BuildPlanner actuellement
-`COVERED` (statistiques principales et secondaires, Dommages, Résistances,
-Forgemagie globale), l'icône `18 px` détermine une ligne naturelle de `18 px`
-et le gap vertical local de données denses reste `4 px`.
+explicitement documentée. Dans les cinq relevés BuildPlanner qui consomment
+actuellement ces rôles (statistiques principales et secondaires, Dommages,
+Résistances, Forgemagie globale), l'icône `18 px` détermine une ligne naturelle
+de `18 px` et le gap vertical local de données denses reste `4 px`. Leur coque
+et leur composition conservent chacune leur propre statut de conformité.
+
+### 7.3 Relevé de statistiques dense
+
+**CANONIQUE / STABLE.** `dense-stat-readout` ferme la composition commune des
+quatre relevés BuildPlanner : Statistiques principales, Statistiques
+secondaires, Dommages et Résistances. Son périmètre couvre exclusivement la
+grille, le padding, les colonnes, la géométrie de ligne, la piste numérique, la
+typographie, les chiffres tabulaires et la résolution des états. La famille
+d'icônes et les tooltips riches conservent leur propre statut hors de cette
+promotion.
+
+- La grille utilise `N` pistes égales dérivées de l'espace utile avec
+  `repeat(N, minmax(0, 1fr))`. Aucune largeur de colonne n'est canonisée.
+- Le padding Frost et le gap entre deux colonnes de données voisines consomment
+  `--dc-space-content` (`8 px`). À `352 px` utiles et deux colonnes, chaque
+  piste mesure donc `(352 - 8) / 2 = 172 px` ; `172 px` n'est ni un token ni un
+  hardcode.
+- Une ligne reste intrinsèque : icône `18 × 18 px`, aucune hauteur minimale.
+  Le gap vertical local consomme `--dc-dense-stat-row-gap: 4px`, propriété
+  définie sur la racine de cette seule famille. Les séparations valeur → icône
+  et icône → libellé consomment `--dc-dense-inline-gap: 4px`, source sémantique
+  partagée avec la même micro-géométrie d'Allocation. Les deux rôles restent
+  distincts et ne réintroduisent aucune fondation de spacing dense.
+- La piste numérique commune consomme
+  `--dc-dense-stat-value-track-width: 36px`. Elle vient de l'enveloppe métier
+  `99 999` / `-9 999`, formatée par `Intl.NumberFormat('fr-FR')` et mesurée en
+  Roboto `12 px / 700 / 1` avec chiffres tabulaires : respectivement
+  `35.921875 px` et `33.75 px`. Le plus large est arrondi vers l'entier CSS
+  supérieur ; aucune unité `ch` n'est employée.
+- Le libellé occupe la piste résiduelle `minmax(0, 1fr)`, reste mono-ligne et
+  peut utiliser l'ellipsis sans entrer en collision avec l'axe valeur/icône.
+- Un seul état chromatique est résolu : valeur finale négative → `Negative` ;
+  sinon source de buff → `Buff` ; sinon dépassement de plafond utile →
+  `Capped` ; sinon `Normal`. La priorité est donc
+  `Negative > Buff > Capped > Normal`.
+- `Negative` décrit une donnée finale sous zéro et reste distinct de Danger ;
+  `Buff` signale une source modificatrice ; `Capped` signale une valeur au-delà
+  d'un plafond utile, potentiellement gaspillée. Les sources canoniques sont
+  `--dc-data-state-negative: oklch(70% 0.17 25)`,
+  `--dc-data-state-capped: oklch(70% 0.17 55)` et
+  `--dc-data-state-buff: oklch(70% 0.17 145)`. Elles ne produisent ni glow,
+  ni shadow colorée, ni combinaison chromatique.
+
+Ces trois pigments sont une exception OKLCH explicitement décidée. Ils ne
+déclenchent aucune migration globale de la palette sombre/claire actuelle ; un
+futur chantier couleur pourra réévaluer l'ensemble de la perception en OKLCH.
 
 ## 8. Scroll, marges et densité
 
 **Statut :** les invariants ci-dessous et `DcScrollArea` sont
 **CANONIQUES / STABLES**. Conditions est sa première occurrence applicative
-**COVERED**. Ce contrat ne généralise pas automatiquement les scrolls legacy
-de BuildPlanner, qui restent à classifier et migrer famille par famille.
+**COVERED**. La Forgemagie globale est la seconde occurrence dont la géométrie
+Scroll est validée humainement : son couloir `8 px` est l'unique propriétaire
+de l'inset et du rail, selon `2 px / 4 px / 2 px`, puis le bord Frost de
+`1 px`, soit `3 px` du pouce au bord extérieur. Sa ligne normale réutilise la
+capacité numérique `--dc-dense-stat-value-track-width: 36px` et le micro-gap
+`--dc-dense-inline-gap: 4px` pour la relation valeur → icône → libellé, sans
+devenir un relevé `dense-stat-readout`. Ses deux colonnes éventuelles restent
+égales et dérivées ; leur séparation consomme désormais le gap fonctionnel
+`--dc-space-content: 8px`. Exo, Overmage et Undermage sont des sémantiques
+métier BuildPlanner distinctes des états `Negative`, `Buff` et `Capped`, même
+lorsqu'un pigment OKLCH est égal : elles résident donc dans les tokens
+applicatifs `--bp-forgemagie-state-exo`,
+`--bp-forgemagie-state-overmage` et
+`--bp-forgemagie-state-undermage`, pas dans le package commun. La composition
+FM est **COVERED / STABLE** pour ce périmètre. Le cadre visuel de son état vide
+demeure une frontière Empty State distincte. Ce contrat ne généralise pas
+automatiquement les autres scrolls legacy de BuildPlanner, qui restent à
+classifier et migrer famille par famille.
 
 - La scrollbar vit dans l'inset du panneau. Elle ne crée jamais une seconde
   marge entre le contenu et le bord droit.
@@ -1184,20 +1314,23 @@ traiter isolément avant la passe dédiée.
    passe pourra faire focaliser le champ de nom de l'accueil lorsqu'un brouillon
    doit être nommé (halo de validation rouge), tout en définissant une solution
    distincte et cohérente pour renommer une carte depuis la bibliothèque.
-4. **Allocation de caractéristiques — validation de recomposition.** Les lignes
-   d'en-tête et de pied, la hauteur intrinsèque et le menu contextuel compact
-   « actions rapides des parchemins » sont désormais composés. Leur validation
-   humaine est suivie dans `IMPLEMENTATION_STATUS.md`. Les champs Base/Parcho
-   et leurs micro-typographies restent legacy / à auditer : aucune retouche
-   isolée ne doit les faire entrer dans un contrat de champ commun.
+4. **Allocation de caractéristiques — frontières après clôture.** La
+   composition applicative est `STABLE / COVERED` : grille, Frost, spacing,
+   champs, rôles dense-data, états numériques, footer et compteur usuel sont
+   fermés sans contrat package supplémentaire. La future passe globale des
+   icônes auditera séparément les choix d'icônes et le traitement visuel du
+   header Puissance ; les tooltips riches restent également une famille
+   séparée. Ces frontières n'autorisent aucune retouche de la géométrie
+   validée et ne remettent pas la composition Allocation en statut legacy.
 5. **Optique Liquid Glass avancée.** Revenir au laboratoire pour étudier la
    compression/répartition de la lumière et le rebond de bord inspirés du
    panneau de dossier iOS, sans casser la recette de matière actuellement
    commune.
-6. **Scrolls legacy restants.** `DcScrollArea` est **STABLE** et sa première
-   occurrence Conditions est **COVERED**. Cela ne couvre aucun autre scroll
-   BuildPlanner : leur taille minimale, leur stratégie responsive et leur
-   migration restent à revalider dans leurs chantiers propres.
+6. **Scrolls legacy restants.** `DcScrollArea` est **STABLE** ; Conditions et
+   Forgemagie globale sont des compositions **COVERED** dans leurs périmètres
+   respectifs. Les autres scrolls BuildPlanner gardent leur taille minimale,
+   leur stratégie responsive et leur migration à revalider dans leurs chantiers
+   propres.
 7. **Raffinements optiques Frost communs.** Reflet spéculaire, brillance de
    verre arrondi, réponse à une source lumineuse, Fresnel/highlights de
    courbure et émission plus physiquement crédible sont **RECHERCHE /

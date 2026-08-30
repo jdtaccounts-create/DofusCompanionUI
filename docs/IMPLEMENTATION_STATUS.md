@@ -1,6 +1,6 @@
 # Implementation status
 
-> Dernière mise à jour : **28 août 2026**.
+> Dernière mise à jour : **30 août 2026**.
 
 ## État actuel
 
@@ -28,6 +28,104 @@ strictement la piste résiduelle `minmax(0, 1fr)`, sans constante `1064 px`.
 grille. Le breakpoint responsive historique sous `1280 px` reste **NON
 CANONIQUE / À AUDITER** : aucun `CENTER_MIN_FUNCTIONAL_WIDTH` n'est encore
 validé et cette passe ne le modifie pas.
+
+**Audit fort des sept compositions Frost latérales — 29 août 2026 :** les
+sept coques utilisent réellement `DcFrostPanel` et sont **COVERED** pour leur
+matière, rayon, bord, ombre et câblage vers les pigments numériques. Le padding
+Frost `8 px`, les séparations structurelles `14 px` et les géométries compactes
+couvertes consomment désormais leurs sources canoniques. La grille Allocation
+historique et sa compensation droite sont désormais remplacées par le contrat
+géométrique validé détaillé ci-dessous. Tags actifs emploie Contenu UI secondaire pour son aide
+et ne réserve plus une piste vide. La Forgemagie globale délègue techniquement
+son inset et son overflow à `DcScrollArea`, et calcule ses colonnes depuis le
+pitch réellement rendu.
+
+**Allocation — COMPOSITION APPLICATIVE STABLE / COVERED :** header, six lignes
+et footer partagent les mêmes axes nommés. Total et Puissance consomment la
+capacité numérique existante `--dc-dense-stat-value-track-width: 36px` ;
+l'icône garde sa boîte locale `24 px` ; le libellé est l'unique piste
+`minmax(0, 1fr)` ; Base et Parcho conservent chacune `48 px`. Les deux
+micro-gaps Total → icône → libellé consomment
+`--dc-dense-inline-gap: 4px`, puis les trois séparations fonctionnelles
+consomment `--dc-space-content: 8px`. À `352 px` utiles, le libellé dérive à
+`128 px` ; les axes Base/Parcho et le bord droit sont inchangés. La piste
+Puissance `42 px` et le `padding-right: 10px` historique ont disparu. Le
+footer laisse le compteur tabulaire en `max-content`, centré sur Base, et
+l'action dense en fin de Parcho.
+
+Les micro-labels sont couverts par leurs rôles exacts `dense-data` : en-têtes
+Label UI / principal, libellés et footer Contenu UI / secondaire, valeurs et
+budget Contenu UI / principal / chiffres tabulaires. Total et Puissance
+résolvent `Negative > Buff > Normal` ; le Budget résout
+`Negative > Normal`. Les pigments sont `--dc-data-state-negative` et
+`--dc-data-state-buff`, sans glow ni shadow colorée. Aucun état `Capped` n'est
+inventé, car Allocation ne possède pas le plafond métier correspondant.
+L'enveloppe des workflows usuels culmine à une avance mesurée de
+`56.455078125 px` et une boîte runtime `max-content` de `56.46875 px`
+(`-100 / 100`) sans toucher l'action. Les imports volontairement extrêmes sont
+explicitement hors garantie de layout et ne bloquent pas la certification ;
+aucun clamp ni largeur artificielle n'est créé.
+
+Cette promotion reste applicative : elle ne crée aucun contrat package
+`Allocation` et ne prétend pas consommer `dense-stat-readout` en entier. Le
+registre BuildPlanner certifie séparément sa coque Frost, ses rôles dense-data,
+ses champs numériques et son action dense. La famille d'icônes, le traitement
+visuel du header Puissance et les tooltips riches restent des frontières
+séparées sans effet sur la géométrie de la composition.
+
+**Quatre relevés de statistiques — COMPOSITION COVERED :** Statistiques
+principales, Statistiques secondaires, Dommages et Résistances consomment le
+contrat stable `dense-stat-readout` pour leur grille, padding, colonnes, lignes,
+piste numérique, typographie, chiffres tabulaires et état visible unique. Les
+colonnes égales restent dérivées par `repeat(N, minmax(0, 1fr))`, leur gap
+consomme `--dc-space-content`, et la ligne intrinsèque `18 px` conserve son
+rythme vertical via `--dc-dense-stat-row-gap: 4px`, propriété locale à cette
+seule famille. Les séparations valeur → icône → libellé consomment désormais
+la source sémantique partagée `--dc-dense-inline-gap: 4px`; Allocation emploie
+la même source pour Total → icône → libellé, sans promotion en fondation globale
+hors du delta validé. La capacité `--dc-dense-stat-value-track-width: 36px`
+vient des mesures réelles de
+`99 999` (`35.921875 px`) et `-9 999` (`33.75 px`) en Roboto 12/700
+tabulaire ; Allocation la réemploie pour Total et Puissance sans consommer le
+contrat complet du relevé. Les pigments de données restent en source OKLCH et la priorité
+résolue est `Negative > Buff > Capped > Normal`, sans glow. Le gap
+intercolonnes et les trois pigments, dont le vert Buff, sont validés
+humainement. Les icônes et tooltips riches sont explicitement hors de ce
+périmètre COVERED.
+
+**Tags actifs — COMPOSITION APPLICATIVE STABLE / COVERED :** sa coque et ses
+contrôles sont recensés comme consommateurs de `frost-panel` et
+`frost-compact-control`. Sa grille emploie trois pistes égales
+`repeat(3, minmax(0, 1fr))`, un gap fonctionnel `--dc-space-content` et trois
+sous-grilles centrées `1 / 3 / 1`. PvM et PvP partagent la largeur intrinsèque
+du libellé le plus large, deux paddings `8 px` et deux bordures ; le snap pair
+de la coque donne actuellement `44 px` et conserve x/largeur entiers sans
+hardcode produit. Le panneau utilise `flex: 1 0 auto`, sans base `160 px` ni
+minimum arbitraire. Les minima `154 px` en état normal et `30 px` en état
+vide restent des conséquences runtime. La DA des icônes et la future famille
+Empty State sont hors de cette certification.
+
+**Forgemagie globale — COMPOSITION APPLICATIVE STABLE / COVERED :** le
+formateur ne projette pas de signe `+`; les valeurs légitimes `99 999 / -9 999`
+consomment la capacité tabulaire commune
+`--dc-dense-stat-value-track-width: 36px` et la relation valeur →
+icône/placeholder 18 px → libellé consomme `--dc-dense-inline-gap: 4px`. La
+grille garde une ou deux pistes égales dérivées de la hauteur réellement rendue,
+sans largeur de colonne propriétaire ; ses colonnes voisines consomment le gap
+fonctionnel `--dc-space-content: 8px`. La zone reste flexible et délègue son
+overflow au `DcScrollArea` COVERED. Le gap vertical local `4 px` reste une
+géométrie FM documentée, sans assimilation à `dense-stat-readout`.
+
+Exo, Overmage et Undermage ont désormais trois sémantiques métier BuildPlanner
+propres, exprimées dans `src/style.css` :
+`--bp-forgemagie-state-exo: oklch(70% 0.17 250)`,
+`--bp-forgemagie-state-overmage: oklch(70% 0.17 145)` et
+`--bp-forgemagie-state-undermage: oklch(70% 0.17 25)`. Même lorsque les deux
+derniers pigments correspondent respectivement à Buff et Negative, ils ne
+consomment ni leur état, ni leur priorité, ni leur sémantique : égalité de
+pigment n'est pas égalité de rôle. Le cadre visuel Empty State reste hors scope.
+La coque et le scroll sont recensés séparément dans `coveredContracts.ts`; les
+autres scrolls applicatifs restent legacy.
 
 **Hauteur de contrôle compact — CANONIQUE / STABLE :**
 `--dc-control-compact-height: 28px` est désormais l'unique fondation physique
@@ -60,7 +158,13 @@ partagent rayon `18 px`, réserve d'arête `1 px`, inset structurel `14 px`,
 SDF, rim, bevel, réponse curseur, modèle d'émetteur et géométrie entière.
 La somme des deux premières mesures est seulement une conséquence physique,
 jamais un gap ni un inset auteur. `DcScrollArea` est **STABLE** ;
-Conditions est sa première occurrence **COVERED**. Sa coque `DcOverlayDialog`
+Conditions est sa première occurrence **COVERED**. La géométrie Scroll gap 8
+de la Forgemagie globale est également **COVERED et validée humainement** :
+`2 px / 4 px / 2 px`, puis bord Frost `1 px`, soit `3 px` du pouce au bord
+extérieur. Sa composition complète est désormais **COVERED** : gap vertical FM
+local `4 px`, gap intercolonnes canonique `8 px`, sémantiques FM propres et
+capacité numérique commune sont explicitement câblés.
+Sa coque `DcOverlayDialog`
 est également **COVERED** pour matériau, rayon, inset, fermeture déjà couverte
 et géométrie structurelle : après la réserve d’arête, le template pose le
 header à l’inset structurel `14 px` et le couloir interne stable de
@@ -461,8 +565,10 @@ avec le périmètre Scroll promu depuis.
   `--dc-gray-165-045`. `DcAction text`, DcField Search, Frost Tooltip simple et
   les lignes compactes du menu contextuel couvert pointent désormais vers
   ces rôles ; micro-labels, uppercase, sous-titres, recettes métier et
-  tooltips riches restent explicitement spécifiques / à auditer. Le layout,
-  et non le `line-height`, centre le texte verticalement dans les contrôles.
+  tooltips riches sans correspondance exacte restent explicitement spécifiques
+  / à auditer. Les micro-labels Allocation correspondent désormais aux rôles
+  `dense-data`. Le layout, et non le `line-height`, centre le texte
+  verticalement dans les contrôles.
   Les tokens et la
   documentation canonique emploient désormais la notation moderne `rgb()`
   sans changement mathématique de couleur.
@@ -701,8 +807,10 @@ avec le périmètre Scroll promu depuis.
   Base et le déclencheur `…` sous Parcho. Le menu contextuel compact existant
   conserve les deux comportements historiques, « Mettre tous les parchemins à
   0 » et « Mettre tous les parchemins à 100 ». Les Tags actifs deviennent la
-  région flexible de la colonne gauche ; les champs Base/Parcho et les
-  micro-typographies restent legacy / à auditer.
+  région flexible de la colonne gauche. À ce stade historique, les champs
+  Base/Parcho et les micro-typographies restaient legacy / à auditer ; ils sont
+  désormais fermés dans le statut Allocation courant décrit en tête de
+  document.
 
 ## État de la famille en cours
 
@@ -795,7 +903,9 @@ avec le périmètre Scroll promu depuis.
   coque `28 × 28 px`, rayon `10 px`, glyph inchangé `20 × 20 px`, états,
   ombre et accessibilité de DcAction ; le déclencheur `…` du footer l'utilise
   et s'aligne désormais en fin de la colonne Parcho. Le compteur et les
-  micro-labels n'ont pas été migrés.
+  micro-labels n'avaient pas été migrés pendant cette passe historique ; ils
+  sont désormais fermés dans le statut Allocation courant décrit en tête de
+  document.
 - **Hiérarchie des données denses : contrat stable promu, validation humaine
   applicative acquise.** La composition commune `dense-data` ne crée ni
   matériau, ni grille métier, ni typographie supplémentaire : l'en-tête
@@ -803,21 +913,23 @@ avec le périmètre Scroll promu depuis.
   Contenu UI + Texte secondaire, et les valeurs/budgets Contenu UI + Texte
   principal + chiffres tabulaires. Le laboratoire A/B/C autonome a été retiré
   après la décision DA ; le catalogue présente désormais le specimen stable et
-  ses liens de fondation certifiés par mutation runtime. Dans BuildPlanner, la
-  composition couvre Allocation caractéristiques, les statistiques principales
-  et secondaires, Dommages, Résistances et les lignes compatibles de FM
-  globale. Les titres décoratifs Dommages, Résistances et Tags sont retirés :
-  la structure reste lisible par ses lignes ou contrôles. « Forgemagie
-  globale » est conservé, car il identifie une agrégation métier autonome.
+  ses liens de fondation certifiés par mutation runtime. Dans BuildPlanner, ses
+  rôles typographiques sont consommés par Allocation caractéristiques, les
+  statistiques principales et secondaires, Dommages, Résistances et les lignes
+  compatibles de FM globale ; cela ne couvre pas à lui seul leurs compositions
+  hôtes. Les titres décoratifs Dommages, Résistances, Tags et Forgemagie
+  globale sont retirés : la structure reste lisible par ses lignes, contrôles
+  et coques distinctes.
   Les cinq relevés de statistiques ne possèdent aucun `min-height` de ligne
   local : leur hauteur est intrinsèque à leur icône `18 px`; leur gap vertical
   local de données denses reste `4 px`. Cette géométrie ne crée pas un second
   profil de ligne dense-data et ne redéfinit pas le gap fonctionnel commun.
   Tags actifs et FM globale restent les régions flexibles gauche/droite ; aucun
   padding, min-height ou gap compensatoire ne comble la hauteur libérée.
-  Micro-labels et compteur hors budget restent explicitement legacy / à
-  auditer ; les compteurs de panoplie, simulateur et synchronisation restent
-  hors périmètre.
+  Cette passe historique laissait encore les micro-labels et le compteur
+  Allocation à auditer ; ils sont désormais couverts par les rôles dense-data
+  et la stratégie `max-content` décrits dans le statut courant. Les compteurs
+  de panoplie, simulateur et synchronisation restent hors périmètre.
 - **Clôture typographique dense-data / DcCompactControl : validation humaine
   applicative acquise.** Les en-têtes fonctionnels `Total / Base / Parcho`
   emploient désormais Label UI + Texte principal. Les libellés, valeurs,
@@ -858,15 +970,12 @@ avec le périmètre Scroll promu depuis.
   BuildPlanner. Les mini-filtres Niveau de recherche restent exclus car ils
   forment une composition de filtre `22 px` distincte. Le delta historique du
   validateur (**711 à 699**) ne décrit pas la baseline courante.
-- **Budget négatif de l'allocation : LEGACY / À AUDITER.** Lorsque le budget
-  devient négatif, son libellé « Points à répartir » et son ratio deviennent
-  rouges afin de signaler l'état métier invalide. Cette portée est conservée
-  telle quelle, mais sa DA n'a jamais été formalisée : une passe dédiée devra
-  décider si le Danger concerne le libellé, la valeur ou les deux, quel token
-  sémantique consommer, son rendu sombre/clair et les autres états possibles
-  du budget. L'état ne colore pas les actions, champs ou icônes voisins par
-  héritage. Il est un consommateur potentiel futur du pigment Danger, mais ne
-  partage pas encore l'état `semanticState="danger"` des slots.
+- **Budget négatif de l'allocation : état `Negative` fermé.** Le budget est une
+  valeur finale numérique ; lorsqu'il passe sous zéro, seule sa valeur consomme
+  `--dc-data-state-negative`. Le libellé « Points à répartir » conserve son rôle
+  Contenu UI secondaire. Cet état n'est ni une action destructive, ni le
+  `semanticState="danger"` des slots, et ne colore aucun voisin par héritage.
+  Il ne produit aucun glow ni effet supplémentaire.
 - **Lignes d’action de menu contextuel : contrat stable techniquement et
   humainement validé — famille clôturée pour le périmètre audité.** `DcMenuAction` remplace les deux
   densités historiques par une seule ligne compacte : `34 px`, rayon `14 px`,
@@ -926,7 +1035,9 @@ avec le périmètre Scroll promu depuis.
     l'allocation ont été sorties de cette famille : elles vivent désormais dans
     un menu contextuel compact, déclenché par `DcAction icon`.
     Les champs Base/Parcho, leur composition de ligne et les micro-labels ne
-    sont pas assimilés à ce contrat. Le reset compact des filtres Bibliothèque
+    sont pas assimilés au contrat `frost-compact-control` : les champs
+    consomment `frost-field`, tandis que les micro-labels consomment désormais
+    leurs rôles `dense-data`. Le reset compact des filtres Bibliothèque
     utilise `DcCompactControl depth="stacked"`; tous ses libellés textuels
     couverts consomment Contenu UI (`12 px / 700 / 1`) depuis le contrat
     commun. Les autres contrôles hors contrat restent legacy.
@@ -953,12 +1064,13 @@ avec le périmètre Scroll promu depuis.
   différée et ne peut pas réintroduire de shrink automatique.
 - La validation humaine de la hiérarchie dense, de la grille `Total / Base /
   Parcho`, de la typographie `DcCompactControl`, du rack de classes, de la
-  valeur Niveau et de sa coque `DcCompactLabeledNumber` est acquise. Les
-  micro-labels et les compteurs restent hors périmètre. Le budget négatif de l'allocation est
-  conservé comme état métier **LEGACY / À AUDITER** : sa portée rouge doit
-  rester limitée aux éléments de budget jusqu'à une décision DA dédiée. Toute
-  nouvelle migration exige encore la vérification stricte du contrat, de la
-  géométrie entière et des interactions.
+  valeur Niveau et de sa coque `DcCompactLabeledNumber` est acquise. Allocation
+  est désormais une composition applicative `STABLE / COVERED` : ses
+  micro-labels consomment `dense-data`, son compteur usuel reste `max-content`
+  et son budget négatif consomme l'état `Negative` sur la seule valeur. Les
+  compteurs des autres familles restent hors périmètre. Toute nouvelle
+  migration exige encore la vérification stricte du contrat, de la géométrie
+  entière et des interactions.
 - Le contrat `DcAction text` neutre possède un témoin applicatif validé
   humainement : « Importer » de la Bibliothèque. « Nouveau brouillon » est le
   second témoin techniquement conforme : son workflow métier est **humainement
@@ -1060,11 +1172,15 @@ avec le périmètre Scroll promu depuis.
   fermeture. Leur renderer reste
   l'intégration legacy actuelle ; la migration déclarative `DcLiquidOverlay`
   n'est pas commencée.
-- `DcScrollArea` est désormais **STABLE** : sa première occurrence Conditions
-  est **COVERED**, avec l'absence de double marge artificielle, l'absence de
-  saut de layout et la géométrie entière. Aucune autre surface ne peut en
-  déduire une migration automatique : les scrolls legacy restent à auditer et
-  à traiter dans leur passe dédiée.
+- `DcScrollArea` est désormais **STABLE** : l'occurrence Conditions est
+  **COVERED**, avec l'absence de double marge artificielle, l'absence de saut
+  de layout et la géométrie entière. La Forgemagie globale est le second
+  raccordement technique : le panneau garde la coque Frost et `DcScrollArea`
+  possède seul l'inset `8 px`, le viewport et le rail. Sa géométrie
+  `2 / 4 / 2`, son bord Frost `1 px` et la distance pouce → bord extérieur
+  `3 px` sont validés humainement et **COVERED** ; cela ne couvre pas la
+  composition FM. Les autres scrolls legacy restent à auditer et traiter dans
+  leur passe dédiée.
 - La refonte visuelle des racks non équivalents reste volontairement différée.
   Un rack qui correspond déjà exactement au contrat `DcCompactRack` peut être
   migré vers le socle, mais aucun gap, inset, coque ou radial local ne doit être

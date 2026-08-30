@@ -1,4 +1,4 @@
-/* Scroll expérimental : la primitive cache le rail natif afin que le viewport
+/* Scroll stable : la primitive cache le rail natif afin que le viewport
    garde exactement sa largeur, puis dessine un unique pouce neutre dans le
    gap déjà disponible. Aucun fond, halo, ombre ou lumière de curseur. */
 .dc-scroll-area {

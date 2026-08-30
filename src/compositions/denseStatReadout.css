@@ -1,0 +1,57 @@
+/* Relevé de statistiques dense — composition stable à N colonnes égales.
+   La piste numérique est une capacité fonctionnelle mesurée,
+   pas une largeur de colonne métier choisie à l'œil. */
+.dc-dense-stat-readout {
+  /* Invariant local de famille, distinct des espacements communs. */
+  --dc-dense-stat-row-gap: 4px;
+
+  box-sizing: border-box;
+  padding: var(--dc-space-content);
+}
+
+.dc-dense-stat-readout__grid {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--dc-dense-stat-column-count, 2), minmax(0, 1fr));
+  column-gap: var(--dc-space-content);
+}
+
+.dc-dense-stat-readout__column {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: var(--dc-dense-stat-row-gap);
+}
+
+.dc-dense-stat-readout__row {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: var(--dc-dense-stat-value-track-width) 18px minmax(0, 1fr);
+  align-items: center;
+  /* Deux séparations internes partagées : valeur → icône → libellé. */
+  column-gap: var(--dc-dense-inline-gap);
+}
+
+.dc-dense-stat-readout__row > strong {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.dc-dense-stat-readout__row > :last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dc-dense-stat-readout__row[data-dense-stat-state='negative'] > strong {
+  color: var(--dc-data-state-negative);
+}
+
+.dc-dense-stat-readout__row[data-dense-stat-state='buff'] > strong {
+  color: var(--dc-data-state-buff);
+}
+
+.dc-dense-stat-readout__row[data-dense-stat-state='capped'] > strong {
+  color: var(--dc-data-state-capped);
+}

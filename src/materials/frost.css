@@ -5,26 +5,26 @@
   --frost-x: -999px;
   --frost-y: -999px;
   --frost-proximity: 0;
-  border: var(--dc-material-border-width) solid var(--dc-frost-rim);
+  border: var(--dc-material-border-width) solid var(--dc-gray-040-235);
   border-radius: var(--dc-radius-action);
   background:
     radial-gradient(180px 132px at var(--frost-x) var(--frost-y), rgb(124 196 255 / calc(.045 + var(--frost-proximity) * .13)) 0%, rgb(177 112 255 / calc(.022 + var(--frost-proximity) * .055)) 38%, transparent 74%),
-    var(--dc-frost-base);
+    var(--dc-gray-024-243);
   box-shadow: 0 4px 11px rgb(0 0 0 / 11%);
   transition: border-color .16s ease, box-shadow .16s ease;
-  color: var(--dc-text);
+  color: var(--dc-gray-245-005);
   font-family: var(--dc-font-ui);
 }
 
 :root[data-theme='light'] .dc-frost-panel:not(.frost-subpanel) {
   background:
     radial-gradient(180px 132px at var(--frost-x) var(--frost-y), rgb(42 122 255 / calc(.035 + var(--frost-proximity) * .09)) 0%, rgb(196 90 226 / calc(.016 + var(--frost-proximity) * .035)) 38%, transparent 74%),
-    var(--dc-frost-base);
+    var(--dc-gray-024-243);
   box-shadow: 0 4px 11px rgb(0 0 0 / 8%);
 }
 
 .dc-frost-overlay:not(.frost-overlay) {
-  background: color-mix(in srgb, var(--dc-frost-stacked-base) calc(var(--dc-frost-overlay-opacity) * 100%), transparent);
+  background: color-mix(in srgb, var(--dc-gray-030-240) calc(var(--dc-frost-overlay-opacity) * 100%), transparent);
 }
 
 /* DcTooltip plain stable : l'aide utilise le rôle générique Contenu UI.
@@ -36,10 +36,10 @@
   width: max-content;
   max-width: min(320px, calc(100vw - 24px));
   padding: 10px 12px;
-  border: var(--dc-material-border-width) solid var(--dc-frost-rim);
+  border: var(--dc-material-border-width) solid var(--dc-gray-040-235);
   border-radius: var(--dc-radius-action);
-  color: var(--dc-text);
-  background: var(--dc-frost-base);
+  color: var(--dc-gray-245-005);
+  background: var(--dc-gray-024-243);
   font: var(--dc-type-content);
   line-height: 1.5;
   pointer-events: none;
@@ -55,11 +55,11 @@
   height: 34px;
   min-height: 34px;
   padding: 0;
-  border: var(--dc-material-border-width) solid var(--dc-frost-rim);
+  border: var(--dc-material-border-width) solid var(--dc-gray-040-235);
   border-radius: var(--dc-radius-action);
-  background: var(--dc-frost-base);
+  background: var(--dc-gray-024-243);
   box-shadow: var(--dc-frost-action-shadow);
-  color: var(--dc-text);
+  color: var(--dc-gray-245-005);
   font: var(--dc-type-label);
   cursor: pointer;
   transition: border-color .16s ease, background .16s ease, box-shadow .16s ease, color .16s ease, opacity .16s ease;
@@ -74,7 +74,7 @@
    pressed. Il conserve toute la physique du shell et ne remplace que son
    unique bord Frost par le token de focus existant. */
 :root[data-dc-input-modality='keyboard'] .dc-frost-action:not(.frost-action):not(:disabled):not(.q-btn--disabled):focus-visible {
-  border-color: var(--dc-focus);
+  border-color: var(--dc-gray-255-000);
   outline: none;
 }
 
@@ -148,7 +148,7 @@
   inline-size: calc-size(max-content, round(up, size, 1px));
   gap: var(--dc-action-text-gap);
   padding-inline: var(--dc-action-text-padding-inline);
-  color: var(--dc-text);
+  color: var(--dc-gray-245-005);
   font: var(--dc-type-content);
   cursor: pointer;
   white-space: nowrap;
@@ -206,12 +206,12 @@
   display: inline-flex;
   align-items: center;
   gap: var(--dc-space-content);
-  border: var(--dc-material-border-width) solid var(--dc-frost-rim);
+  border: var(--dc-material-border-width) solid var(--dc-gray-040-235);
   border-radius: var(--dc-radius-action);
   outline: none;
-  background-color: var(--dc-frost-base);
+  background-color: var(--dc-gray-024-243);
   box-shadow: none;
-  color: var(--dc-text);
+  color: var(--dc-gray-245-005);
   font: var(--dc-type-content);
   line-height: 1;
   text-align: left;
@@ -238,11 +238,11 @@
 
 .dc-menu-action:not(:disabled):hover,
 .dc-menu-action:not(:disabled):active {
-  background-color: var(--dc-frost-selected-base);
+  background-color: var(--dc-gray-050-230);
 }
 
 :root[data-dc-input-modality='keyboard'] .dc-menu-action:not(:disabled):focus-visible {
-  border-color: var(--dc-focus);
+  border-color: var(--dc-gray-255-000);
 }
 
 .dc-menu-action--destructive {
@@ -263,13 +263,13 @@
 .dc-frost-field--search {
   --dc-field-search-height: 40px;
   --dc-field-search-radius: var(--dc-radius-action);
-  --dc-field-search-rest-background: var(--dc-frost-base);
-  --dc-field-search-focus-background: var(--dc-frost-base);
+  --dc-field-search-rest-background: var(--dc-gray-024-243);
+  --dc-field-search-focus-background: var(--dc-gray-024-243);
   --dc-field-search-rest-shadow: 0 3px 8px rgb(0 0 0 / 8%);
-  --dc-field-search-focus-rim: var(--dc-focus);
+  --dc-field-search-focus-rim: var(--dc-gray-255-000);
   --dc-field-search-focus-halo: var(--dc-frost-focus-halo);
-  --dc-field-search-text: var(--dc-text);
-  --dc-field-search-placeholder: var(--dc-text-muted);
+  --dc-field-search-text: var(--dc-gray-245-005);
+  --dc-field-search-placeholder: var(--dc-gray-165-045);
 }
 
 input.dc-frost-field--search {
@@ -278,7 +278,7 @@ input.dc-frost-field--search {
   height: var(--dc-field-search-height);
   min-height: var(--dc-field-search-height);
   padding: 0 12px;
-  border: var(--dc-material-border-width) solid var(--dc-frost-rim);
+  border: var(--dc-material-border-width) solid var(--dc-gray-040-235);
   border-radius: var(--dc-field-search-radius);
   outline: none;
   background: var(--dc-field-search-rest-background);
@@ -305,22 +305,22 @@ input.dc-frost-field--text {
   height: var(--dc-control-compact-height);
   min-height: var(--dc-control-compact-height);
   padding-inline: var(--dc-space-content);
-  border: var(--dc-material-border-width) solid var(--dc-frost-rim);
+  border: var(--dc-material-border-width) solid var(--dc-gray-040-235);
   border-radius: var(--dc-radius-compact);
   outline: none;
-  background: var(--dc-frost-base);
+  background: var(--dc-gray-024-243);
   box-shadow: none;
-  color: var(--dc-text);
+  color: var(--dc-gray-245-005);
   font: var(--dc-type-content);
   line-height: 1;
 }
 
 input.dc-frost-field--text::placeholder {
-  color: var(--dc-text-muted);
+  color: var(--dc-gray-165-045);
 }
 
 :root[data-dc-input-modality='keyboard'] input.dc-frost-field--text:focus-visible {
-  border-color: var(--dc-focus);
+  border-color: var(--dc-gray-255-000);
 }
 
 /* DcSegmentedChoice : une seule coque Frost, N pistes égales et une unique
@@ -333,7 +333,7 @@ input.dc-frost-field--text::placeholder {
   min-width: 0;
   border: var(--dc-material-border-width) solid color-mix(in srgb, var(--dc-frost-colored-accent) var(--dc-frost-colored-asserted-rim-accent-weight), var(--dc-frost-colored-asserted-rim-neutral));
   border-radius: var(--dc-radius-compact);
-  background: var(--dc-frost-base);
+  background: var(--dc-gray-024-243);
   box-shadow: 0 4px 11px rgb(0 0 0 / 11%);
   overflow: hidden;
 }
@@ -354,7 +354,7 @@ input.dc-frost-field--text::placeholder {
   padding: 0;
   border: 0;
   border-radius: 0;
-  color: var(--dc-text);
+  color: var(--dc-gray-245-005);
   background: transparent;
   font: var(--dc-type-content);
   line-height: 1;
@@ -369,7 +369,7 @@ input.dc-frost-field--text::placeholder {
 }
 
 :root[data-dc-input-modality='keyboard'] .dc-segmented-choice:focus-within {
-  border-color: var(--dc-focus);
+  border-color: var(--dc-gray-255-000);
 }
 
 /* DcCompactLabeledNumber : label et valeur vivent dans une unique surface.
@@ -381,9 +381,9 @@ input.dc-frost-field--text::placeholder {
   grid-template-columns: minmax(0, 1fr) var(--dc-field-number-dense-capacity-3-width);
   height: var(--dc-control-compact-height);
   min-width: 0;
-  border: var(--dc-material-border-width) solid var(--dc-frost-rim);
+  border: var(--dc-material-border-width) solid var(--dc-gray-040-235);
   border-radius: var(--dc-radius-compact);
-  background: var(--dc-frost-base);
+  background: var(--dc-gray-024-243);
   box-shadow: none;
   overflow: hidden;
 }
@@ -392,7 +392,7 @@ input.dc-frost-field--text::placeholder {
   display: grid;
   place-items: center;
   min-width: 0;
-  color: var(--dc-text-muted);
+  color: var(--dc-gray-165-045);
   font: var(--dc-type-content);
   line-height: 1;
   white-space: nowrap;
@@ -409,7 +409,7 @@ input.dc-frost-field--text::placeholder {
   border: 0;
   border-radius: 0;
   outline: none;
-  color: var(--dc-text);
+  color: var(--dc-gray-245-005);
   background: transparent;
   font: var(--dc-type-content);
   line-height: 1;
@@ -423,7 +423,7 @@ input.dc-frost-field--text::placeholder {
 }
 
 :root[data-dc-input-modality='keyboard'] .dc-compact-labeled-number:focus-within {
-  border-color: var(--dc-focus);
+  border-color: var(--dc-gray-255-000);
 }
 
 :root[data-theme='light'] .dc-frost-field--search {
@@ -440,12 +440,12 @@ input.dc-frost-field--number-dense {
   height: var(--dc-control-compact-height);
   min-height: var(--dc-control-compact-height);
   padding: 0 var(--dc-field-number-dense-padding-inline);
-  border: var(--dc-material-border-width) solid var(--dc-frost-rim);
+  border: var(--dc-material-border-width) solid var(--dc-gray-040-235);
   border-radius: var(--dc-radius-compact);
   outline: none;
-  background: var(--dc-frost-base);
+  background: var(--dc-gray-024-243);
   box-shadow: none;
-  color: var(--dc-text);
+  color: var(--dc-gray-245-005);
   font: var(--dc-type-content);
   line-height: 1;
   text-align: center;
@@ -459,7 +459,7 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
 }
 
 :root[data-dc-input-modality='keyboard'] input.dc-frost-field--number-dense:focus-visible {
-  border-color: var(--dc-focus);
+  border-color: var(--dc-gray-255-000);
 }
 
 /* Pont de rendu Quasar : la primitive visuelle reste propriétaire de ces
@@ -469,7 +469,7 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
   box-sizing: border-box;
   height: var(--dc-field-search-height);
   min-height: var(--dc-field-search-height) !important;
-  border: var(--dc-material-border-width) solid var(--dc-frost-rim) !important;
+  border: var(--dc-material-border-width) solid var(--dc-gray-040-235) !important;
   border-radius: var(--dc-field-search-radius) !important;
   background: var(--dc-field-search-rest-background) !important;
   color: var(--dc-field-search-text) !important;
@@ -524,10 +524,10 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
   box-sizing: border-box;
   height: var(--dc-control-compact-height);
   min-height: var(--dc-control-compact-height);
-  border: var(--dc-material-border-width) solid var(--dc-frost-rim);
+  border: var(--dc-material-border-width) solid var(--dc-gray-040-235);
   border-radius: var(--dc-radius-compact);
-  color: var(--dc-text-muted);
-  background: var(--dc-frost-base);
+  color: var(--dc-gray-165-045);
+  background: var(--dc-gray-024-243);
   box-shadow: 0 3px 8px rgb(0 0 0 / 8%);
   /* Un libellé textuel compact consomme toujours Contenu UI. Les images et
      glyphs gardent leur propre pipeline de taille. */
@@ -537,7 +537,7 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
 }
 
 .dc-frost-compact-button.dc-frost-depth-stacked:not(.frost-control) {
-  background: var(--dc-frost-stacked-base);
+  background: var(--dc-gray-030-240);
 }
 
 .dc-frost-compact-button:not(.frost-control):not(:disabled):hover,
@@ -547,8 +547,8 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
 }
 
 .dc-frost-compact-button:not(.frost-control)[aria-pressed='true'] {
-  color: var(--dc-text);
-  background: var(--dc-frost-selected-base);
+  color: var(--dc-gray-245-005);
+  background: var(--dc-gray-050-230);
   /* La sélection persistante prime aussi pendant le survol, comme la recette
      legacy : elle ne retrouve jamais une élévation transitoire. */
   box-shadow: none !important;
@@ -560,17 +560,17 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
 }
 
 :root[data-theme='light'] .dc-frost-compact-button:not(.frost-control) {
-  background: var(--dc-frost-base);
+  background: var(--dc-gray-024-243);
   box-shadow: 0 3px 8px rgb(32 42 54 / 6%);
 }
 
 :root[data-theme='light'] .dc-frost-compact-button.dc-frost-depth-stacked:not(.frost-control) {
-  background: var(--dc-frost-stacked-base);
+  background: var(--dc-gray-030-240);
 }
 
 :root[data-theme='light'] .dc-frost-compact-button:not(.frost-control)[aria-pressed='true'] {
-  color: var(--dc-text);
-  background: var(--dc-frost-selected-base);
+  color: var(--dc-gray-245-005);
+  background: var(--dc-gray-050-230);
   box-shadow: none !important;
 }
 
@@ -773,17 +773,17 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
 .dc-frost-colored:not(.frost-colored):focus-visible {
   /* Le thème actif ne doit jamais regagner sur Focus : ce même pixel remplace
      le liseré accentué, sans ajouter de ring. */
-  border-color: var(--dc-focus) !important;
+  border-color: var(--dc-gray-255-000) !important;
   outline: none;
 }
 
 .dc-frost-colored--asserted.dc-frost-colored--preset-gradient:not(.frost-colored):focus-visible {
-  --dc-frost-colored-preset-rim: linear-gradient(var(--dc-focus), var(--dc-focus)) border-box;
+  --dc-frost-colored-preset-rim: linear-gradient(var(--dc-gray-255-000), var(--dc-gray-255-000)) border-box;
   border-color: transparent !important;
 }
 
 /* Danger possède toujours un liseré physique unique : Focus reprend donc ce
    liseré après la recette normale du preset, sans rien connaître du profil. */
 .dc-frost-colored.dc-frost-colored--danger:not(.frost-colored):focus-visible {
-  border-color: var(--dc-focus) !important;
+  border-color: var(--dc-gray-255-000) !important;
 }

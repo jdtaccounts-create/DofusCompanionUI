@@ -3,7 +3,7 @@
    seulement les rôles sémantiques aux fondations typographiques et couleurs
    déjà certifiées. */
 .dc-dense-data-heading {
-  color: var(--dc-text);
+  color: var(--dc-gray-245-005);
   font: var(--dc-type-label);
   line-height: 1;
   text-transform: none;
@@ -12,14 +12,14 @@
 
 .dc-dense-data-label,
 .dc-dense-data-footer-label {
-  color: var(--dc-text-muted);
+  color: var(--dc-gray-165-045);
   font: var(--dc-type-content);
   line-height: 1;
 }
 
 .dc-dense-data-value,
 .dc-dense-data-budget {
-  color: var(--dc-text);
+  color: var(--dc-gray-245-005);
   font: var(--dc-type-content);
   line-height: 1;
   font-variant-numeric: tabular-nums;

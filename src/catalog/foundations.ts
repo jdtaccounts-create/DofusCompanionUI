@@ -137,6 +137,18 @@ export const UI_FOUNDATIONS: readonly CatalogFoundation[] = [
     sourceName: 'Sémantique Danger/Destructif', sourceReference: 'tokens/theme.css · Design System § 3.B', properties: [{ label: 'Foreground destructif', dark: 'rgb(200 0 0)', light: 'rgb(200 0 0)' }, { label: 'État Frost accentué', dark: 'semanticState="danger" CANONIQUE : masque temporairement l’identité et la topologie du profil' }, { label: 'Exception chromatique', dark: 'Identique dans les deux thèmes : rgb(200 0 0)' }], swatch: true,
   },
   {
+    id: 'data-state-negative', category: 'Couleurs et pigments', name: 'Donnée négative', token: '--dc-data-state-negative', dark: 'oklch(70% 0.17 25)', light: 'oklch(70% 0.17 25)', role: 'Valeur finale inférieure à zéro ; état de donnée prioritaire, distinct de Danger.', scope: 'Famille sémantique réutilisable des états de valeur', status: 'stable',
+    sourceName: 'États des relevés de statistiques', sourceReference: 'tokens/theme.css · Design System § 7.3', properties: [{ label: 'Source canonique', dark: 'oklch(70% 0.17 25)' }, { label: 'Priorité', dark: 'Negative > Buff > Capped > Normal' }, { label: 'Effet', dark: 'Foreground unique ; aucun glow ni shadow colorée' }], swatch: true,
+  },
+  {
+    id: 'data-state-capped', category: 'Couleurs et pigments', name: 'Donnée plafonnée', token: '--dc-data-state-capped', dark: 'oklch(70% 0.17 55)', light: 'oklch(70% 0.17 55)', role: 'Valeur au-delà d’un plafond utile, potentiellement gaspillée.', scope: 'Famille sémantique réutilisable des états de valeur', status: 'stable',
+    sourceName: 'États des relevés de statistiques', sourceReference: 'tokens/theme.css · Design System § 7.3', properties: [{ label: 'Source canonique', dark: 'oklch(70% 0.17 55)' }, { label: 'Priorité', dark: 'Sous Buff et Negative' }, { label: 'Effet', dark: 'Foreground unique ; aucun glow ni shadow colorée' }], swatch: true,
+  },
+  {
+    id: 'data-state-buff', category: 'Couleurs et pigments', name: 'Donnée modifiée par buff', token: '--dc-data-state-buff', dark: 'oklch(70% 0.17 145)', light: 'oklch(70% 0.17 145)', role: 'Valeur modifiée par au moins une source de buff.', scope: 'Famille sémantique réutilisable des états de valeur', status: 'stable',
+    sourceName: 'États des relevés de statistiques', sourceReference: 'tokens/theme.css · Design System § 7.3', properties: [{ label: 'Source canonique', dark: 'oklch(70% 0.17 145)' }, { label: 'Priorité', dark: 'Sous Negative, au-dessus de Capped' }, { label: 'Effet', dark: 'Foreground unique ; aucun glow ni shadow colorée' }], swatch: true,
+  },
+  {
     id: 'space-panel', category: 'Espacements et insets', name: 'Inset structurel', token: '--dc-space-panel', dark: '14 px', light: '14 px', role: 'Bord de fenêtre/panneau et écart structurel.', scope: 'Générique réutilisable', status: 'stable',
     sourceName: 'Échelle géométrique', sourceReference: 'Design System § 2', properties: [{ label: 'Distance', dark: '14 px' }, { label: 'Usage documenté', dark: 'Inset global et écart structurel' }], specimen: { kind: 'spacing' },
   },
@@ -149,7 +161,7 @@ export const UI_FOUNDATIONS: readonly CatalogFoundation[] = [
     sourceName: 'Liquid unique', sourceReference: 'tokens/theme.css · Design System § 3.A', properties: [{ label: 'Réserve', dark: '1 px' }, inherited('Inset utile', 'space-panel'), { label: 'Distance extérieure → contenu', dark: '15 px = 1 px + 14 px' }], specimen: { kind: 'border' },
   },
   {
-    id: 'scroll-geometry', category: 'Règles de géométrie', name: 'Couloir de scrollbar', definition: 'gap → rail → centrage', dark: '8 → 4 → 2 / 2 ; 14 → 6 → 4 / 4', light: '8 → 4 → 2 / 2 ; 14 → 6 → 4 / 4', role: 'Rail neutre placé dans l’inset déjà disponible, sans réserver de largeur au viewport.', scope: 'DcScrollArea commune ; Conditions est la première occurrence applicative COVERED.', status: 'stable',
+    id: 'scroll-geometry', category: 'Règles de géométrie', name: 'Couloir de scrollbar', definition: 'gap → rail → centrage', dark: '8 → 4 → 2 / 2 ; 14 → 6 → 4 / 4', light: '8 → 4 → 2 / 2 ; 14 → 6 → 4 / 4', role: 'Rail neutre placé dans l’inset déjà disponible, sans réserver de largeur au viewport.', scope: 'DcScrollArea commune ; Conditions et la géométrie Scroll gap 8 de la Forgemagie globale sont COVERED, sans promotion de la composition FM complète.', status: 'stable',
     sourceName: 'Chantier Scroll canonique', sourceReference: 'Design System § 8', properties: [inherited('Gap 8', 'space-content'), inherited('Gap 14', 'space-panel'), { label: 'Rail dérivé', dark: '8 px → 4 px ; 14 px → 6 px' }, { label: 'Centrage dérivé', dark: '2 px / 2 px ; 4 px / 4 px' }, { label: 'Réservation de place', dark: 'Interdite : le viewport garde la même géométrie avec ou sans overflow' }],
   },
   {
