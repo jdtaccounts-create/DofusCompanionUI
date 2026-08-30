@@ -3,14 +3,64 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "style": "./dist/styles.css",
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
-    ".": "./src/index.ts",
-    "./liquid": "./src/liquid/index.ts",
-    "./styles.css": "./src/styles.css",
-    "./catalog": "./src/catalog/registry.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./liquid": {
+      "types": "./dist/liquid/index.d.ts",
+      "import": "./dist/liquid/index.js",
+      "default": "./dist/liquid/index.js"
+    },
+    "./quasar": {
+      "types": "./dist/quasar/index.d.ts",
+      "import": "./dist/quasar/index.js",
+      "default": "./dist/quasar/index.js"
+    },
+    "./catalog": {
+      "types": "./dist/catalog/index.d.ts",
+      "import": "./dist/catalog/index.js",
+      "default": "./dist/catalog/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "vue-tsc -p tsconfig.json --noEmit && tsc -p tsconfig.node.json",
+    "build:js": "vite build",
+    "build:types": "vue-tsc -p tsconfig.build.json",
+    "build": "npm run typecheck && npm run build:js && npm run build:types",
+    "test": "tsx --test tests/*.test.ts",
+    "ui:validate": "node scripts/validate-design-system.mjs",
+    "ui:validate:strict": "node scripts/validate-design-system.mjs --strict",
+    "ui:boundaries": "node scripts/validate-ui-package-boundaries.mjs",
+    "pack:check": "npm run build && npm pack --dry-run --json"
   },
   "peerDependencies": {
     "vue": "^3.5.0",
     "quasar": "^2.19.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.7.0",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "quasar": "2.22.0",
+    "tsx": "^4.20.6",
+    "typescript": "~5.6.3",
+    "vite": "6.4.3",
+    "vue": "^3.5.34",
+    "vue-tsc": "^2.2.12"
   }
 }
