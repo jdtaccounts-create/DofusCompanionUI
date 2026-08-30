@@ -74,7 +74,7 @@ export const UI_FOUNDATIONS: readonly CatalogFoundation[] = [
     dark: '14 px / 800 / 1', light: '14 px / 800 / 1', role: 'Titre couvert, action et label principal mono-ligne.', scope: 'Générique réutilisable', status: 'stable',
     sourceName: 'Typographie et alignement', sourceReference: 'Design System § 7',
     properties: [inherited('Famille', 'font-ui'), { label: 'Taille', dark: '14 px' }, { label: 'Graisse', dark: '800' }, { label: 'Interligne', dark: '1' }, { label: 'Couleur / rôle sémantique', dark: 'Texte principal ou Texte secondaire' }],
-    specimen: { kind: 'typography', text: 'Importer', fontSize: '14px', fontWeight: '800', lineHeight: '1', colourFoundationIds: ['text-primary', 'text-muted'] },
+    specimen: { kind: 'typography', text: 'Action', fontSize: '14px', fontWeight: '800', lineHeight: '1', colourFoundationIds: ['text-primary', 'text-muted'] },
   },
   {
     id: 'type-content-ui', category: 'Typographies', name: 'Contenu UI', token: '--dc-type-content',
@@ -95,7 +95,7 @@ export const UI_FOUNDATIONS: readonly CatalogFoundation[] = [
     dark: 'Contenu UI / 1.5', light: 'Contenu UI / 1.5', role: 'Tooltip, description ou aide réellement destinée à se répartir sur plusieurs lignes.', scope: 'Règle de composition · pas une troisième typographie', status: 'stable',
     sourceName: 'Typographie et alignement', sourceReference: 'Design System § 7',
     properties: [inherited('Famille', 'font-ui'), inherited('Taille', 'type-content-ui'), inherited('Graisse', 'type-content-ui'), { label: 'Interligne', dark: '1.5 — seulement en composition multiligne' }, { label: 'Couleur / rôle sémantique', dark: 'Texte principal ou Texte secondaire' }],
-    specimen: { kind: 'typography', text: 'Importe un build depuis un code valide présent dans le presse-papiers.', fontSize: '12px', fontWeight: '700', lineHeight: '1.5', colourFoundationIds: ['text-primary', 'text-muted'] },
+    specimen: { kind: 'typography', text: 'Une aide détaillée peut se répartir proprement sur plusieurs lignes.', fontSize: '12px', fontWeight: '700', lineHeight: '1.5', colourFoundationIds: ['text-primary', 'text-muted'] },
   },
   {
     id: 'type-rich-tooltip', category: 'Typographies spécifiques / à auditer', name: 'Tooltip riche', definition: 'composition historique de fiche',
@@ -161,8 +161,8 @@ export const UI_FOUNDATIONS: readonly CatalogFoundation[] = [
     sourceName: 'Liquid unique', sourceReference: 'tokens/theme.css · Design System § 3.A', properties: [{ label: 'Réserve', dark: '1 px' }, inherited('Inset utile', 'space-panel'), { label: 'Distance extérieure → contenu', dark: '15 px = 1 px + 14 px' }], specimen: { kind: 'border' },
   },
   {
-    id: 'scroll-geometry', category: 'Règles de géométrie', name: 'Couloir de scrollbar', definition: 'gap → rail → centrage', dark: '8 → 4 → 2 / 2 ; 14 → 6 → 4 / 4', light: '8 → 4 → 2 / 2 ; 14 → 6 → 4 / 4', role: 'Rail neutre placé dans l’inset déjà disponible, sans réserver de largeur au viewport.', scope: 'DcScrollArea commune ; Conditions et la géométrie Scroll gap 8 de la Forgemagie globale sont COVERED, sans promotion de la composition FM complète.', status: 'stable',
-    sourceName: 'Chantier Scroll canonique', sourceReference: 'Design System § 8', properties: [inherited('Gap 8', 'space-content'), inherited('Gap 14', 'space-panel'), { label: 'Rail dérivé', dark: '8 px → 4 px ; 14 px → 6 px' }, { label: 'Centrage dérivé', dark: '2 px / 2 px ; 4 px / 4 px' }, { label: 'Réservation de place', dark: 'Interdite : le viewport garde la même géométrie avec ou sans overflow' }],
+    id: 'scroll-geometry', category: 'Règles de géométrie', name: 'Couloir de scrollbar', definition: 'gap → rail → centrage', dark: '8 → 4 → 2 / 2 ; 14 → 6 → 4 / 4', light: '8 → 4 → 2 / 2 ; 14 → 6 → 4 / 4', role: 'Rail neutre placé dans l’inset déjà disponible, sans réserver de largeur au viewport.', scope: 'Géométrie commune de DcScrollArea ; le contexte 8 ou 14 est choisi par le conteneur hôte.', status: 'stable',
+    sourceName: 'Contrat Scroll canonique', sourceReference: 'Design System § 8', properties: [inherited('Gap 8', 'space-content'), inherited('Gap 14', 'space-panel'), { label: 'Rail dérivé', dark: '8 px → 4 px ; 14 px → 6 px' }, { label: 'Centrage dérivé', dark: '2 px / 2 px ; 4 px / 4 px' }, { label: 'Réservation de place', dark: 'Interdite : le viewport garde la même géométrie avec ou sans overflow' }],
   },
   {
     id: 'control-compact-height', category: 'Règles de géométrie', name: 'Hauteur de contrôle compact', token: '--dc-control-compact-height', dark: '28 px', light: '28 px', role: 'Hauteur extérieure d’une coque de contrôle compact.', scope: 'Fondation commune des primitives compactes ; ne décrit ni une ligne de contenu ni une surface passive.', status: 'stable',

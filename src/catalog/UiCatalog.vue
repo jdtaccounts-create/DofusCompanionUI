@@ -20,10 +20,6 @@ import DcColoredFrost from "../primitives/DcColoredFrost.vue";
 import DcMenuAction from "../primitives/DcMenuAction.vue";
 import DcTooltip from "../primitives/DcTooltip.vue";
 import DcSegmentedChoice from "../primitives/DcSegmentedChoice.vue";
-import {
-  deriveEquipmentGridGeometry,
-  EQUIPMENT_GRID_CANDIDATE,
-} from "./labs/equipmentGridCandidate";
 
 const themes = [
   { id: "dark", label: "Mode sombre" },
@@ -72,9 +68,9 @@ const statusLegend = [
 ] as const;
 const workReferences = [
   {
-    name: "Frost coloré et Item Slots",
+    name: "Frost coloré",
     status: "stable",
-    note: "DcColoredFrost est canonique ; les 16 Item Slots pilote et les trois Exos rapides sont COVERED. Les cartes/panneaux de panoplie restent hors contrat.",
+    note: "DcColoredFrost et ses profils résolus sont canoniques. Les compositions qui les consomment restent la responsabilité de chaque application hôte.",
   },
   {
     name: "Cartes d’items",
@@ -89,7 +85,7 @@ const workReferences = [
   {
     name: "Scrolls",
     status: "stable",
-    note: "DcScrollArea est le contrat commun stable : Conditions et la géométrie Scroll gap 8 de la Forgemagie globale sont COVERED. La composition FM complète reste non couverte ; les autres scrolls legacy restent à traiter par famille.",
+    note: "DcScrollArea est le contrat commun stable. Le choix du couloir 8 ou 14 appartient à la géométrie du conteneur hôte.",
   },
 ] as const;
 /* Laboratoire autonome : profils génériques uniquement. Les couleurs et les
@@ -113,28 +109,13 @@ const accentProfiles = {
     emitterColor: { css: "rgb(248 252 255)" },
   },
 } as const;
-const previousPresetStyle = {
-  "--dc-accent-color-1": accentProfiles.presetGradient.colors[0].css,
-  "--dc-accent-color-2": accentProfiles.presetGradient.colors[1].css,
-  "--dc-accent-color-3": accentProfiles.presetGradient.colors[2].css,
-};
-const candidateSlotRows = [1, 2, 3, 4, 5] as const;
-const candidateBottomSlots = [1, 2, 3, 4, 5, 6] as const;
-const candidateEquipmentGeometry = deriveEquipmentGridGeometry(
-  EQUIPMENT_GRID_CANDIDATE.slotSize,
-  EQUIPMENT_GRID_CANDIDATE.gap,
-);
-const candidateEquipmentCssVars = {
-  "--catalog-equipment-slot-size": `${EQUIPMENT_GRID_CANDIDATE.slotSize}px`,
-  "--catalog-equipment-gap": "var(--dc-space-content)",
-};
 const selectedCompact = ref<Record<string, boolean>>({
   dark: true,
   light: true,
 });
 const catalogSearchQuery = ref<Record<string, string>>({ dark: "", light: "" });
 const catalogDenseNumber = ref<Record<string, string>>({ dark: "995", light: "995" });
-const catalogTextField = ref<Record<CatalogThemeId, string>>({ dark: "Nom du build", light: "Nom du build" });
+const catalogTextField = ref<Record<CatalogThemeId, string>>({ dark: "Texte d’exemple", light: "Texte d’exemple" });
 const catalogSegmentedChoice = ref<Record<CatalogThemeId, string>>({ dark: "first", light: "second" });
 const catalogCompactLabeledNumber = ref<Record<CatalogThemeId, string>>({ dark: "200", light: "200" });
 const actionTooltipVisible = ref<Record<string, boolean>>({
@@ -507,7 +488,6 @@ function returnToComponent() {
       <section
         :id="`catalog-${theme.id}-frost-accent-lab`"
         class="catalog-section catalog-accent-lab"
-        :style="candidateEquipmentCssVars"
       >
         <header class="catalog-section-heading">
           <div>
@@ -553,112 +533,13 @@ function returnToComponent() {
           </DcFrostPanel>
           <DcFrostPanel as="article" :surface="false" class="catalog-accent-lab-card">
             <header><strong>G — état Danger prioritaire</strong><span class="catalog-status" data-status="stable">STABLE</span></header>
-            <DcColoredFrost as="button" :profile="accentProfiles.presetGradient" accent-level="asserted" semantic-state="danger" pressable aria-label="Specimen Frost accentué danger temporaire">Condition invalide</DcColoredFrost>
+            <DcColoredFrost as="button" :profile="accentProfiles.presetGradient" accent-level="asserted" semantic-state="danger" pressable aria-label="Specimen Frost accentué danger temporaire">État invalide</DcColoredFrost>
             <p>Danger masque temporairement la topologie du profil : un seul radial et un seul liseré Danger, sans émetteur. À sa sortie, le preset sous-jacent revient intact.</p>
           </DcFrostPanel>
         </div>
         <div class="catalog-accent-lab-notice">
           <strong>Émission extérieure</strong>
           <span>Non représentée volontairement : la primitive expose un marqueur et une couleur d’émetteur génériques au renderer partagé. Le preset montre aussi qu’une couleur mono d’émission peut être résolue séparément des trois couleurs peintes. Portée et intensité appartiennent au renderer ; aucun glow ou faux halo extérieur n’est créé en CSS.</span>
-        </div>
-        <div class="catalog-accent-preset-comparison">
-          <article>
-            <header><strong>Interprétation précédente</strong><span class="catalog-status" data-status="legacy">RÉFÉRENCE LAB PRÉCÉDENTE / REJETÉE</span></header>
-            <div
-              class="catalog-accent-previous-preset"
-              :style="previousPresetStyle"
-              role="img"
-              aria-label="Ancienne interprétation rejetée du preset gradient"
-            ><span class="material-icons catalog-accent-content-icon">auto_awesome</span></div>
-            <p>Anciennes ellipses proportionnelles 48/42/48 % et bord cyan uniforme hérité de la première couleur : le contour multicolore n’existait pas.</p>
-          </article>
-          <article>
-            <header><strong>Reproduction canonique</strong><span class="catalog-status" data-status="stable">STABLE</span></header>
-            <DcColoredFrost
-              as="button"
-              class="catalog-accent-real-slot"
-              :profile="accentProfiles.presetGradient"
-              accent-level="asserted"
-              radius="compact"
-              aria-label="Reproduction corrigée du preset gradient"
-            ><span class="material-icons catalog-accent-content-icon">auto_awesome</span></DcColoredFrost>
-            <p>Trois radials fixes et un unique pixel de bord multicolore, sans pseudo-élément, masque, inset, second contour ni glow CSS extérieur.</p>
-          </article>
-        </div>
-        <div class="catalog-accent-geometry">
-          <header>
-            <p class="catalog-eyebrow">RÉFÉRENCE PILOTE · GÉOMÉTRIE ENTIÈRE</p>
-            <h4>Spécimens à l’échelle des consommateurs couverts</h4>
-          </header>
-          <p class="catalog-accent-geometry-note">La composition pilote desktop utilise ici des slots fixes de 88 px ; aucune formule responsive de shrink n’est conservée. Les glyphes restent du contenu témoin non filtré.</p>
-          <div class="catalog-accent-real-specimens">
-            <section class="catalog-accent-real-group" aria-labelledby="accent-exo-heading">
-              <header><strong id="accent-exo-heading">Exos Full HD · 118 × 34 px</strong><span>3 contrôles égaux, gap 8 px, largeur utile 370 px.</span></header>
-              <div class="catalog-accent-exo-specimens" aria-label="Comparaison Exo 118 par 34 pixels">
-                 <DcColoredFrost as="button" class="catalog-accent-real-exo" radius="compact" aria-label="Exo inactif 118 par 34"><span class="material-icons">star</span><span>neutre</span></DcColoredFrost>
-                 <DcColoredFrost as="button" class="catalog-accent-real-exo" radius="compact" :profile="accentProfiles.iconDominant" accent-level="asserted" aria-label="Exo actif 118 par 34"><span class="material-icons">star</span><span>actif</span></DcColoredFrost>
-                 <DcColoredFrost as="button" class="catalog-accent-real-exo" radius="compact" :profile="accentProfiles.iconDominant" accent-level="asserted" aria-label="Exo focus 118 par 34"><span class="material-icons">star</span><span>Tab</span></DcColoredFrost>
-              </div>
-              <p>Toggle persistant : l’état actif reste stable au hover et n’ajoute aucune intensification transitoire.</p>
-            </section>
-            <section class="catalog-accent-real-group" aria-labelledby="accent-slot-heading">
-              <header><strong id="accent-slot-heading">Slot Full HD · 88 × 88 px</strong><span>Cases carrées ; gap horizontal et vertical 8 px.</span></header>
-              <div class="catalog-accent-slot-specimens" aria-label="Comparaison Slot 88 par 88 pixels">
-                 <DcColoredFrost as="button" class="catalog-accent-real-slot" radius="compact" aria-label="Slot neutre 88 par 88"><span class="material-icons catalog-accent-content-icon">inventory_2</span></DcColoredFrost>
-                 <DcColoredFrost as="button" class="catalog-accent-real-slot" radius="compact" :profile="accentProfiles.iconDominant" accent-level="asserted" pressable aria-label="Slot icon dominant affirmé et pressable"><span class="material-icons catalog-accent-content-icon">diamond</span></DcColoredFrost>
-                 <DcColoredFrost as="button" class="catalog-accent-real-slot" radius="compact" :profile="accentProfiles.iconDominant" accent-level="asserted" pressed aria-label="Slot icon dominant intensifié"><span class="material-icons catalog-accent-content-icon">diamond</span></DcColoredFrost>
-                 <DcColoredFrost as="button" class="catalog-accent-real-slot" radius="compact" :profile="accentProfiles.setDominant" accent-level="tinted" pressable aria-label="Slot set dominant teinté et pressable"><span class="material-icons catalog-accent-content-icon">workspace_premium</span></DcColoredFrost>
-                 <DcColoredFrost as="button" class="catalog-accent-real-slot" radius="compact" :profile="accentProfiles.setDominant" accent-level="asserted" pressable aria-label="Slot set dominant affirmé et pressable"><span class="material-icons catalog-accent-content-icon">workspace_premium</span></DcColoredFrost>
-                 <DcColoredFrost as="button" class="catalog-accent-real-slot" radius="compact" :profile="accentProfiles.presetGradient" accent-level="asserted" pressable aria-label="Slot preset gradient affirmé et pressable"><span class="material-icons catalog-accent-content-icon">auto_awesome</span></DcColoredFrost>
-                 <DcColoredFrost as="button" class="catalog-accent-real-slot" radius="compact" :profile="accentProfiles.presetGradient" accent-level="asserted" pressed aria-label="Slot preset gradient intensifié"><span class="material-icons catalog-accent-content-icon">auto_awesome</span></DcColoredFrost>
-                 <DcColoredFrost as="button" class="catalog-accent-real-slot" radius="compact" :profile="accentProfiles.setDominant" accent-level="asserted" aria-label="Slot focus affirmé"><span class="material-icons catalog-accent-content-icon">workspace_premium</span></DcColoredFrost>
-              </div>
-            </section>
-          </div>
-          <div class="catalog-accent-candidate-layout">
-            <header>
-               <strong>Composition centrale pilote · grille paramétrique 6 × 6</strong>
-              <span>Le cadre est un gabarit géométrique : le renderer Liquid n’est pas monté dans le catalogue.</span>
-            </header>
-            <div class="catalog-accent-candidate-scroll">
-               <div class="catalog-accent-candidate-figure" :aria-label="`Composition pilote ${EQUIPMENT_GRID_CANDIDATE.slotSize} et gap ${EQUIPMENT_GRID_CANDIDATE.gap}, total ${candidateEquipmentGeometry.totalWidth}`">
-                 <DcFrostPanel
-                   v-for="slot in candidateSlotRows"
-                   :key="`left-${slot}`"
-                   as="div"
-                   :surface="false"
-                   class="catalog-accent-candidate-slot"
-                   :style="{ gridColumn: '1', gridRow: String(slot) }"
-                 >{{ EQUIPMENT_GRID_CANDIDATE.slotSize }}</DcFrostPanel>
-                 <div class="catalog-accent-candidate-liquid-frame">Cadre Liquid<br>{{ candidateEquipmentGeometry.frameWidth }} × {{ candidateEquipmentGeometry.frameHeight }}<br><small>renderer non monté</small></div>
-                 <DcFrostPanel
-                   v-for="slot in candidateSlotRows"
-                   :key="`right-${slot}`"
-                   as="div"
-                   :surface="false"
-                   class="catalog-accent-candidate-slot"
-                   :style="{ gridColumn: '6', gridRow: String(slot) }"
-                 >{{ EQUIPMENT_GRID_CANDIDATE.slotSize }}</DcFrostPanel>
-                 <DcFrostPanel
-                   v-for="slot in candidateBottomSlots"
-                   :key="`bottom-${slot}`"
-                   as="div"
-                   :surface="false"
-                   class="catalog-accent-candidate-slot"
-                   :style="{ gridColumn: String(slot), gridRow: '6' }"
-                 >{{ EQUIPMENT_GRID_CANDIDATE.slotSize }}</DcFrostPanel>
-               </div>
-            </div>
-          </div>
-          <div class="catalog-accent-candidate-formulas">
-             <p><strong>Source unique</strong> · t = {{ EQUIPMENT_GRID_CANDIDATE.slotSize }} px ; g = {{ EQUIPMENT_GRID_CANDIDATE.gap }} px via <code>--dc-space-content</code>.</p>
-             <p><strong>Cadre</strong> · largeur 4t + 3g = {{ candidateEquipmentGeometry.frameWidth }} px ; hauteur 5t + 4g = {{ candidateEquipmentGeometry.frameHeight }} px.</p>
-             <p><strong>Total</strong> · largeur et hauteur 6t + 5g = {{ candidateEquipmentGeometry.totalWidth }} px — gap explicite, jamais <code>space-between</code>.</p>
-          </div>
-          <div class="catalog-accent-legacy-reference">
-            <strong>Référence legacy rejetée · DPR 1 · 1280 × 720</strong>
-            <p>Slots 68,328 × 68,328 px ; pile verticale 3,594 px ; piste/rangée basse 508,656 px ; espace inférieur <code>space-between</code> 19,734 px. Ces fractions sont historiques et ne sont plus utilisées par la composition pilote.</p>
-          </div>
         </div>
       </section>
       <section :id="`catalog-${theme.id}-actions`" class="catalog-section">
@@ -751,25 +632,25 @@ function returnToComponent() {
             :theme-id="theme.id"
             @foundation-navigate="navigateFoundation"
             ><div class="catalog-live-inline">
-              <DcAction variant="text" aria-label="Importer"
-                ><span class="material-icons">content_paste</span
-                ><span>Importer</span></DcAction
+              <DcAction variant="text" aria-label="Copier"
+                ><span class="material-icons">content_copy</span
+                ><span>Copier</span></DcAction
               ><span>Largeur au contenu.</span>
             </div>
             <template #states
               ><div class="catalog-state-grid">
                 <span>Repos / hover</span
                 ><DcAction variant="text"
-                  ><span class="material-icons">content_paste</span
-                  ><span>Importer</span></DcAction
+                  ><span class="material-icons">content_copy</span
+                  ><span>Copier</span></DcAction
                 ><span>Pressed</span
                 ><DcAction variant="text" class="q-btn--active"
-                  ><span class="material-icons">content_paste</span
-                  ><span>Importer</span></DcAction
+                  ><span class="material-icons">content_copy</span
+                  ><span>Copier</span></DcAction
                 ><span>Disabled</span
                 ><DcAction variant="text" disabled
-                  ><span class="material-icons">content_paste</span
-                  ><span>Importer</span></DcAction
+                  ><span class="material-icons">content_copy</span
+                  ><span>Copier</span></DcAction
                 >
               </div></template
             ></CatalogComponentCard
@@ -781,25 +662,25 @@ function returnToComponent() {
             :theme-id="theme.id"
             @foundation-navigate="navigateFoundation"
             ><div class="catalog-live-inline">
-              <DcAction variant="text" density="dense" material="colored" semantic-state="danger" aria-label="Voir les problèmes"
+              <DcAction variant="text" density="dense" material="colored" semantic-state="danger" aria-label="Voir les alertes"
                 ><span class="material-icons">error_outline</span
-                ><span>Conditions (1)</span></DcAction
+                ><span>Alertes (1)</span></DcAction
               ><span>État visuel Danger, action informative non destructive.</span>
             </div>
             <template #states
               ><div class="catalog-state-grid">
                 <span>Repos / hover</span
-                ><DcAction variant="text" density="dense" material="colored" semantic-state="danger" aria-label="Conditions"
+                ><DcAction variant="text" density="dense" material="colored" semantic-state="danger" aria-label="Alertes"
                   ><span class="material-icons">error_outline</span
-                  ><span>Conditions (1)</span></DcAction
+                  ><span>Alertes (1)</span></DcAction
                 ><span>Pressed</span
                 ><DcAction variant="text" density="dense" material="colored" semantic-state="danger" class="dc-frost-colored--pressed" aria-label="Pressed"
                   ><span class="material-icons">error_outline</span
-                  ><span>Conditions (1)</span></DcAction
+                  ><span>Alertes (1)</span></DcAction
                 ><span>Focus clavier</span
                 ><DcAction variant="text" density="dense" material="colored" semantic-state="danger" aria-label="Focus clavier"
                   ><span class="material-icons">error_outline</span
-                  ><span>Conditions (1)</span></DcAction
+                  ><span>Alertes (1)</span></DcAction
                 >
               </div></template
             ></CatalogComponentCard
@@ -1102,8 +983,7 @@ function returnToComponent() {
                 v-if="actionTooltipVisible[theme.id]"
                 :id="`catalog-action-tooltip-${theme.id}`"
                 class="catalog-tooltip"
-                >Importe un build depuis un code valide présent dans le
-                presse-papiers.</DcTooltip
+                >Copie la valeur sélectionnée dans le presse-papiers.</DcTooltip
               ><span v-else>Survoler ou tabuler sur l’action.</span>
             </div>
             <template #states
@@ -1688,12 +1568,7 @@ function returnToComponent() {
   gap: var(--dc-space-content);
   padding: var(--dc-space-content);
 }
-.catalog-accent-lab-card > header,
-.catalog-accent-preset-comparison article > header,
-.catalog-accent-geometry > header,
-.catalog-accent-real-group > header,
-.catalog-accent-candidate-layout > header,
-.catalog-accent-legacy-reference {
+.catalog-accent-lab-card > header {
   display: grid;
   gap: 4px;
 }
@@ -1701,11 +1576,7 @@ function returnToComponent() {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
 }
-.catalog-accent-lab-card strong,
-.catalog-accent-geometry h4,
-.catalog-accent-real-group > header > strong,
-.catalog-accent-candidate-layout > header > strong,
-.catalog-accent-legacy-reference > strong {
+.catalog-accent-lab-card strong {
   font: var(--dc-type-content);
 }
 .catalog-accent-lab-card > .dc-frost-colored {
@@ -1716,14 +1587,7 @@ function returnToComponent() {
   cursor: pointer;
 }
 .catalog-accent-lab-card p,
-.catalog-accent-preset-comparison p,
-.catalog-accent-lab-notice,
-.catalog-accent-real-group > p,
-.catalog-accent-real-group > header > span,
-.catalog-accent-candidate-layout > header > span,
-.catalog-accent-candidate-formulas p,
-.catalog-accent-legacy-reference p,
-.catalog-accent-geometry-note {
+.catalog-accent-lab-notice {
   margin: 0;
   color: var(--dc-text-muted);
   font: var(--dc-type-content);
@@ -1740,164 +1604,6 @@ function returnToComponent() {
   color: var(--dc-text);
   font: var(--dc-type-content);
 }
-.catalog-accent-preset-comparison {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: var(--dc-space-content);
-}
-.catalog-accent-preset-comparison article {
-  display: grid;
-  grid-template-columns: var(--catalog-equipment-slot-size) minmax(0, 1fr);
-  align-items: center;
-  gap: var(--dc-space-content);
-  padding: var(--dc-space-content);
-  border: var(--dc-material-border-width) solid var(--dc-frost-rim);
-  border-radius: var(--dc-radius-action);
-}
-.catalog-accent-preset-comparison article > header {
-  grid-column: 1 / -1;
-}
-.catalog-accent-previous-preset,
-.catalog-accent-preset-comparison .catalog-accent-real-slot {
-  width: var(--catalog-equipment-slot-size);
-  height: var(--catalog-equipment-slot-size);
-  padding: 0;
-}
-.catalog-accent-previous-preset {
-  border-radius: var(--dc-radius-compact);
-}
-.catalog-accent-previous-preset {
-  box-sizing: border-box;
-  display: grid;
-  place-items: center;
-  color: var(--dc-text);
-  border: var(--dc-material-border-width) solid color-mix(in srgb, var(--dc-accent-color-1) 82%, var(--dc-frost-rim));
-  background:
-    radial-gradient(ellipse 108% 132% at 4% 96%, color-mix(in srgb, var(--dc-accent-color-1) 48%, transparent) 0%, transparent 100%),
-    radial-gradient(ellipse 92% 112% at 50% 44%, color-mix(in srgb, var(--dc-accent-color-2) 42%, transparent) 0%, transparent 100%),
-    radial-gradient(ellipse 108% 132% at 96% 4%, color-mix(in srgb, var(--dc-accent-color-3) 48%, transparent) 0%, transparent 100%),
-    var(--dc-frost-colored-base);
-  box-shadow: none;
-}
-.catalog-theme[data-dc-theme="light"] .catalog-accent-previous-preset {
-  border-color: color-mix(in srgb, var(--dc-accent-color-1) 74%, rgb(29 29 31 / 34%));
-  background:
-    radial-gradient(ellipse 108% 132% at 4% 96%, color-mix(in srgb, var(--dc-accent-color-1) 40%, transparent) 0%, transparent 100%),
-    radial-gradient(ellipse 92% 112% at 50% 44%, color-mix(in srgb, var(--dc-accent-color-2) 36%, transparent) 0%, transparent 100%),
-    radial-gradient(ellipse 108% 132% at 96% 4%, color-mix(in srgb, var(--dc-accent-color-3) 40%, transparent) 0%, transparent 100%),
-    var(--dc-frost-colored-base);
-}
-.catalog-accent-geometry {
-  display: grid;
-  gap: var(--dc-space-content);
-  padding: var(--dc-space-content);
-  border: var(--dc-material-border-width) solid var(--dc-frost-rim);
-  border-radius: var(--dc-radius-action);
-}
-.catalog-accent-real-specimens {
-  display: grid;
-  gap: var(--dc-space-content);
-}
-.catalog-accent-real-group {
-  display: grid;
-  gap: 4px;
-}
-.catalog-accent-exo-specimens {
-  display: grid;
-  grid-template-columns: repeat(3, 118px);
-  gap: var(--dc-space-content);
-  width: 370px;
-  max-width: 100%;
-}
-.catalog-accent-slot-specimens {
-  display: grid;
-  grid-template-columns: repeat(7, var(--catalog-equipment-slot-size));
-  gap: var(--catalog-equipment-gap);
-  width: max-content;
-  max-width: 100%;
-}
-.catalog-accent-real-exo,
-.catalog-accent-real-slot,
-.catalog-accent-candidate-slot {
-  box-sizing: border-box;
-  color: var(--dc-text);
-  font: var(--dc-type-content);
-  appearance: none;
-  text-align: center;
-}
-.catalog-accent-real-exo,
-.catalog-accent-real-slot {
-  padding: 0;
-  cursor: pointer;
-}
-.catalog-accent-real-exo {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  width: 118px;
-  height: 34px;
-}
-.catalog-accent-real-slot {
-  display: grid;
-  place-items: center;
-  width: var(--catalog-equipment-slot-size);
-  height: var(--catalog-equipment-slot-size);
-}
-.catalog-accent-content-icon {
-  font-size: 40px;
-  line-height: 1;
-}
-.catalog-accent-candidate-layout {
-  display: grid;
-  gap: var(--dc-space-content);
-}
-.catalog-accent-candidate-scroll {
-  max-width: 100%;
-  overflow-x: auto;
-  padding-bottom: 4px;
-}
-.catalog-accent-candidate-figure {
-  display: grid;
-  grid-template-columns: repeat(6, var(--catalog-equipment-slot-size));
-  grid-template-rows: repeat(6, var(--catalog-equipment-slot-size));
-  gap: var(--catalog-equipment-gap);
-  width: max-content;
-}
-.catalog-accent-candidate-liquid-frame {
-  box-sizing: border-box;
-  grid-column: 2 / span 4;
-  grid-row: 1 / span 5;
-  display: grid;
-  place-content: center;
-  border: var(--dc-material-border-width) dashed var(--dc-frost-rim);
-  border-radius: var(--dc-radius-liquid);
-  color: var(--dc-text-muted);
-  font: var(--dc-type-content);
-  line-height: 1.5;
-  text-align: center;
-}
-.catalog-accent-candidate-liquid-frame small {
-  font: var(--dc-type-content);
-}
-.catalog-accent-candidate-slot {
-  display: grid;
-  place-items: center;
-  border-radius: var(--dc-radius-compact);
-}
-.catalog-accent-candidate-formulas {
-  display: grid;
-  gap: 4px;
-}
-.catalog-accent-candidate-formulas strong,
-.catalog-accent-legacy-reference strong {
-  color: var(--dc-text);
-}
-.catalog-accent-candidate-formulas code,
-.catalog-accent-legacy-reference code {
-  color: var(--dc-text);
-  font: var(--dc-type-content);
-}
 @media (max-width: 700px) {
   .dc-ui-catalog,
   .catalog-theme {
@@ -1909,11 +1615,6 @@ function returnToComponent() {
   .catalog-registry-row,
   .catalog-work-row {
     flex-direction: column;
-  }
-  .catalog-accent-exo-specimens,
-  .catalog-accent-slot-specimens {
-    overflow-x: auto;
-    max-width: 100%;
   }
 }
 </style>

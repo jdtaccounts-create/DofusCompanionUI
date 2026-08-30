@@ -1,177 +1,205 @@
-# Dofus Companion — playbook frontend
+# Dofus Companion — playbook frontend commun
 
-> **Statut :** méthode de travail active. Dernière mise à jour : **28 août 2026**.
->
-> Ce document décrit **comment** faire évoluer le frontend. Les valeurs de matériau, de géométrie, de typographie et d’état restent définies dans le [design system](./DOFUS_APP_DESIGN_SYSTEM.md) et son registre.
+## A. Mission
 
-## A. Mission du chantier
+`@dofus-companion/ui` fournit la fondation commune. Une application consomme
+ses matériaux, primitives et compositions génériques, puis possède seule ses
+workflows, données, layouts et occurrences `COVERED`.
 
-`@dofus-companion/ui` est la fondation frontend commune des applications Dofus Companion. BuildPlanner est l’application pilote : elle sert à éprouver, stabiliser et couvrir exhaustivement cette fondation avant sa réutilisation par CraftPlanner, Almanax, QuestPlanner ou toute future application.
-
-Le but n’est donc pas seulement de rendre BuildPlanner cohérent : une fois une famille stabilisée, les autres applications réemploient ses contrats et sa méthode, au lieu de recréer une grammaire visuelle locale. Une application peut avoir ses propres compositions, composants métier et workflows ; elle ne crée pas ses propres matériaux, recettes physiques ou variantes visuelles parallèles.
-
-Ce playbook couvre le chantier frontend/design-system. Il ne remplace ni une roadmap produit, ni le futur renderer 3D des personnages, ni les évolutions techniques propres au renderer Liquid Glass, ni les autres travaux techniques indépendants.
+Le but d'une passe de design system n'est pas seulement d'obtenir un rendu
+correct. Elle doit produire un contrat compréhensible, une source unique, un
+câblage vérifiable et une preuve adaptée, sans élargir silencieusement son
+périmètre.
 
 ## B. Hiérarchie des sources de vérité
 
-1. [`DOFUS_APP_DESIGN_SYSTEM.md`](./DOFUS_APP_DESIGN_SYSTEM.md) : vérité canonique produit et visuelle commune.
-2. [`src/catalog/registry.ts`](../src/catalog/registry.ts) : contrat machine-readable des primitives, templates, variantes et états autorisés.
-3. [`CATALOG.md`](./CATALOG.md) : lecture humaine rapide du registre et accès au contrôle visuel.
-4. Ce playbook : méthode d’inventaire, décision, migration, validation, généralisation et clôture.
-5. [`IMPLEMENTATION_STATUS.md`](./IMPLEMENTATION_STATUS.md) : état courant de BuildPlanner, décisions acquises, dettes, travaux différés et reprise.
-6. [`AGENTS.md`](../../../AGENTS.md) : règles impératives de contribution pour Codex dans ce dépôt.
+1. décision humaine explicite ;
+2. `DOFUS_APP_DESIGN_SYSTEM.md` ;
+3. `src/catalog/registry.ts` ;
+4. `src/catalog/contracts.ts` et `src/catalog/foundations.ts` ;
+5. implémentation commune et tests ;
+6. catalogue visuel ;
+7. `IMPLEMENTATION_STATUS.md`.
 
-En cas d’ambiguïté, une valeur ou une recette canonique vient du design system et du registre, jamais du status, d’une capture ou d’un CSS legacy. Le status décrit l’avancement ; il ne crée pas une décision visuelle.
+Le catalogue et l'implémentation ne peuvent pas créer rétroactivement une
+décision. Une valeur déjà rendue n'est pas canonique par sa seule existence.
 
-## C. Legacy, canonique et qualité
+## C. Règle de conformité complète
 
-`legacy` ne signifie ni « canonique », ni « mauvais ». Tant qu’une famille n’a pas eu sa passe dédiée, son rendu historique reste la référence de comparaison : il ne doit pas être amélioré opportunément. Une différence visuelle volontaire est autorisée seulement lorsqu’elle a été décidée dans une passe DA explicite, validée humainement, puis promue dans le contrat commun. Ce nouveau contrat remplace alors la référence legacy pour le périmètre concerné.
+Un audit porte sur l'arbre utile complet : coque, descendants, états,
+géométrie, typographie, pigments, interaction, accessibilité, responsive et
+câblage aux sources.
 
-### C.1 Audit de conformité complète
+Chaque propriété est classée :
 
-Cette règle s’applique lorsque la demande porte sur la **conformité complète**
-d’un élément, d’une composition ou d’une famille. Une valeur runtime identique
-à une valeur canonique ne constitue pas, seule, une preuve de conformité :
-`padding: 14px`, par exemple, reste non conforme si le contrat exige que cette
-propriété provienne d’un token, d’une primitive, d’un template ou d’une variante
-canonique et qu’une recette locale la reproduit inutilement.
+- **A — conforme et canoniquement câblée** ;
+- **B — visuellement correcte, source/câblage incomplet** ;
+- **C — divergence par rapport à un contrat existant** ;
+- **D — décision humaine nécessaire**.
 
-Un audit complet vérifie simultanément :
+Un audit n'est pas clos tant que B et C ne sont pas corrigés dans son périmètre
+ou explicitement classés hors scope. D reste une décision ouverte ; aucun agent
+ne la transforme en nouvelle recette.
 
-1. **Le rendu** : valeur calculée, géométrie, apparence et position finale.
-2. **Le câblage** : bonne source de vérité, token, primitive, template,
-   adaptateur ou variante ; aucune réimplémentation locale superflue d’un
-   contrat commun.
-3. **Les états pertinents** : repos, hover, active/pressed, disabled,
-   focus, variantes conditionnelles, overflow/scroll, responsive ou media
-   queries applicables, et thèmes sombre/clair lorsque le périmètre les rend
-   pertinents.
+Exemples de B : valeur correcte codée en dur, alias de rôle inadapté, contrat
+dupliqué, lien de fondation fondé sur une simple égalité numérique. Exemples de
+C : deuxième bordure, mauvais rayon, interaction perdue, variante non déclarée.
 
-L’audit parcourt l’intégralité de l’arbre UI utile, et non la seule coque ou
-le seul nœud racine : matériaux, pigments, typographies (taille, poids,
-line-height, `tabular-nums`), rayons, bords, insets, gaps, dimensions,
-pistes Grid/Flex, alignements, min/max sizing, icônes, contrôles, champs,
-scrolls, pseudo-éléments, classes conditionnelles et responsive en font partie
-lorsqu’ils participent au rendu ou au comportement.
+## D. Classer le rôle avant l'apparence
 
-Pour chaque propriété couverte, le rapport doit préciser l’élément, la valeur
-runtime, sa source dans le code, la source canonique attendue lorsqu’elle
-existe, son effet concret et l’un des quatre classements exclusifs :
+Avant toute migration, répondre :
 
-- **A. CANONIQUE** : valeur correcte et réellement câblée à sa source de
-  vérité canonique.
-- **B. LOCAL JUSTIFIÉ** : valeur locale volontaire, hors fondation globale,
-  dont la nécessité structurelle est démontrée.
-- **C. LEGACY / NON CONFORME** : hardcode dupliquant un contrat, alias
-  déprécié, composant legacy équivalent, compensation historique, ou valeur
-  devenue inutile ou sans justification.
-- **D. DÉCISION HUMAINE REQUISE** : aucune règle ne permet de conclure ;
-  valeur répétée potentiellement partagée ou exception non démontrée.
+1. quel est le rôle fonctionnel ?
+2. est-ce une primitive, un template, une composition générique ou un layout
+   applicatif ?
+3. quel matériau possède réellement la surface et son arête ?
+4. quelles fondations sont consommées avec la même sémantique ?
+5. quels états et comportements doivent être préservés ?
 
-Une répétition ne justifie jamais à elle seule un nouveau token, une variante
-ou une fondation : elle est classée D jusqu’à décision humaine explicite. De
-même, si un composant commun couvre réellement un rôle, une implémentation
-locale visuellement identique n’est pas conforme sans justification
-architecturale explicite. Les aliases dépréciés, compensations `has-scroll`,
-min/max inutiles et recettes locales duplicatives doivent être signalés même
-si le rendu actuel paraît correct.
+Une ressemblance ne suffit pas à partager une API. Une composition métier ne
+rejoint pas le package parce qu'elle contient plusieurs primitives communes.
 
-La promotion exige une portée explicite : **COQUE COVERED** signifie que seule
-la surface a été auditée et câblée correctement ; **COMPOSITION COVERED**
-signifie que la coque et tous ses descendants participants le sont. Une
-occurrence ou famille ne peut être promue `COVERED`/`STABLE` qu’après rendu,
-géométrie, câblage et états pertinents validés, dette legacy supprimée ou
-explicitement hors périmètre/documentée, et validation humaine lorsqu’une DA
-est concernée.
+## E. Cycle obligatoire d'une famille
 
-## D. Classer le rôle avant l’apparence
+1. **Inventaire** — occurrences, DOM, styles, états, comportements, données et
+   dépendances.
+2. **Audit causal** — distinguer source réelle, conséquence de cascade et
+   correction historique.
+3. **Mesures** — tailles, insets, pixels finaux, typographie et cas extrêmes
+   réels.
+4. **Classification A/B/C/D** — aucune décision silencieuse.
+5. **Laboratoire**, si nécessaire — propositions réellement distinctes,
+   temporaires et identifiables.
+6. **Décision humaine** — choisir la direction et les invariants.
+7. **Contrat** — API minimale, fondations, états, interdits et ownership.
+8. **Implémentation** — point commun le plus haut réellement contrôlé ; aucun
+   fork local de matière.
+9. **Migration témoin** — occurrence réelle, workflow préservé.
+10. **Tests et mesures** — technique, runtime et visuel selon le risque.
+11. **Documentation synchronisée** — design system, registre, catalogue et
+    statut dans la même passe.
+12. **Clôture** — dette restante et frontières explicites.
 
-La famille d’un contrôle est déterminée par sa sémantique réelle, pas seulement par son glyph, sa taille, sa couleur ou une forte ressemblance visuelle. Une croix peut fermer une surface, annuler un workflow, retirer un élément ou vider un champ : ces rôles ne sont pas automatiquement comparables.
+Un laboratoire n'est jamais publié comme contrat. Toute instrumentation ou
+variante rejetée est retirée avant clôture.
 
-Inversement, les occurrences du même rôle doivent partager le même contrat, sauf exception explicitement justifiée, documentée et suivie.
+## F. Statuts
 
-## E. Cycle obligatoire d’une famille
-
-1. **Inventaire** — rechercher toutes les occurrences réellement rendues ; ne pas se limiter au status.
-2. **Classification sémantique** — séparer les rôles avant toute migration.
-3. **Audit technique** — relever rendu, DOM/framework, états, accessibilité, classes legacy et dépendances locales.
-4. **Comparaison au contrat** — vérifier qu’une primitive/variante `STABLE` couvre exactement le besoin.
-5. **Décision** — réutiliser le contrat exact ; si une décision DA manque, s’arrêter et la demander.
-6. **Laboratoire DA si nécessaire** — utiliser le catalogue pour présenter un petit nombre de specimens comparables. Ils ne sont jamais des variantes de production par défaut.
-7. **Validation humaine** — promouvoir explicitement la décision retenue dans les sources de vérité.
-8. **Migration témoin** — migrer une occurrence représentative lorsque le contrat ou la famille est nouveau.
-9. **Validation technique** — selon le périmètre : build, tests, validateurs, console, mesures, thèmes, états, clavier/accessibilité et workflow métier.
-10. **Validation humaine applicative** — vérifier le témoin réel dans BuildPlanner ; le catalogue ne la remplace pas quand l’application change.
-11. **Généralisation** — ne migrer que les occurrences réellement comparables.
-12. **Audit de clôture exhaustif** — rescanner composants, DOM, classes, glyphs, labels, aria/title/tooltip, handlers et autres indices pertinents.
-13. **Persistance** — mettre à jour design system, registre, catalogue, tests et status selon la responsabilité de chacun.
-
-## F. Quand une famille est terminée
-
-Une famille n’est pas terminée parce que la liste de travail connue est vide. Elle l’est seulement si son rôle est défini, son contrat est stable lorsqu’il doit être réutilisable, ses occurrences applicables sont couvertes ou explicitement classées ailleurs, les validations requises sont acquises, un audit de clôture n’a trouvé aucun membre comparable restant et le suivi persistant le reflète.
-
-- **STABLE** : contrat canonique réutilisable.
-- **COVERED** : occurrence/famille applicative dont le rendu, le câblage
-  canonique et les états pertinents ont été vérifiés sur le périmètre annoncé.
-  Employer explicitement `COQUE COVERED` si les descendants n’ont pas été
-  audités, et `COMPOSITION COVERED` seulement après audit de l’arbre utile.
+- **STABLE** : contrat commun utilisable, enregistré et prouvé sur son
+  périmètre.
+- **COVERED** : occurrence réelle correctement reliée à un contrat stable.
+- **COQUE COVERED** : seule la coque a été auditée ; les descendants ne sont
+  pas inclus.
+- **COMPOSITION COVERED** : l'arbre utile et ses interactions ont été audités
+  sur le périmètre annoncé.
 - **LEGACY** : compatibilité historique non migrée.
-- **EXPERIMENTAL** : recette visible ou référence de chantier non promue.
-- **UNCERTAIN** : validation humaine encore nécessaire.
+- **EXPERIMENTAL** : essai visible non promu.
+- **UNCERTAIN** : validation humaine manquante.
 - **DEFERRED** : travail explicitement reporté.
 
-## G. Répartition des décisions
+Le statut `COVERED` appartient au dépôt de l'application. Le package publie le
+contrat `STABLE`, mais n'importe jamais les sélecteurs, baselines ou registres
+d'occurrences d'un consommateur.
 
-Codex peut décider seul d’une implémentation qui ne modifie pas la DA, d’une réutilisation manifestement exacte d’un contrat stable, d’un refactor structurel qui la préserve, ou du retrait d’une dette dont la couverture a été prouvée et qui entre dans le périmètre demandé.
+## G. Critères de clôture d'un contrat commun
 
-Codex ne décide pas seul d’une recette visuelle, d’un token physique, d’une variante, d’une exception, d’une valeur arbitraire, de la promotion d’un legacy en canonique, du choix entre options DA plausibles ou de la généralisation à une autre sémantique. Dans ces cas : audit, alternatives/laboratoire si utile, puis décision humaine explicite.
+Un contrat commun est terminé seulement si :
 
-## H. Préserver utilement pendant une migration
+- son rôle et son ownership sont explicites ;
+- l'API n'expose qu'une voie canonique ;
+- matériaux, variantes et états sont inscrits au registre ;
+- chaque fondation est réellement consommée avec la bonne sémantique ;
+- la géométrie finale est entière ;
+- les thèmes et états pertinents sont vérifiés ;
+- clavier, focus et accessibilité utiles sont préservés ;
+- le catalogue utilise la primitive réelle et des données génériques ;
+- les tests protègent le contrat et ses interdits ;
+- les limites et travaux différés sont documentés ;
+- aucune instrumentation ou recette rejetée ne subsiste.
 
-Préserver le DOM utile, le comportement métier et la compatibilité technique, sauf instruction contraire. Préserver aussi le rendu legacy **par défaut**. Le seul delta autorisé est celui qu’un contrat humainement validé demande explicitement. Une migration ne profite jamais de ce delta pour corriger une dette voisine hors périmètre.
+Passer un validateur strict ne suffit pas à établir cette clôture.
 
-## I. Définition de DONE pour le frontend BuildPlanner
+## H. Préserver pendant une migration
 
-BuildPlanner n’est pas conforme parce que `ui:validate:strict` passe seul. Avant de le déclarer application de référence conforme, réaliser un audit final multi-couches : cohérence documentaire, inventaire code, contrats/tests/validateurs, rendu mesuré, cohérence entre occurrences, accessibilité et interactions, contrôle visuel humain sombre/clair, checkpoints obligatoires (dont Scroll), audits de clôture et classement explicite de toute dette restante.
+Préserver par défaut :
 
-## J. Démarrer ou refondre une future application
+- comportement métier ;
+- DOM utile et accessibilité ;
+- saisie, focus, clavier et workflows ;
+- géométrie et rendu hors delta explicitement décidé ;
+- changements utilisateur non liés.
 
-Lire d’abord design system, registre et playbook ; inventorier ensuite les surfaces, contrôles et rôles métier ; mapper vers les primitives/templates existants ; composer localement la mise en page et le métier sans recopier les recettes physiques. Employer un adaptateur si un framework doit conserver son DOM/comportement. Ne jamais copier le CSS de BuildPlanner comme socle ni créer un fork local de tokens/matériaux. Tout besoin réellement commun non couvert reprend le cycle de ce playbook et est promu explicitement avant généralisation.
+Une migration n'autorise pas un nettoyage opportuniste. Une règle apparemment
+redondante est conservée tant que son rôle dans la cascade ou le sizing n'est
+pas prouvé.
 
-Chaque future app conserve un suivi de migration équivalent à `IMPLEMENTATION_STATUS.md`, pour que sa reprise ne dépende pas d’un chat.
+## I. Intégrer le package dans une application
 
-## K. Checkpoints et reprise
+1. inventorier les rôles et compositions de l'hôte ;
+2. mapper vers les primitives/templates existants ;
+3. garder layout, métier, assets et données chez l'hôte ;
+4. utiliser un adaptateur si un framework ou DOM historique doit être préservé ;
+5. déclarer et tester les occurrences `COVERED` dans le dépôt consommateur ;
+6. remonter un besoin commun uniquement après plusieurs preuves ou une décision
+   explicite de généralisation.
 
-Mettre le suivi persistant à jour avant de changer de gros sujet après une décision DA importante, une stabilisation de contrat, une migration témoin validée, une généralisation, une clôture de famille ou un changement de backlog/deferred. Une nouvelle session doit pouvoir reprendre uniquement à partir des documents du dépôt.
+Ne jamais copier les tokens ou CSS communs pour créer un fork local. Une
+exception applicative reste nommée et ne modifie pas le contrat partagé.
 
-## L. Portée du validateur frontend
+## J. Validateurs, baselines et fingerprints
 
-Le validateur ne remplace ni l’audit visuel ni les tests de runtime. Son mode
-strict est volontairement **scopé** : les invariants du package commun sont
-stricts dans le package ; une occurrence BuildPlanner explicitement `COVERED`
-est stricte uniquement sur les propriétés que son contrat possède réellement ;
-les parents, accessoires et familles `LEGACY`, `EXPERIMENTAL` ou `DEFERRED`
-restent report-only. Un style dynamique que l’analyse statique ne peut pas
-prouver est signalé `DYNAMIC_STYLE_UNRESOLVED`, jamais promu par hypothèse en
-erreur stricte. Une baseline d’empreintes exactes peut documenter une dette
-historique déjà détectée : toute empreinte nouvelle ou modifiée reste stricte.
+Le validateur ne remplace ni les tests runtime ni l'audit visuel. Son strict
+porte uniquement sur le périmètre réellement déclaré.
 
-Une fingerprint `COVERED` est une exception de dette historique, jamais une
-permission de rebaseliner. Codex ne peut ni en ajouter, ni la remplacer, ni la
-recalculer après une modification afin de faire repasser le strict sans
-validation humaine explicite. Une empreinte stale doit échouer en strict ; son
-retrait est permis uniquement après preuve que l’override correspondant a été
-réellement supprimé.
+Une fingerprint `COVERED` est une exception de dette historique, pas une façon
+d'autoriser une nouvelle recette. Aucun agent ne peut :
 
-## M. Validation Chrome des surfaces Liquid
+- l'ajouter, la remplacer ou la recalculer pour faire repasser un test ;
+- rebaseliner automatiquement une valeur modifiée ;
+- élargir une allowlist matérielle à partir d'un sélecteur de composition.
 
-La validation visuelle des surfaces Liquid transparentes doit vérifier
-`chrome://gpu` : l’environnement de référence actuel est
-`Skia Backend = GaneshGL`. Pour une instance Chrome de développement dédiée,
-utiliser `--disable-skia-graphite`, puis confirmer ce backend avant toute
-conclusion visuelle. Cette procédure ne modifie ni le navigateur quotidien de
-l’utilisateur, ni les arguments Tauri/WebView2. La compatibilité connue avec
-Graphite, le witness minimal hors dépôt et la dette de réévaluation Chromium /
-WebView2 sont suivis dans `IMPLEMENTATION_STATUS.md` ; aucun ajustement du
-shader, de l’alpha, du rim ou du bevel ne doit être tenté au jugé en réponse à
-cet écart.
+Toute création ou modification exige une validation humaine explicite. Une
+fingerprint devenue stale est supprimée seulement après preuve que l'override
+correspondant a réellement disparu.
+
+Les baselines d'application ne résident pas dans ce package.
+
+## K. Validation proportionnée au risque
+
+Selon le changement :
+
+- tests unitaires et contrats ;
+- compilation TypeScript et build ;
+- validation des frontières d'import ;
+- rendu sombre et clair ;
+- états interactifs et clavier ;
+- mesures DPR 1 et contrôle des coordonnées entières ;
+- vérification du renderer et des shaders ;
+- validation humaine sur le runtime cible.
+
+Une conclusion visuelle indique toujours l'environnement réellement utilisé.
+Une capture automatisée peut mesurer, mais ne remplace pas une validation
+humaine lorsqu'une décision perceptuelle est requise.
+
+## L. Validation des surfaces Liquid
+
+Avant toute conclusion visuelle Liquid, lire
+[`compatibility/LIQUID_GRAPHITE_GANESH.md`](./compatibility/LIQUID_GRAPHITE_GANESH.md)
+et confirmer le backend de composition. L'écart Graphite/Ganesh connu se situe
+après le framebuffer WebGL et ne justifie aucun réglage opportuniste de shader,
+alpha, rim ou bevel.
+
+## M. Documentation et reprise
+
+À la fin d'une passe, rapporter :
+
+- contrat final ou constat de lecture seule ;
+- fichiers et scopes touchés ;
+- validations exécutées et limites ;
+- dette avant/après ;
+- décisions humaines restantes ;
+- éléments explicitement hors périmètre.
+
+Le statut du package ne contient aucun journal produit. Les roadmaps,
+compteurs legacy, occurrences `COVERED` et historiques de migration restent
+dans les dépôts consommateurs.
