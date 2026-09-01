@@ -268,13 +268,12 @@ renderer ne calcule jamais une palette.
 `semanticState="danger"` est prioritaire sur le profil. Il masque
 temporairement palette, topologie, liseré accentué et émission, puis applique :
 
-- base Frost colorée inchangée ;
-- un seul radial Danger ;
-- un seul liseré `--dc-danger` ;
+- champ Frost coloré Danger homogène ;
+- un seul liseré Danger ;
 - ombre Frost neutre ;
 - image et géométrie inchangées.
 
-Pressed intensifie seulement ce radial. Focus-visible remplace temporairement
+Pressed intensifie seulement ce champ. Focus-visible remplace temporairement
 le liseré Danger par Focus. À la sortie de Danger, le profil exact est restauré.
 Aucune variante combinatoire dédiée n'est créée.
 

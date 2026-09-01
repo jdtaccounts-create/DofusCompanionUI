@@ -133,7 +133,7 @@ export const UI_FOUNDATIONS: readonly CatalogFoundation[] = [
     sourceName: 'État de focus commun', sourceReference: 'tokens/theme.css · Design System § 3.B', properties: [{ label: 'Couleur de focus', dark: 'rgb(255 255 255)', light: 'rgb(0 0 0)' }, ...grayscaleSymmetry(255, 0)], swatch: true,
   },
   {
-    id: 'danger', category: 'Couleurs et pigments', name: 'Danger / destructif', token: '--dc-danger', dark: 'rgb(200 0 0)', light: 'rgb(200 0 0)', role: 'Foreground destructif ; source de l’unique radial et liseré de l’état Danger canonique de DcColoredFrost.', scope: 'Fondation sémantique commune', status: 'stable',
+    id: 'danger', category: 'Couleurs et pigments', name: 'Danger / destructif', token: '--dc-danger', dark: 'rgb(200 0 0)', light: 'rgb(200 0 0)', role: 'Foreground destructif ; source du champ homogène et du liseré de l’état Danger canonique de DcColoredFrost.', scope: 'Fondation sémantique commune', status: 'stable',
     sourceName: 'Sémantique Danger/Destructif', sourceReference: 'tokens/theme.css · Design System § 3.B', properties: [{ label: 'Foreground destructif', dark: 'rgb(200 0 0)', light: 'rgb(200 0 0)' }, { label: 'État Frost accentué', dark: 'semanticState="danger" CANONIQUE : masque temporairement l’identité et la topologie du profil' }, { label: 'Exception chromatique', dark: 'Identique dans les deux thèmes : rgb(200 0 0)' }], swatch: true,
   },
   {

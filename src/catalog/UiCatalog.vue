@@ -534,7 +534,7 @@ function returnToComponent() {
           <DcFrostPanel as="article" :surface="false" class="catalog-accent-lab-card">
             <header><strong>G — état Danger prioritaire</strong><span class="catalog-status" data-status="stable">STABLE</span></header>
             <DcColoredFrost as="button" :profile="accentProfiles.presetGradient" accent-level="asserted" semantic-state="danger" pressable aria-label="Specimen Frost accentué danger temporaire">État invalide</DcColoredFrost>
-            <p>Danger masque temporairement la topologie du profil : un seul radial et un seul liseré Danger, sans émetteur. À sa sortie, le preset sous-jacent revient intact.</p>
+            <p>Danger masque temporairement la topologie du profil : un champ homogène et un seul liseré Danger, sans émetteur. À sa sortie, le preset sous-jacent revient intact.</p>
           </DcFrostPanel>
         </div>
         <div class="catalog-accent-lab-notice">
