@@ -30,6 +30,53 @@ test('stable colored Frost remains generic and autonomous', () => {
   assert.doesNotMatch(material, /dc-frost-colored--danger[^\n{]*preset-gradient|preset-gradient[^\n{]*dc-frost-colored--danger/)
 })
 
+test('a preset-gradient uses the same CSS material pipeline for its field and rim without a parallel renderer', () => {
+  const primitive = readRepositoryFile('src/primitives/DcColoredFrost.vue')
+  const material = readRepositoryFile('src/materials/frost.css')
+  assert.match(primitive, /emitterColor\?\.css \?\? props\.profile\?\.colors\[0\]\?\.css/)
+  assert.doesNotMatch(primitive, /rimTopology|perimeter|<svg|ResizeObserver/)
+  assert.match(material, /--dc-frost-colored-preset-rim:[\s\S]*?ellipse 75% 75% at 100% 0%[\s\S]*?ellipse 75% 75% at 0% 100%[\s\S]*?to left,[\s\S]*?transparent 75%[\s\S]*?top \/ 100% 1px[\s\S]*?to bottom,[\s\S]*?transparent 75%[\s\S]*?right \/ 1px 100%[\s\S]*?to right,[\s\S]*?transparent 75%[\s\S]*?bottom \/ 100% 1px[\s\S]*?to top,[\s\S]*?transparent 75%[\s\S]*?left \/ 1px 100%[\s\S]*?var\(--dc-accent-color-2\)/)
+  assert.doesNotMatch(material, /--dc-frost-colored-preset-rim:[\s\S]*?conic-gradient\(/)
+  assert.match(material, /\.dc-frost-colored--accented\.dc-frost-colored--preset-gradient:not\(\.frost-colored\) \{[\s\S]*?--dc-frost-colored-preset-field:[\s\S]*?ellipse 75% 75% at 100% 0%[\s\S]*?ellipse 75% 75% at 0% 100%[\s\S]*?var\(--dc-accent-color-2\) var\(--dc-frost-colored-rest-radial-alpha\)[\s\S]*?background:[\s\S]*?var\(--dc-frost-colored-preset-field\),[\s\S]*?var\(--dc-frost-colored-preset-rim\);/)
+  assert.match(material, /\.dc-frost-colored--accented\.dc-frost-colored--preset-gradient\.dc-frost-colored--pressed:not\(\.frost-colored\)[\s\S]*?--dc-frost-colored-preset-field:[\s\S]*?ellipse 75% 75% at 100% 0%[\s\S]*?var\(--dc-accent-color-3\) 36%[\s\S]*?ellipse 75% 75% at 0% 100%[\s\S]*?var\(--dc-accent-color-1\) 36%[\s\S]*?var\(--dc-accent-color-2\) 36%[\s\S]*?background:[\s\S]*?var\(--dc-frost-colored-preset-field\),[\s\S]*?var\(--dc-frost-colored-preset-rim\);/)
+  assert.match(material, /\[data-dc-theme='light'\]\) \.dc-frost-colored--accented\.dc-frost-colored--preset-gradient:not\(\.frost-colored\) \{[\s\S]*?background:[\s\S]*?var\(--dc-frost-colored-preset-field\),[\s\S]*?var\(--dc-frost-colored-preset-rim\);/)
+  assert.match(material, /\[data-dc-theme='light'\]\) \.dc-frost-colored--accented\.dc-frost-colored--preset-gradient\.dc-frost-colored--pressed:not\(\.frost-colored\)[\s\S]*?--dc-frost-colored-preset-field:[\s\S]*?ellipse 75% 75% at 100% 0%[\s\S]*?var\(--dc-accent-color-3\) 30%[\s\S]*?ellipse 75% 75% at 0% 100%[\s\S]*?var\(--dc-accent-color-1\) 30%[\s\S]*?var\(--dc-accent-color-2\) 30%[\s\S]*?background:[\s\S]*?var\(--dc-frost-colored-preset-field\),[\s\S]*?var\(--dc-frost-colored-preset-rim\);/)
+  assert.match(material, /\.dc-frost-colored--asserted\.dc-frost-colored--preset-gradient:not\(\.frost-colored\):focus-visible \{[\s\S]*?--dc-frost-colored-preset-rim: linear-gradient\(var\(--dc-gray-255-000\), var\(--dc-gray-255-000\)\) border-box;[\s\S]*?border-color: transparent !important;/)
+  assert.match(material, /\.dc-frost-colored\.dc-frost-colored--danger:not\(\.frost-colored\) \{[\s\S]*?background: color-mix\(in srgb, var\(--dc-danger\) 15%, var\(--dc-frost-colored-pigment\)\);/)
+  const dangerBlocks = material.match(/\.dc-frost-colored\.dc-frost-colored--danger[\s\S]*?\n\}/g)?.join('\n') ?? ''
+  assert.doesNotMatch(dangerBlocks, /--dc-frost-colored-preset-(?:field|rim)/)
+  assert.doesNotMatch(material, /preset-gradient[^\n{]*:hover|:hover[^\n{]*preset-gradient/)
+  assert.doesNotMatch(material, /perimeter-rim|continuous-rim|-webkit-mask|mask-composite/)
+})
+
+test('a preset can opt into palette-spatial emission without domain vocabulary or a third surface recipe', () => {
+  const primitive = readRepositoryFile('src/primitives/DcColoredFrost.vue')
+  const contracts = readRepositoryFile('src/contracts.ts')
+  const material = readRepositoryFile('src/materials/frost.css')
+  assert.match(contracts, /ColoredFrostEmissionMode = 'single' \| 'spatial-palette'/)
+  assert.match(primitive, /props\.profile\?\.source === 'preset-gradient'[\s\S]*?props\.emissionMode === 'spatial-palette'/)
+  assert.match(primitive, /:data-liquid-emitter="isAsserted && !isDanger && !usesSpatialPaletteEmission \? 'accent' : undefined"/)
+  assert.doesNotMatch(primitive, /spatialEmissionStrengthScale|dc-liquid-emitter-strength-scale|strength\s*\/\s*2|\.5/)
+  assert.match(primitive, /dc-frost-colored__emitter--bottom-left/)
+  assert.match(primitive, /dc-frost-colored__emitter--top-right/)
+  assert.doesNotMatch(primitive, /exo|relic|legendary|dofus|item/i)
+  assert.match(material, /\.dc-frost-colored__emitter \{[\s\S]*?inline-size: 50%;[\s\S]*?block-size: 50%;/)
+  assert.match(material, /\.dc-frost-colored__emitter--bottom-left[\s\S]*?inset-inline-start: 0;[\s\S]*?inset-block-end: 0;/)
+  assert.match(material, /\.dc-frost-colored__emitter--top-right[\s\S]*?inset-inline-end: 0;[\s\S]*?inset-block-start: 0;/)
+})
+
+test('the common three-colour palette is semantic, tokenized, and only mapped through generic preset entries', () => {
+  const tokens = readRepositoryFile('src/tokens/theme.css')
+  const catalog = readRepositoryFile('src/catalog/UiCatalog.vue')
+  const primitive = readRepositoryFile('src/primitives/DcColoredFrost.vue')
+  assert.match(tokens, /--dc-legendary-cyan: rgb\(43 214 255\)/)
+  assert.match(tokens, /--dc-legendary-neutral: rgb\(255 255 255\)/)
+  assert.match(tokens, /--dc-legendary-pink: rgb\(255 88 193\)/)
+  assert.match(catalog, /var\(--dc-legendary-cyan\)[\s\S]*?var\(--dc-legendary-neutral\)[\s\S]*?var\(--dc-legendary-pink\)/)
+  assert.doesNotMatch(primitive, /legendary/i)
+  for (const id of ['legendary-cyan', 'legendary-neutral', 'legendary-pink']) assert.ok(UI_FOUNDATION_BY_ID.has(id))
+})
+
 test('dense data composition exposes only its real foundations', () => {
   const catalog = readRepositoryFile('src/catalog/UiCatalog.vue')
   const composition = readRepositoryFile('src/compositions/denseData.css')

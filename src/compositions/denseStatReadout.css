@@ -24,34 +24,17 @@
 }
 
 .dc-dense-stat-readout__row {
-  min-width: 0;
-  display: grid;
-  grid-template-columns: var(--dc-dense-stat-value-track-width) 18px minmax(0, 1fr);
-  align-items: center;
-  /* Deux séparations internes partagées : valeur → icône → libellé. */
-  column-gap: var(--dc-dense-inline-gap);
+  /* Wrapper de dense-stat-line : dense / capacity-5, états et rythme local. */
 }
 
-.dc-dense-stat-readout__row > strong {
-  text-align: right;
-  white-space: nowrap;
-}
-
-.dc-dense-stat-readout__row > :last-child {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.dc-dense-stat-readout__row[data-dense-stat-state='negative'] > strong {
+.dc-dense-stat-readout__row[data-dense-stat-state='negative'] > .dc-dense-stat-line__value {
   color: var(--dc-data-state-negative);
 }
 
-.dc-dense-stat-readout__row[data-dense-stat-state='buff'] > strong {
+.dc-dense-stat-readout__row[data-dense-stat-state='buff'] > .dc-dense-stat-line__value {
   color: var(--dc-data-state-buff);
 }
 
-.dc-dense-stat-readout__row[data-dense-stat-state='capped'] > strong {
+.dc-dense-stat-readout__row[data-dense-stat-state='capped'] > .dc-dense-stat-line__value {
   color: var(--dc-data-state-capped);
 }

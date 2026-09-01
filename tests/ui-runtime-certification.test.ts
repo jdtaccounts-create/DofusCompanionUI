@@ -34,6 +34,7 @@ test('stable recipes and registry entries do not consume deprecated aliases', ()
   const recipes = [
     readRepositoryFile('src/materials/frost.css'),
     readRepositoryFile('src/compositions/denseData.css'),
+    readRepositoryFile('src/compositions/denseStatLine.css'),
     readRepositoryFile('src/compositions/denseStatReadout.css'),
   ]
   for (const alias of deprecatedAliases) {

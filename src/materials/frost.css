@@ -588,39 +588,64 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
 }
 
 /* Frost accentué — CONTRAT STABLE / CANONIQUE. Ce matériau ne connaît aucun domaine
-   applicatif : l'hôte fournit seulement un profil déjà résolu. Le radial et le
-   liseré vivent dans la matière ; toute lumière extérieure vient exclusivement
-   de l'émetteur partagé. La seule ombre reste donc l'élévation Frost neutre. */
+   applicatif : l'hôte fournit seulement un profil déjà résolu. Le fond reste une
+   teinte homogène ; le liseré vit dans la matière et toute lumière extérieure
+   vient exclusivement de l'émetteur partagé. La seule ombre reste donc
+   l'élévation Frost neutre. */
 .dc-frost-colored:not(.frost-colored) {
   min-width: 0;
+  position: relative;
+  --dc-frost-colored-emitter-radius: var(--dc-radius-action);
   --dc-frost-colored-pigment: var(--dc-frost-colored-base);
+  /* Le preset à trois couleurs ne colore que le rail de contour. Les rails
+     mesurent exactement les quatre bords de 1 px ; les deux influences de coin
+     les prolongent dans les arcs arrondis. Rose part du haut-droit sur le haut
+     et la droite, cyan du bas-gauche sur le bas et la gauche. Chaque extinction
+     atteint 0 à 75 % du bord concerné. */
   --dc-frost-colored-preset-rim:
-    conic-gradient(
-      from 218deg,
-      color-mix(in srgb, var(--dc-accent-color-1) 92%, transparent),
-      color-mix(in srgb, var(--dc-accent-color-2) 98%, transparent) 14%,
-      color-mix(in srgb, var(--dc-accent-color-2) 98%, transparent) 42%,
-      color-mix(in srgb, var(--dc-accent-color-3) 88%, transparent) 58%,
-      color-mix(in srgb, var(--dc-accent-color-2) 98%, transparent) 74%,
-      color-mix(in srgb, var(--dc-accent-color-1) 92%, transparent) 91%,
-      color-mix(in srgb, var(--dc-accent-color-1) 92%, transparent) 100%
-    ) border-box;
+    radial-gradient(ellipse 75% 75% at 100% 0%, var(--dc-accent-color-3) 0%, transparent 100%) border-box,
+    radial-gradient(ellipse 75% 75% at 0% 100%, var(--dc-accent-color-1) 0%, transparent 100%) border-box,
+    linear-gradient(to left, var(--dc-accent-color-3) 0%, transparent 75%, transparent 100%) top / 100% 1px no-repeat border-box,
+    linear-gradient(to bottom, var(--dc-accent-color-3) 0%, transparent 75%, transparent 100%) right / 1px 100% no-repeat border-box,
+    linear-gradient(to right, var(--dc-accent-color-1) 0%, transparent 75%, transparent 100%) bottom / 100% 1px no-repeat border-box,
+    linear-gradient(to top, var(--dc-accent-color-1) 0%, transparent 75%, transparent 100%) left / 1px 100% no-repeat border-box,
+    linear-gradient(var(--dc-accent-color-2), var(--dc-accent-color-2)) border-box;
   transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+/* Sources physiques sans peinture : leurs boîtes restent proportionnelles à
+   la surface hôte. Elles ne modifient ni contenu, ni hit-testing, ni géométrie. */
+.dc-frost-colored__emitter {
+  position: absolute;
+  inline-size: 50%;
+  block-size: 50%;
+  border-radius: var(--dc-frost-colored-emitter-radius);
+  pointer-events: none;
+}
+
+.dc-frost-colored__emitter--bottom-left {
+  inset-inline-start: 0;
+  inset-block-end: 0;
+}
+
+.dc-frost-colored__emitter--top-right {
+  inset-inline-end: 0;
+  inset-block-start: 0;
 }
 
 .dc-frost-colored--radius-action:not(.frost-colored) {
   border-radius: var(--dc-radius-action);
+  --dc-frost-colored-emitter-radius: var(--dc-radius-action);
 }
 
 .dc-frost-colored--radius-compact:not(.frost-colored) {
   border-radius: var(--dc-radius-compact);
+  --dc-frost-colored-emitter-radius: var(--dc-radius-compact);
 }
 
 .dc-frost-colored--accented:not(.frost-colored) {
   --dc-frost-colored-accent: var(--dc-accent-color-1);
-  background:
-    radial-gradient(var(--dc-frost-colored-rest-radial-size) var(--dc-frost-colored-rest-radial-size) at 50% 50%, color-mix(in srgb, var(--dc-frost-colored-accent) var(--dc-frost-colored-rest-radial-alpha), transparent), transparent var(--dc-frost-colored-rest-radial-stop)),
-    var(--dc-frost-colored-pigment);
+  background: color-mix(in srgb, var(--dc-frost-colored-accent) var(--dc-frost-colored-rest-radial-alpha), var(--dc-frost-colored-pigment));
 }
 
 .dc-frost-colored--asserted:not(.frost-colored) {
@@ -628,11 +653,19 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
 }
 
 .dc-frost-colored--accented.dc-frost-colored--preset-gradient:not(.frost-colored) {
+  /* Preset gradient à trois couleurs : même opacité que le Frost coloré,
+     base neutre puis deux influences de coin. La topologie est commune et
+     le consommateur résout seulement ses trois accents. */
+  --dc-frost-colored-preset-field:
+    radial-gradient(ellipse 75% 75% at 100% 0%, color-mix(in srgb, var(--dc-accent-color-3) var(--dc-frost-colored-rest-radial-alpha), transparent) 0%, transparent 100%) padding-box,
+    radial-gradient(ellipse 75% 75% at 0% 100%, color-mix(in srgb, var(--dc-accent-color-1) var(--dc-frost-colored-rest-radial-alpha), transparent) 0%, transparent 100%) padding-box,
+    linear-gradient(
+      color-mix(in srgb, var(--dc-accent-color-2) var(--dc-frost-colored-rest-radial-alpha), var(--dc-frost-colored-pigment)),
+      color-mix(in srgb, var(--dc-accent-color-2) var(--dc-frost-colored-rest-radial-alpha), var(--dc-frost-colored-pigment))
+    ) padding-box;
   background:
-    radial-gradient(92px 88px at 4% 96%, color-mix(in srgb, var(--dc-accent-color-1) 15%, transparent), transparent 74%) padding-box,
-    radial-gradient(72px 72px at 50% 44%, color-mix(in srgb, var(--dc-accent-color-2) 15%, transparent), transparent 72%) padding-box,
-    radial-gradient(92px 88px at 96% 4%, color-mix(in srgb, var(--dc-accent-color-3) 15%, transparent), transparent 74%) padding-box,
-    linear-gradient(var(--dc-frost-colored-pigment), var(--dc-frost-colored-pigment)) padding-box;
+    var(--dc-frost-colored-preset-field),
+    var(--dc-frost-colored-preset-rim);
 }
 
 /* Le preset remplace l'unique zone de bord de 1 px par son gradient. Les
@@ -640,109 +673,90 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
    outline, inset ou pseudo-arête adjacente ne s'y superpose. */
 .dc-frost-colored--asserted.dc-frost-colored--preset-gradient:not(.frost-colored) {
   border-color: transparent;
-  background:
-    radial-gradient(92px 88px at 4% 96%, color-mix(in srgb, var(--dc-accent-color-1) 15%, transparent), transparent 74%) padding-box,
-    radial-gradient(72px 72px at 50% 44%, color-mix(in srgb, var(--dc-accent-color-2) 15%, transparent), transparent 72%) padding-box,
-    radial-gradient(92px 88px at 96% 4%, color-mix(in srgb, var(--dc-accent-color-3) 15%, transparent), transparent 74%) padding-box,
-    linear-gradient(var(--dc-frost-colored-pigment), var(--dc-frost-colored-pigment)) padding-box,
-    var(--dc-frost-colored-preset-rim);
 }
 
 /* L'intensification validée est projetée sur pressed. Hover reste
    volontairement identique à l'actif et ne conserve pas sa sémantique legacy. */
 .dc-frost-colored--accented.dc-frost-colored--pressed:not(.frost-colored),
 .dc-frost-colored--accented.dc-frost-colored--pressable:not(.frost-colored):active {
-  background:
-    radial-gradient(124px 124px at 50% 50%, color-mix(in srgb, var(--dc-accent-color-1) 36%, transparent), transparent 73%),
-    var(--dc-frost-colored-pigment);
+  background: color-mix(in srgb, var(--dc-accent-color-1) 36%, var(--dc-frost-colored-pigment));
 }
 
 .dc-frost-colored--accented.dc-frost-colored--preset-gradient.dc-frost-colored--pressed:not(.frost-colored),
 .dc-frost-colored--accented.dc-frost-colored--preset-gradient.dc-frost-colored--pressable:not(.frost-colored):active {
+  --dc-frost-colored-preset-field:
+    radial-gradient(ellipse 75% 75% at 100% 0%, color-mix(in srgb, var(--dc-accent-color-3) 36%, transparent) 0%, transparent 100%) padding-box,
+    radial-gradient(ellipse 75% 75% at 0% 100%, color-mix(in srgb, var(--dc-accent-color-1) 36%, transparent) 0%, transparent 100%) padding-box,
+    linear-gradient(
+      color-mix(in srgb, var(--dc-accent-color-2) 36%, var(--dc-frost-colored-pigment)),
+      color-mix(in srgb, var(--dc-accent-color-2) 36%, var(--dc-frost-colored-pigment))
+    ) padding-box;
+  /* Réaffirme la pile après le fond pressed générique : le preset conserve
+     exactement sa topologie, seule son intensité varie. */
   background:
-    radial-gradient(104px 98px at 4% 96%, color-mix(in srgb, var(--dc-accent-color-1) 31%, transparent), transparent 74%) padding-box,
-    radial-gradient(82px 82px at 50% 44%, color-mix(in srgb, var(--dc-accent-color-2) 25%, transparent), transparent 72%) padding-box,
-    radial-gradient(104px 98px at 96% 4%, color-mix(in srgb, var(--dc-accent-color-3) 31%, transparent), transparent 74%) padding-box,
-    linear-gradient(var(--dc-frost-colored-pigment), var(--dc-frost-colored-pigment)) padding-box;
+    var(--dc-frost-colored-preset-field),
+    var(--dc-frost-colored-preset-rim);
 }
 
 .dc-frost-colored--asserted.dc-frost-colored--preset-gradient.dc-frost-colored--pressed:not(.frost-colored),
 .dc-frost-colored--asserted.dc-frost-colored--preset-gradient.dc-frost-colored--pressable:not(.frost-colored):active {
   border-color: transparent;
-  background:
-    radial-gradient(104px 98px at 4% 96%, color-mix(in srgb, var(--dc-accent-color-1) 31%, transparent), transparent 74%) padding-box,
-    radial-gradient(82px 82px at 50% 44%, color-mix(in srgb, var(--dc-accent-color-2) 25%, transparent), transparent 72%) padding-box,
-    radial-gradient(104px 98px at 96% 4%, color-mix(in srgb, var(--dc-accent-color-3) 31%, transparent), transparent 74%) padding-box,
-    linear-gradient(var(--dc-frost-colored-pigment), var(--dc-frost-colored-pigment)) padding-box,
-    var(--dc-frost-colored-preset-rim);
 }
 
 :is(:root[data-theme='light'], [data-dc-theme='light']) .dc-frost-colored--accented:not(.frost-colored) {
+  background: color-mix(in srgb, var(--dc-frost-colored-accent) var(--dc-frost-colored-rest-radial-alpha), var(--dc-frost-colored-pigment));
+}
+
+/* La règle light générique est plus spécifique que le preset générique.
+   Réaffirmer la même pile permet à la variable de thème (12 %) de rester la
+   seule différence optique du repos, sans bifurquer la topologie. */
+:is(:root[data-theme='light'], [data-dc-theme='light']) .dc-frost-colored--accented.dc-frost-colored--preset-gradient:not(.frost-colored) {
   background:
-    radial-gradient(var(--dc-frost-colored-rest-radial-size) var(--dc-frost-colored-rest-radial-size) at 50% 50%, color-mix(in srgb, var(--dc-frost-colored-accent) var(--dc-frost-colored-rest-radial-alpha), transparent), transparent var(--dc-frost-colored-rest-radial-stop)),
-    var(--dc-frost-colored-pigment);
+    var(--dc-frost-colored-preset-field),
+    var(--dc-frost-colored-preset-rim);
 }
 
 :is(:root[data-theme='light'], [data-dc-theme='light']) .dc-frost-colored--asserted:not(.frost-colored) {
   border-color: color-mix(in srgb, var(--dc-frost-colored-accent) var(--dc-frost-colored-asserted-rim-accent-weight), var(--dc-frost-colored-asserted-rim-neutral));
 }
 
-:is(:root[data-theme='light'], [data-dc-theme='light']) .dc-frost-colored--accented.dc-frost-colored--preset-gradient:not(.frost-colored) {
-  background:
-    radial-gradient(92px 88px at 4% 96%, color-mix(in srgb, var(--dc-accent-color-1) 12%, transparent), transparent 74%) padding-box,
-    radial-gradient(72px 72px at 50% 44%, color-mix(in srgb, var(--dc-accent-color-2) 12%, transparent), transparent 72%) padding-box,
-    radial-gradient(92px 88px at 96% 4%, color-mix(in srgb, var(--dc-accent-color-3) 12%, transparent), transparent 74%) padding-box,
-    linear-gradient(var(--dc-frost-colored-pigment), var(--dc-frost-colored-pigment)) padding-box;
-}
-
 :is(:root[data-theme='light'], [data-dc-theme='light']) .dc-frost-colored--asserted.dc-frost-colored--preset-gradient:not(.frost-colored) {
   border-color: transparent;
-  background:
-    radial-gradient(92px 88px at 4% 96%, color-mix(in srgb, var(--dc-accent-color-1) 12%, transparent), transparent 74%) padding-box,
-    radial-gradient(72px 72px at 50% 44%, color-mix(in srgb, var(--dc-accent-color-2) 12%, transparent), transparent 72%) padding-box,
-    radial-gradient(92px 88px at 96% 4%, color-mix(in srgb, var(--dc-accent-color-3) 12%, transparent), transparent 74%) padding-box,
-    linear-gradient(var(--dc-frost-colored-pigment), var(--dc-frost-colored-pigment)) padding-box,
-    var(--dc-frost-colored-preset-rim);
 }
 
 :is(:root[data-theme='light'], [data-dc-theme='light']) .dc-frost-colored--accented.dc-frost-colored--pressed:not(.frost-colored),
 :is(:root[data-theme='light'], [data-dc-theme='light']) .dc-frost-colored--accented.dc-frost-colored--pressable:not(.frost-colored):active {
-  background:
-    radial-gradient(124px 124px at 50% 50%, color-mix(in srgb, var(--dc-accent-color-1) 30%, transparent), transparent 73%),
-    var(--dc-frost-colored-pigment);
+  background: color-mix(in srgb, var(--dc-accent-color-1) 30%, var(--dc-frost-colored-pigment));
 }
 
 :is(:root[data-theme='light'], [data-dc-theme='light']) .dc-frost-colored--accented.dc-frost-colored--preset-gradient.dc-frost-colored--pressed:not(.frost-colored),
 :is(:root[data-theme='light'], [data-dc-theme='light']) .dc-frost-colored--accented.dc-frost-colored--preset-gradient.dc-frost-colored--pressable:not(.frost-colored):active {
+  --dc-frost-colored-preset-field:
+    radial-gradient(ellipse 75% 75% at 100% 0%, color-mix(in srgb, var(--dc-accent-color-3) 30%, transparent) 0%, transparent 100%) padding-box,
+    radial-gradient(ellipse 75% 75% at 0% 100%, color-mix(in srgb, var(--dc-accent-color-1) 30%, transparent) 0%, transparent 100%) padding-box,
+    linear-gradient(
+      color-mix(in srgb, var(--dc-accent-color-2) 30%, var(--dc-frost-colored-pigment)),
+      color-mix(in srgb, var(--dc-accent-color-2) 30%, var(--dc-frost-colored-pigment))
+    ) padding-box;
   background:
-    radial-gradient(104px 98px at 4% 96%, color-mix(in srgb, var(--dc-accent-color-1) 24%, transparent), transparent 74%) padding-box,
-    radial-gradient(82px 82px at 50% 44%, color-mix(in srgb, var(--dc-accent-color-2) 22%, transparent), transparent 72%) padding-box,
-    radial-gradient(104px 98px at 96% 4%, color-mix(in srgb, var(--dc-accent-color-3) 24%, transparent), transparent 74%) padding-box,
-    linear-gradient(var(--dc-frost-colored-pigment), var(--dc-frost-colored-pigment)) padding-box;
+    var(--dc-frost-colored-preset-field),
+    var(--dc-frost-colored-preset-rim);
 }
 
 :is(:root[data-theme='light'], [data-dc-theme='light']) .dc-frost-colored--asserted.dc-frost-colored--preset-gradient.dc-frost-colored--pressed:not(.frost-colored),
 :is(:root[data-theme='light'], [data-dc-theme='light']) .dc-frost-colored--asserted.dc-frost-colored--preset-gradient.dc-frost-colored--pressable:not(.frost-colored):active {
   border-color: transparent;
-  background:
-    radial-gradient(104px 98px at 4% 96%, color-mix(in srgb, var(--dc-accent-color-1) 24%, transparent), transparent 74%) padding-box,
-    radial-gradient(82px 82px at 50% 44%, color-mix(in srgb, var(--dc-accent-color-2) 22%, transparent), transparent 72%) padding-box,
-    radial-gradient(104px 98px at 96% 4%, color-mix(in srgb, var(--dc-accent-color-3) 24%, transparent), transparent 74%) padding-box,
-    linear-gradient(var(--dc-frost-colored-pigment), var(--dc-frost-colored-pigment)) padding-box,
-    var(--dc-frost-colored-preset-rim);
 }
 
 /* État sémantique stable et prioritaire : Danger masque entièrement
-   l'identité chromatique et sa topologie, quel que soit le profil sous-jacent.
+   l'identité chromatique, quelle que soit la palette sous-jacente.
    Il ne crée ni matériau rouge autonome, ni lueur extérieure, ni deuxième
    arête. La spécificité générique égale celle d'un preset affirmé, afin que la
    recette unique gagne sans connaître ce preset. L'émetteur est suspendu dans
    la primitive pendant cet état. */
 .dc-frost-colored.dc-frost-colored--danger:not(.frost-colored) {
   border-color: color-mix(in srgb, var(--dc-danger) 76%, white 24%);
-  background:
-    radial-gradient(118px 118px at 50% 50%, color-mix(in srgb, var(--dc-danger) 15%, transparent), transparent 73%),
-    var(--dc-frost-colored-pigment);
+  background: color-mix(in srgb, var(--dc-danger) 15%, var(--dc-frost-colored-pigment));
 }
 
 .dc-frost-colored.dc-frost-colored--danger.dc-frost-colored--pressed:not(.frost-colored),
@@ -750,24 +764,18 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
   /* Cette priorité égale celle du preset pressed : l'intensification ne peut
      jamais laisser son border transparent historique regagner. */
   border-color: color-mix(in srgb, var(--dc-danger) 76%, white 24%);
-  background:
-    radial-gradient(124px 124px at 50% 50%, color-mix(in srgb, var(--dc-danger) 36%, transparent), transparent 73%),
-    var(--dc-frost-colored-pigment);
+  background: color-mix(in srgb, var(--dc-danger) 36%, var(--dc-frost-colored-pigment));
 }
 
 :is(:root[data-theme='light'], [data-dc-theme='light']) .dc-frost-colored.dc-frost-colored--danger:not(.frost-colored) {
   border-color: color-mix(in srgb, var(--dc-danger) 64%, rgb(29 29 31 / 34%));
-  background:
-    radial-gradient(118px 118px at 50% 50%, color-mix(in srgb, var(--dc-danger) 12%, transparent), transparent 73%),
-    var(--dc-frost-colored-pigment);
+  background: color-mix(in srgb, var(--dc-danger) 12%, var(--dc-frost-colored-pigment));
 }
 
 :is(:root[data-theme='light'], [data-dc-theme='light']) .dc-frost-colored.dc-frost-colored--danger.dc-frost-colored--pressed:not(.frost-colored),
 :is(:root[data-theme='light'], [data-dc-theme='light']) .dc-frost-colored.dc-frost-colored--danger.dc-frost-colored--pressable:not(.frost-colored):active {
   border-color: color-mix(in srgb, var(--dc-danger) 64%, rgb(29 29 31 / 34%));
-  background:
-    radial-gradient(124px 124px at 50% 50%, color-mix(in srgb, var(--dc-danger) 30%, transparent), transparent 73%),
-    var(--dc-frost-colored-pigment);
+  background: color-mix(in srgb, var(--dc-danger) 30%, var(--dc-frost-colored-pigment));
 }
 
 .dc-frost-colored:not(.frost-colored):focus-visible {

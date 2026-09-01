@@ -4,6 +4,11 @@ import {
   DC_DENSE_STAT_VALUE_ENVELOPE,
   resolveDcDenseStatState,
 } from '../src/compositions/denseStatReadoutContract'
+import {
+  DC_DENSE_STAT_LINE_ICON_TRACKS,
+  DC_DENSE_STAT_LINE_VALUE_CAPACITIES,
+  DC_DENSE_STAT_LINE_VALUE_ENVELOPES,
+} from '../src/compositions/denseStatLineContract'
 import { cssRule, readRepositoryFile } from './helpers/repo'
 
 test('dense-stat layout is content-driven and keeps distinct vertical and inline gaps', () => {
@@ -12,22 +17,52 @@ test('dense-stat layout is content-driven and keeps distinct vertical and inline
   const root = cssRule(styles, '.dc-dense-stat-readout')
   const grid = cssRule(styles, '.dc-dense-stat-readout__grid')
   const column = cssRule(styles, '.dc-dense-stat-readout__column')
-  const row = cssRule(styles, '.dc-dense-stat-readout__row')
   assert.match(root, /--dc-dense-stat-row-gap:\s*4px/)
   assert.match(tokens, /--dc-dense-inline-gap:\s*4px/)
   assert.match(grid, /repeat\(var\(--dc-dense-stat-column-count, 2\), minmax\(0, 1fr\)\)/)
   assert.match(grid, /column-gap:\s*var\(--dc-space-content\)/)
   assert.match(column, /gap:\s*var\(--dc-dense-stat-row-gap\)/)
-  assert.match(row, /grid-template-columns:\s*var\(--dc-dense-stat-value-track-width\) 18px minmax\(0, 1fr\)/)
-  assert.match(row, /column-gap:\s*var\(--dc-dense-inline-gap\)/)
-  assert.doesNotMatch(row, /(?:min-)?height\s*:/)
+  assert.doesNotMatch(styles, /grid-template-columns:\s*var\(--dc-dense-stat-value-track-width\)/)
   assert.doesNotMatch(styles, /30px|5ch/)
 })
 
-test('dense-stat value envelope formats to the approved fr-FR strings', () => {
+test('dense-stat-line exposes only the approved icon tracks and numeric capacities', () => {
+  const tokens = readRepositoryFile('src/tokens/theme.css')
+  const styles = readRepositoryFile('src/compositions/denseStatLine.css')
+  assert.deepEqual(DC_DENSE_STAT_LINE_ICON_TRACKS, ['dense', 'roomy'])
+  assert.deepEqual(DC_DENSE_STAT_LINE_VALUE_CAPACITIES, ['capacity-4', 'capacity-5'])
+  assert.match(tokens, /--dc-data-icon-track-size-dense:\s*18px/)
+  assert.match(tokens, /--dc-data-icon-track-size-roomy:\s*24px/)
+  assert.match(tokens, /--dc-data-value-track-capacity-4:\s*30px/)
+  assert.match(tokens, /--dc-data-value-track-capacity-5:\s*36px/)
+  assert.match(styles, /grid-template-columns:\s*var\(--dc-dense-stat-line-icon-track-size\) var\(--dc-dense-stat-line-value-track-size\) minmax\(0, 1fr\)/)
+  assert.match(styles, /column-gap:\s*var\(--dc-dense-inline-gap\)/)
+  assert.match(styles, /text-align:\s*right/)
+  assert.match(styles, /font-size:\s*var\(--dc-dense-stat-line-icon-track-size\)/)
+  assert.doesNotMatch(styles, /iconSize|valueWidth|--dc-dense-stat-value-track-width/)
+})
+
+test('dense-stat-line capacity envelopes format to the approved fr-FR number-only strings', () => {
+  const capacity4 = DC_DENSE_STAT_LINE_VALUE_ENVELOPES['capacity-4']
+  const capacity5 = DC_DENSE_STAT_LINE_VALUE_ENVELOPES['capacity-5']
+  const format = new Intl.NumberFormat('fr-FR')
+  assert.equal(format.format(capacity4.positiveMaximum), '9\u202f999')
+  assert.equal(format.format(capacity4.negativeMinimum), '-999')
+  assert.equal(format.format(capacity5.positiveMaximum), '99\u202f999')
+  assert.equal(format.format(capacity5.negativeMinimum), '-9\u202f999')
+  for (const value of [capacity4.positiveMaximum, capacity4.negativeMinimum, capacity5.positiveMaximum, capacity5.negativeMinimum]) {
+    assert.doesNotMatch(format.format(value), /[+%]/)
+  }
+})
+
+test('dense-stat capacity-5 keeps the approved dense readout envelope', () => {
   assert.equal(new Intl.NumberFormat('fr-FR').format(DC_DENSE_STAT_VALUE_ENVELOPE.positiveMaximum), '99\u202f999')
   assert.equal(new Intl.NumberFormat('fr-FR').format(DC_DENSE_STAT_VALUE_ENVELOPE.negativeMinimum), '-9\u202f999')
-  assert.match(readRepositoryFile('src/tokens/theme.css'), /--dc-dense-stat-value-track-width:\s*36px/)
+  const tokens = readRepositoryFile('src/tokens/theme.css')
+  const designSystem = readRepositoryFile('docs/DOFUS_APP_DESIGN_SYSTEM.md')
+  assert.match(tokens, /--dc-data-value-track-capacity-5:\s*36px/)
+  assert.match(designSystem, /valueTrackWidth = ceil\(max\(renderedWidth\(format\(value\), typography\)\)\)/)
+  assert.match(designSystem, /Il n'existe donc aucun token\s+générique `--dc-numeric-track-width`/)
 })
 
 test('dense-stat state priority is Negative then Buff then Capped then Normal', () => {

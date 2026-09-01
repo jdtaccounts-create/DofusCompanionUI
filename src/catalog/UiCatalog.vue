@@ -102,11 +102,11 @@ const accentProfiles = {
   presetGradient: {
     source: "preset-gradient",
     colors: [
-      { css: "rgb(43 214 255)" },
-      { css: "rgb(255 255 255)" },
-      { css: "rgb(255 88 193)" },
+      { css: "var(--dc-legendary-cyan)" },
+      { css: "var(--dc-legendary-neutral)" },
+      { css: "var(--dc-legendary-pink)" },
     ],
-    emitterColor: { css: "rgb(248 252 255)" },
+    emitterColor: { css: "var(--dc-legendary-neutral)" },
   },
 } as const;
 const selectedCompact = ref<Record<string, boolean>>({
@@ -519,7 +519,7 @@ function returnToComponent() {
           <DcFrostPanel as="article" :surface="false" class="catalog-accent-lab-card">
             <header><strong>D — preset-gradient actif</strong><span class="catalog-status" data-status="stable">STABLE</span></header>
             <DcColoredFrost as="button" :profile="accentProfiles.presetGradient" accent-level="asserted" aria-label="Specimen preset gradient affirmé">Preset résolu</DcColoredFrost>
-            <p>Trois radials fixes cyan/blanc/rose et une seule zone de bord de 1 px peinte par un gradient conique.</p>
+            <p>Trois couleurs résolues : base neutre, influences spatiales cyan/rose et une seule arête physique de 1 px.</p>
           </DcFrostPanel>
           <DcFrostPanel as="article" :surface="false" class="catalog-accent-lab-card">
             <header><strong>E — pressed actif opt-in</strong><span class="catalog-status" data-status="stable">STABLE</span></header>
@@ -539,7 +539,7 @@ function returnToComponent() {
         </div>
         <div class="catalog-accent-lab-notice">
           <strong>Émission extérieure</strong>
-          <span>Non représentée volontairement : la primitive expose un marqueur et une couleur d’émetteur génériques au renderer partagé. Le preset montre aussi qu’une couleur mono d’émission peut être résolue séparément des trois couleurs peintes. Portée et intensité appartiennent au renderer ; aucun glow ou faux halo extérieur n’est créé en CSS.</span>
+          <span>Non représentée volontairement : la primitive expose des marqueurs et couleurs d’émetteur génériques au renderer partagé. Un preset peut projeter ses couleurs spatiales sans modifier portée ni intensité ; ces paramètres appartiennent exclusivement au renderer. Aucun glow ou faux halo extérieur n’est créé en CSS.</span>
         </div>
       </section>
       <section :id="`catalog-${theme.id}-actions`" class="catalog-section">
@@ -922,21 +922,33 @@ function returnToComponent() {
             </footer>
           </div>
         </DcFrostPanel>
+        <DcFrostPanel as="article" :surface="false" class="catalog-dense-stat-line-specimen" aria-label="Ligne de statistique dense">
+          <div class="dc-dense-stat-line" data-dense-stat-line-icon-track="dense" data-dense-stat-line-value-capacity="capacity-5">
+            <span class="dc-dense-stat-line__icon"><span class="catalog-dense-stat-icon material-icons" aria-hidden="true">favorite</span></span>
+            <strong class="dc-dense-data-value dc-dense-stat-line__value">99 999</strong>
+            <span class="dc-dense-data-label dc-dense-stat-line__label">Libellé résiduel</span>
+          </div>
+          <div class="dc-dense-stat-line" data-dense-stat-line-icon-track="roomy" data-dense-stat-line-value-capacity="capacity-4">
+            <span class="dc-dense-stat-line__icon"><span class="catalog-dense-stat-icon material-icons" aria-hidden="true">shield</span></span>
+            <strong class="dc-dense-data-value dc-dense-stat-line__value">9 999</strong>
+            <span class="dc-dense-data-label dc-dense-stat-line__label">Piste roomy</span>
+          </div>
+        </DcFrostPanel>
         <DcFrostPanel as="article" :surface="false" class="catalog-dense-stat-readout dc-dense-stat-readout dc-dense-stat-readout__grid" aria-label="Relevé de statistiques dense">
           <div class="dc-dense-stat-readout__column">
-            <div class="dc-dense-stat-readout__row" data-dense-stat-state="normal">
-              <strong class="dc-dense-data-value">99 999</strong><span class="catalog-dense-stat-icon material-icons" aria-hidden="true">favorite</span><span class="dc-dense-data-label">Normal</span>
+            <div class="dc-dense-stat-readout__row dc-dense-stat-line" data-dense-stat-line-icon-track="dense" data-dense-stat-line-value-capacity="capacity-5" data-dense-stat-state="normal">
+              <span class="dc-dense-stat-line__icon"><span class="catalog-dense-stat-icon material-icons" aria-hidden="true">favorite</span></span><strong class="dc-dense-data-value dc-dense-stat-line__value">99 999</strong><span class="dc-dense-data-label dc-dense-stat-line__label">Normal</span>
             </div>
-            <div class="dc-dense-stat-readout__row" data-dense-stat-state="buff">
-              <strong class="dc-dense-data-value">12</strong><span class="catalog-dense-stat-icon material-icons" aria-hidden="true">bolt</span><span class="dc-dense-data-label">Buff</span>
+            <div class="dc-dense-stat-readout__row dc-dense-stat-line" data-dense-stat-line-icon-track="dense" data-dense-stat-line-value-capacity="capacity-5" data-dense-stat-state="buff">
+              <span class="dc-dense-stat-line__icon"><span class="catalog-dense-stat-icon material-icons" aria-hidden="true">bolt</span></span><strong class="dc-dense-data-value dc-dense-stat-line__value">12</strong><span class="dc-dense-data-label dc-dense-stat-line__label">Buff</span>
             </div>
           </div>
           <div class="dc-dense-stat-readout__column">
-            <div class="dc-dense-stat-readout__row" data-dense-stat-state="capped">
-              <strong class="dc-dense-data-value">51</strong><span class="catalog-dense-stat-icon material-icons" aria-hidden="true">shield</span><span class="dc-dense-data-label">Capped</span>
+            <div class="dc-dense-stat-readout__row dc-dense-stat-line" data-dense-stat-line-icon-track="dense" data-dense-stat-line-value-capacity="capacity-5" data-dense-stat-state="capped">
+              <span class="dc-dense-stat-line__icon"><span class="catalog-dense-stat-icon material-icons" aria-hidden="true">shield</span></span><strong class="dc-dense-data-value dc-dense-stat-line__value">51</strong><span class="dc-dense-data-label dc-dense-stat-line__label">Capped</span>
             </div>
-            <div class="dc-dense-stat-readout__row" data-dense-stat-state="negative">
-              <strong class="dc-dense-data-value">-9 999</strong><span class="catalog-dense-stat-icon material-icons" aria-hidden="true">remove_circle</span><span class="dc-dense-data-label">Negative</span>
+            <div class="dc-dense-stat-readout__row dc-dense-stat-line" data-dense-stat-line-icon-track="dense" data-dense-stat-line-value-capacity="capacity-5" data-dense-stat-state="negative">
+              <span class="dc-dense-stat-line__icon"><span class="catalog-dense-stat-icon material-icons" aria-hidden="true">remove_circle</span></span><strong class="dc-dense-data-value dc-dense-stat-line__value">-9 999</strong><span class="dc-dense-data-label dc-dense-stat-line__label">Negative</span>
             </div>
           </div>
         </DcFrostPanel>
@@ -1528,6 +1540,12 @@ function returnToComponent() {
   height: var(--dc-control-compact-height);
 }
 .catalog-dense-data-specimen {
+  padding: var(--dc-space-content);
+}
+.catalog-dense-stat-line-specimen {
+  min-width: 0;
+  display: grid;
+  gap: var(--dc-space-content);
   padding: var(--dc-space-content);
 }
 .catalog-dense-stat-icon {

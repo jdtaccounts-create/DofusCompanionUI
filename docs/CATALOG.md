@@ -42,7 +42,8 @@ catalogue ne suffit pas à lui seul.
 | `frost-compact-rack` | Frost | stable | Rack passif 34 px pour contrôles 28 px compatibles. |
 | `frost-tooltip` | Frost | stable | Infobulle simple, mono ou multiligne. |
 | `dense-data` | Composition | stable | Hiérarchie typographique de données répétitives. |
-| `dense-stat-readout` | Composition | stable | Relevé dense à N colonnes égales et états de donnée. |
+| `dense-stat-line` | Composition | stable | Ligne icon-first à capacités et densités bornées. |
+| `dense-stat-readout` | Composition | stable | Grille dense à N colonnes qui assemble des lignes de statistique. |
 | `frost-colored` | Frost coloré | stable | Profils résolus, niveaux tinted/asserted, pressed et Danger. |
 | `item-card` | Frost | experimental | Sujet réservé, sans API ni recette canonique. |
 | `context-menu` | Liquid Overlay | stable | Menu contextuel contrôlé à taille entière. |
@@ -91,15 +92,23 @@ dans un dépôt consommateur.
 - liseré : `--dc-gray-040-235` ;
 - Focus : `--dc-gray-255-000` ;
 - Danger : `--dc-danger` ;
+- palette associative trois couleurs : `--dc-legendary-cyan`,
+  `--dc-legendary-neutral`, `--dc-legendary-pink`. Elles sont mappées par un
+  consommateur vers les entrées génériques d'un profil `preset-gradient` ;
+  elles ne sont ni Focus, ni texte, ni une nouvelle matière ;
 - données : Negative, Capped et Buff via leurs tokens OKLCH dédiés.
 
 ### Micro-géométries
 
-- `--dc-dense-inline-gap: 4px` relie valeur, icône et libellé ;
+- `--dc-dense-inline-gap: 4px` relie les fragments adjacents icon → valeur → libellé ;
 - `--dc-dense-stat-row-gap: 4px` gouverne seulement le rythme vertical de
   `dense-stat-readout` ;
-- `--dc-dense-stat-value-track-width: 36px` est une capacité mesurée, pas une
-  largeur numérique globale ;
+- `--dc-data-value-track-capacity-4: 30px` et
+  `--dc-data-value-track-capacity-5: 36px` sont des enveloppes mesurées de
+  nombres purs, jamais des largeurs universelles ;
+- `--dc-data-icon-track-size-dense: 18px` et
+  `--dc-data-icon-track-size-roomy: 24px` décrivent seulement la piste
+  iconographique, jamais un preset global de spacing ;
 - le Rack dérive son inset visuel `3 px` de bord `1 px` + padding `2 px`.
 
 Ces valeurs ne créent aucun spacing global `4 px`.
@@ -150,16 +159,22 @@ inférés par le package.
 `dense-data` porte les rôles heading, label, value, footer-label et budget. Il
 n'impose aucun matériau, grille, hauteur de ligne, gap vertical ou compteur.
 
+`dense-stat-line` définit l’ordre DOM/visuel icon → valeur → libellé, les deux
+micro-gaps, les densités d’icône et les capacités numériques bornées.
+
 `dense-stat-readout` ajoute uniquement la grille de relevé : colonnes égales,
-ligne intrinsèque `18 px`, piste numérique `36 px`, gaps nommés et résolution
+ligne intrinsèque `18 px`, ligne dense/capacity-5, gaps nommés et résolution
 exclusive `Negative > Buff > Capped > Normal`.
 
 ### Frost coloré
 
 Les profils `icon-dominant`, `set-dominant` et `preset-gradient` reçoivent des
 couleurs déjà résolues. `tinted` ne produit aucune émission ; `asserted` peut
-émettre ; pressed intensifie sans translation ni glow. Danger masque le profil
-et l'émission, puis le restaure exactement à sa sortie.
+émettre ; pressed intensifie sans translation ni glow. Le `preset-gradient`
+reste la même primitive : son champ et son rim à trois couleurs partagent une
+seule arête physique, et son mode spatial éventuel délègue intégralement rayon
+et force au renderer Liquid. Danger masque le profil et l'émission, puis le
+restaure exactement à sa sortie.
 
 ## Catalogue visuel vivant
 

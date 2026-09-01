@@ -29,9 +29,9 @@ publié.
 
 ## Registre commun
 
-`src/catalog/registry.ts` contient **20 entrées** :
+`src/catalog/registry.ts` contient **21 entrées** :
 
-- **19 STABLE** ;
+- **20 STABLE** ;
 - **1 EXPERIMENTAL** : `item-card`.
 
 Entrées stables :
@@ -49,14 +49,15 @@ Entrées stables :
 11. `frost-compact-rack`
 12. `frost-tooltip`
 13. `dense-data`
-14. `dense-stat-readout`
-15. `frost-colored`
-16. `context-menu`
-17. `menu-action`
-18. `overlay-dialog`
-19. `workspace-overlay`
+14. `dense-stat-line`
+15. `dense-stat-readout`
+16. `frost-colored`
+17. `context-menu`
+18. `menu-action`
+19. `overlay-dialog`
+20. `workspace-overlay`
 
-`src/catalog/runtimeCertification.ts` dérive **19 cibles runtime**, une pour
+`src/catalog/runtimeCertification.ts` dérive **20 cibles runtime**, une pour
 chaque entrée stable. `item-card` est volontairement exclu : son statut ne
 publie ni API, ni géométrie, ni recette.
 
@@ -82,6 +83,7 @@ publie ni API, ni géométrie, ni recette.
 ### Compositions génériques
 
 - `dense-data` ;
+- `dense-stat-line` ;
 - `dense-stat-readout` ;
 - géométrie de scroll gap 8/gap 14 ;
 - contrats et fondations du catalogue.
@@ -114,7 +116,7 @@ Le dépôt contient maintenant :
 - un lifecycle `prepare` qui réutilise le build complet pour les installations
   Git ;
 - cinq exports distribuables ;
-- une suite de 58 tests génériques ;
+- une suite de 61 tests génériques ;
 - un validateur design system normal/strict sans baseline ni fingerprint ;
 - un validateur de frontières du package ;
 - un contrôle de tarball et un smoke d'installation hors workspace.

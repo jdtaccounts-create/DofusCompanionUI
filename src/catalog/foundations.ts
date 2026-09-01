@@ -157,6 +157,26 @@ export const UI_FOUNDATIONS: readonly CatalogFoundation[] = [
     sourceName: 'Échelle géométrique', sourceReference: 'Design System § 2', properties: [{ label: 'Distance', dark: '8 px' }, { label: 'Usage documenté', dark: 'Groupe fonctionnel et contrôles voisins' }], specimen: { kind: 'spacing' },
   },
   {
+    id: 'dense-inline-gap', category: 'Espacements et insets', name: 'Micro-gap dense inline', token: '--dc-dense-inline-gap', dark: '4 px', light: '4 px', role: 'Séparation entre fragments adjacents d’une ligne dense icon → valeur → libellé.', scope: 'Micro-géométrie nommée, pas une fondation globale de spacing.', status: 'stable',
+    sourceName: 'Ligne de statistique dense', sourceReference: 'tokens/theme.css · Design System § 7.3', properties: [{ label: 'Distance', dark: '4 px' }, { label: 'Portée', dark: 'Deux séparations adjacentes ; ne définit aucun rythme vertical' }], specimen: { kind: 'spacing' },
+  },
+  {
+    id: 'data-icon-track-dense', category: 'Règles de géométrie', name: 'Piste d’icône dense', token: '--dc-data-icon-track-size-dense', dark: '18 px', light: '18 px', role: 'Relevé compact et répété.', scope: 'Piste/taille iconographique seulement ; ne prescrit ni gap ni hauteur de ligne.', status: 'stable',
+    sourceName: 'Ligne de statistique dense', sourceReference: 'tokens/theme.css · Design System § 7.3', properties: [{ label: 'Piste', dark: '18 px' }, { label: 'Consommateurs', dark: 'dense-stat-readout, FM globale, Bonus Pano' }],
+  },
+  {
+    id: 'data-icon-track-roomy', category: 'Règles de géométrie', name: 'Piste d’icône roomy', token: '--dc-data-icon-track-size-roomy', dark: '24 px', light: '24 px', role: 'Sous-composition aérée intégrée à une ligne de contrôle plus large.', scope: 'Piste/taille iconographique seulement ; un fallback plus petit peut rester centré.', status: 'stable',
+    sourceName: 'Ligne de statistique dense', sourceReference: 'tokens/theme.css · Design System § 7.3', properties: [{ label: 'Piste', dark: '24 px' }, { label: 'Consommateur actuel', dark: 'Premier triplet Allocation' }],
+  },
+  {
+    id: 'data-value-track-capacity-4', category: 'Règles de géométrie', name: 'Capacité numérique 4', token: '--dc-data-value-track-capacity-4', dark: '30 px', light: '30 px', role: 'Nombre pur fr-FR jusqu’à 9 999 / -999 en Contenu UI 12/700 tabulaire.', scope: 'Enveloppe mesurée ; pas de signe plus, unité, décimale ou formatter différent.', status: 'stable',
+    sourceName: 'Ligne de statistique dense', sourceReference: 'tokens/theme.css · Design System § 7.1 et § 7.3', properties: [{ label: 'Enveloppe positive', dark: '9 999' }, { label: 'Enveloppe négative', dark: '-999' }, { label: 'Méthode', dark: 'ceil(max(renderedWidth(format(value), typography)))' }],
+  },
+  {
+    id: 'data-value-track-capacity-5', category: 'Règles de géométrie', name: 'Capacité numérique 5', token: '--dc-data-value-track-capacity-5', dark: '36 px', light: '36 px', role: 'Nombre pur fr-FR jusqu’à 99 999 / -9 999 en Contenu UI 12/700 tabulaire.', scope: 'Enveloppe mesurée ; pas de signe plus, unité, décimale ou formatter différent.', status: 'stable',
+    sourceName: 'Ligne de statistique dense', sourceReference: 'tokens/theme.css · Design System § 7.1 et § 7.3', properties: [{ label: 'Enveloppe positive', dark: '99 999' }, { label: 'Enveloppe négative', dark: '-9 999' }, { label: 'Méthode', dark: 'ceil(max(renderedWidth(format(value), typography)))' }],
+  },
+  {
     id: 'liquid-edge-reserve', category: 'Espacements et insets', name: 'Réserve d’arête Liquid', token: '--dc-liquid-edge-reserve', dark: '1 px', light: '1 px', role: 'Premier pixel intérieur réservé au renderer Liquid avant l’inset utile.', scope: 'Fondation Liquid commune : Structural et Overlay.', status: 'stable',
     sourceName: 'Liquid unique', sourceReference: 'tokens/theme.css · Design System § 3.A', properties: [{ label: 'Réserve', dark: '1 px' }, inherited('Inset utile', 'space-panel'), { label: 'Distance extérieure → contenu', dark: '15 px = 1 px + 14 px' }], specimen: { kind: 'border' },
   },
@@ -183,6 +203,18 @@ export const UI_FOUNDATIONS: readonly CatalogFoundation[] = [
   {
     id: 'material-border-width', category: 'Rayons et bordures', name: 'Bord matériel Frost', token: '--dc-material-border-width', dark: '1 px', light: '1 px', role: 'Une seule arête physique Frost.', scope: 'Fondation Frost neutre', status: 'stable',
     sourceName: 'Bord matériel Frost', sourceReference: 'tokens/theme.css · Design System § 3.B', properties: [{ label: 'Épaisseur', dark: '1 px' }, { label: 'Double bord', dark: 'Interdit par le contrat' }], specimen: { kind: 'border' },
+  },
+  {
+    id: 'legendary-cyan', category: 'Couleurs et pigments', name: 'Cyan légendaire', token: '--dc-legendary-cyan', dark: 'rgb(43 214 255)', light: 'rgb(43 214 255)', role: 'Première entrée d’une palette associative à trois couleurs.', scope: 'Palette commune résolue par le consommateur ; DcColoredFrost ne connaît aucun domaine métier.', status: 'stable',
+    sourceName: 'Palette associative commune', sourceReference: 'tokens/theme.css · Design System § 4', properties: [{ label: 'Entrée générique', dark: '--dc-accent-color-1' }, { label: 'Thèmes', dark: 'Même pigment résolu' }], swatch: true,
+  },
+  {
+    id: 'legendary-neutral', category: 'Couleurs et pigments', name: 'Neutre légendaire', token: '--dc-legendary-neutral', dark: 'rgb(255 255 255)', light: 'rgb(255 255 255)', role: 'Entrée neutre sémantiquement distincte du texte et du Focus.', scope: 'Palette commune résolue par le consommateur ; DcColoredFrost ne connaît aucun domaine métier.', status: 'stable',
+    sourceName: 'Palette associative commune', sourceReference: 'tokens/theme.css · Design System § 4', properties: [{ label: 'Entrée générique', dark: '--dc-accent-color-2' }, { label: 'Thèmes', dark: 'Même pigment résolu' }], swatch: true,
+  },
+  {
+    id: 'legendary-pink', category: 'Couleurs et pigments', name: 'Rose légendaire', token: '--dc-legendary-pink', dark: 'rgb(255 88 193)', light: 'rgb(255 88 193)', role: 'Troisième entrée d’une palette associative à trois couleurs.', scope: 'Palette commune résolue par le consommateur ; DcColoredFrost ne connaît aucun domaine métier.', status: 'stable',
+    sourceName: 'Palette associative commune', sourceReference: 'tokens/theme.css · Design System § 4', properties: [{ label: 'Entrée générique', dark: '--dc-accent-color-3' }, { label: 'Thèmes', dark: 'Même pigment résolu' }], swatch: true,
   },
   {
     id: 'disabled-opacity', category: 'Élévations et opacités', name: 'Opacité disabled', token: '--dc-disabled-opacity', dark: '0.50', light: '0.50', role: 'État disabled par défaut des contrôles interactifs couverts.', scope: 'Fondation d’état interactive', status: 'stable',

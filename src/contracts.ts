@@ -2,6 +2,8 @@ export type UiMaterial = 'liquid' | 'frost' | 'frost-overlay' | 'frost-colored' 
 export type UiStatus = 'stable' | 'experimental' | 'legacy' | 'compatibility'
 export type AccentProfileSource = 'icon-dominant' | 'set-dominant' | 'preset-gradient'
 export type AccentLevel = 'tinted' | 'asserted'
+/** Projection physique facultative d'un profil à plusieurs couleurs. */
+export type ColoredFrostEmissionMode = 'single' | 'spatial-palette'
 /** État sémantique générique et temporaire d'une surface Frost accentuée. */
 export type FrostSemanticState = 'danger'
 

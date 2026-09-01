@@ -239,9 +239,29 @@ surface.
 Pressed : `124 × 124 px`, alpha `36 %` sombre ou `30 %` clair. Aucun glow CSS,
 filtre d'image, translation ou seconde bordure ne s'ajoute.
 
-Le preset à trois couleurs emploie la même API et l'unique arête physique. Une
-éventuelle `emitterColor` distincte est fournie par l'hôte ; le renderer ne
-calcule jamais une palette.
+Le preset à trois couleurs emploie la même API, la même coque et l'unique arête
+physique : base neutre, influence de `--dc-accent-color-3` depuis le coin
+haut-droit et de `--dc-accent-color-1` depuis le coin bas-gauche. Les deux
+influences décroissent sur `75 %` des axes concernés ; aucun cyan n'est peint
+sur le bord haut et aucun rose sur le bord bas. Le fond emploie la même
+topologie et les coefficients Frost communs, en sombre comme en clair.
+
+La palette associative commune actuellement publiée est :
+
+- `--dc-legendary-cyan: rgb(43 214 255)` ;
+- `--dc-legendary-neutral: rgb(255 255 255)` ;
+- `--dc-legendary-pink: rgb(255 88 193)`.
+
+Ces noms décrivent des entrées de palette, pas un rôle de texte, Focus ou une
+nouvelle matière. Un consommateur peut les résoudre vers
+`--dc-accent-color-1/2/3`; `DcColoredFrost` ne connaît aucun vocabulaire
+métier. Le mode générique `spatial-palette` peut projeter les deux couleurs
+spatiales dans le renderer Liquid. Chaque source conserve exactement
+`LIQUID_MATERIAL.emitter.diffuseRadius` et `LIQUID_MATERIAL.emitter.strength`;
+ni rayon, ni force, ni normalisation locale ne sont autorisés.
+
+Une éventuelle `emitterColor` mono est également résolue par l'hôte ; le
+renderer ne calcule jamais une palette.
 
 ### Danger
 
@@ -273,7 +293,8 @@ Aucune variante combinatoire dédiée n'est créée.
 Le concept générique de gap dense `4 px` n'existe pas. Les valeurs `4 px`
 restantes appartiennent à une micro-géométrie nommée :
 
-- `--dc-dense-inline-gap` pour la relation valeur → icône → libellé ;
+- `--dc-dense-inline-gap` pour les fragments adjacents d’une ligne dense
+  icône → valeur → libellé ;
 - `--dc-dense-stat-row-gap` local à `dense-stat-readout` pour le rythme
   vertical.
 
@@ -314,6 +335,31 @@ numériques.
 Le `line-height` sert à la lecture, jamais au centrage géométrique. Les
 alignements de contrôle utilisent flex ou grid.
 
+### 7.1 Capacité d'une piste numérique répétée
+
+Une piste numérique fixe n'est légitime que lorsqu'elle aligne des valeurs
+répétées d'une même composition. Elle n'est jamais une largeur universelle de
+nombre ni une approximation au nombre de caractères.
+
+Sa capacité est mesurée pour son propre contrat :
+
+```text
+valueTrackWidth = ceil(max(renderedWidth(format(value), typography)))
+```
+
+L'ensemble des `value` est l'enveloppe admissible réellement affichée par la
+composition. La mesure emploie exactement la police, le poids, la taille, les
+variantes numériques, le formatter, la locale, les séparateurs, les unités et
+les signes du DOM. Les chiffres tabulaires stabilisent les chiffres seulement ;
+un signe, `%`, une espace insécable ou une unité garde sa largeur propre.
+
+La capacité appartient au contrat qui a défini cette enveloppe. Une autre
+composition remesure la sienne et conserve une capacité locale si son corpus,
+son formatter ou sa typographie diffèrent. Il n'existe donc aucun token
+générique `--dc-numeric-track-width`. Une évolution de l'enveloppe, du
+formatter ou de la typographie impose une nouvelle mesure avant modification
+de la piste.
+
 ### 7.2 Hiérarchie des données denses
 
 `dense-data` est une composition sémantique sans surface ni grille métier :
@@ -330,23 +376,68 @@ Le contrat ne définit ni hauteur de ligne, ni gap vertical générique. Une lig
 suit son contenu intrinsèque ; un `min-height` local exige une nécessité de
 composition explicitement documentée.
 
-<a id="73-releve-de-statistiques-dense"></a>
+<a id="73-ligne-de-statistique-dense"></a>
 
-### 7.3 Relevé de statistiques dense
+### 7.3 Ligne de statistique dense
 
-`dense-stat-readout` couvre une grille de relevés générique :
+`dense-stat-line` est la micro-composition stable d’un relevé :
+
+```text
+icône → valeur → libellé
+```
+
+Son DOM suit exactement cet ordre. Il ne possède ni surface, ni grille de
+panneau, ni rythme vertical, ni état métier, ni formatter. Ses axes sont
+strictement bornés :
+
+- `data-dense-stat-line-icon-track="dense"` : piste `18 px` ;
+- `data-dense-stat-line-icon-track="roomy"` : piste `24 px` ;
+- `data-dense-stat-line-value-capacity="capacity-4"` : `30 px` ;
+- `data-dense-stat-line-value-capacity="capacity-5"` : `36 px`.
+
+Les pistes numériques décrivent uniquement un nombre pur formaté en `fr-FR`,
+sans `+`, unité ni décimale :
+
+| Capacité | Positif garanti | Négatif garanti | Piste |
+| --- | --- | --- | --- |
+| `capacity-4` | `9 999` | `-999` | `30 px` |
+| `capacity-5` | `99 999` | `-9 999` | `36 px` |
+
+Le chiffre de `capacity-N` décrit le nombre de chiffres positifs de
+l’enveloppe. Les séparateurs générés par le formatter sont mesurés, sans être
+comptés comme des chiffres. Toute nouvelle convention de signe, unité,
+décimale, formatter ou enveloppe impose une nouvelle mesure selon § 7.1.
+
+Dans le harness canonique WebView/Roboto réellement chargé, les maxima sont
+`9 999` = `29,030273 px` (ceil `30`) et `99 999` = `35,915039 px` (ceil
+`36`). Le séparateur étroit insécable est U+202F ; le signe négatif courant est
+U+002D. Ces fractions ne sont pas un contrat multiplateforme : les entiers
+supérieurs le sont.
+
+Les deux séparations de la ligne consomment `--dc-dense-inline-gap = 4 px`.
+Il reste une micro-géométrie nommée, pas une échelle globale. Les rôles de
+typo/pigment sont ceux de `dense-data` : valeur primaire tabulaire, libellé
+secondaire résiduel. Les icônes, le fallback éventuel et les états métier sont
+fournis par le consommateur.
+
+<a id="74-releve-de-statistiques-dense"></a>
+
+### 7.4 Relevé de statistiques dense
+
+`dense-stat-readout` est le wrapper de grille qui assemble des
+`dense-stat-line` et conserve ses propres états :
 
 - `N` pistes égales : `repeat(N, minmax(0, 1fr))` ;
 - gap entre colonnes : `--dc-space-content` = `8 px` ;
-- ligne intrinsèque déterminée par une icône `18 × 18 px` ;
+- ligne intrinsèque déterminée par l’icône dense `18 × 18 px` ;
 - gap vertical local : `--dc-dense-stat-row-gap` = `4 px` ;
 - micro-gap inline : `--dc-dense-inline-gap` = `4 px` ;
-- piste numérique : `--dc-dense-stat-value-track-width` = `36 px` ;
+- micro-ligne : dense / `capacity-5` = `18 / 36 px` ;
 - libellé résiduel mono-ligne avec ellipsis autorisée.
 
-La piste de `36 px` vient de l'enveloppe Roboto 12/700 tabulaire : `99 999`
-mesure `35.921875 px` et `-9 999` mesure `33.75 px`, puis la géométrie est
-arrondie à l'entier supérieur. Ce n'est pas une taille numérique globale.
+`capacity-5` applique la règle § 7.1 à l’enveloppe partagée `99 999` / `-9 999`
+en Roboto 12/700 tabulaire, puis arrondit la mesure à l’entier supérieur.
+Ce n’est pas une taille numérique globale.
 
 Un seul état est résolu avec la priorité
 `Negative > Buff > Capped > Normal` :

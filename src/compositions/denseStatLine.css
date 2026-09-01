@@ -1,0 +1,60 @@
+/* Ligne de relevé stable. Le DOM contractuel est strictement :
+   icône → valeur → libellé. Cette micro-composition ne possède ni panneau,
+   ni rythme vertical, ni état métier, ni formatter. */
+.dc-dense-stat-line[data-dense-stat-line-icon-track='dense'] {
+  --dc-dense-stat-line-icon-track-size: var(--dc-data-icon-track-size-dense);
+}
+
+.dc-dense-stat-line[data-dense-stat-line-icon-track='roomy'] {
+  --dc-dense-stat-line-icon-track-size: var(--dc-data-icon-track-size-roomy);
+}
+
+.dc-dense-stat-line[data-dense-stat-line-value-capacity='capacity-4'] {
+  --dc-dense-stat-line-value-track-size: var(--dc-data-value-track-capacity-4);
+}
+
+.dc-dense-stat-line[data-dense-stat-line-value-capacity='capacity-5'] {
+  --dc-dense-stat-line-value-track-size: var(--dc-data-value-track-capacity-5);
+}
+
+.dc-dense-stat-line[data-dense-stat-line-icon-track][data-dense-stat-line-value-capacity] {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: var(--dc-dense-stat-line-icon-track-size) var(--dc-dense-stat-line-value-track-size) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--dc-dense-inline-gap);
+}
+
+.dc-dense-stat-line__icon {
+  width: var(--dc-dense-stat-line-icon-track-size);
+  height: var(--dc-dense-stat-line-icon-track-size);
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+
+.dc-dense-stat-line__icon > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.dc-dense-stat-line__icon > .q-icon,
+.dc-dense-stat-line__icon > .material-icons {
+  font-size: var(--dc-dense-stat-line-icon-track-size);
+  line-height: 1;
+}
+
+.dc-dense-stat-line__value {
+  min-width: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.dc-dense-stat-line__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
