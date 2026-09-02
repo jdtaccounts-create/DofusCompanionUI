@@ -40,8 +40,8 @@ export const UI_CATALOG = [
   },
   {
     id: 'frost-action', role: 'Action standard', material: 'frost', status: 'stable',
-    variants: ['icon', 'icon-dense', 'icon-destructive', 'text-neutral', 'text-compact-colored-danger'], allowedProps: ['type', 'tone', 'variant', 'density', 'material', 'semanticState'], tokenRefs: ['--dc-radius-action', '--dc-radius-compact', '--dc-control-compact-height', '--dc-gray-024-243', '--dc-frost-colored-base', '--dc-frost-action-pressed-bg', '--dc-gray-040-235', '--dc-gray-255-000', '--dc-frost-action-shadow', '--dc-action-icon-size', '--dc-type-label', '--dc-type-content', '--dc-action-text-icon-size', '--dc-action-text-padding-inline', '--dc-action-text-gap', '--dc-gray-245-005', '--dc-danger', '--dc-disabled-opacity'],
-    foundationRefs: ['frost-base', 'frost-rim', 'radius-action', 'radius-compact', 'control-compact-height', 'material-border-width', 'focus', 'frost-selected-base', 'disabled-opacity', 'type-label-ui', 'type-content-ui', 'numeric-tabular', 'text-primary', 'danger', 'integer-geometry'],
+    variants: ['icon', 'icon-dense', 'icon-destructive', 'text-neutral', 'text-compact-colored-danger'], allowedProps: ['type', 'tone', 'variant', 'density', 'material', 'semanticState'], tokenRefs: ['--dc-radius-action', '--dc-radius-compact', '--dc-control-compact-height', '--dc-gray-024-243', '--dc-frost-colored-base', '--dc-frost-action-pressed-bg', '--dc-gray-040-235', '--dc-gray-255-000', '--dc-frost-action-shadow', '--dc-action-icon-size', '--dc-type-label', '--dc-type-content', '--dc-action-text-icon-size', '--dc-action-text-padding-inline', '--dc-action-text-gap', '--dc-gray-245-005', '--dc-danger', '--dc-deemphasized-opacity'],
+    foundationRefs: ['frost-base', 'frost-rim', 'radius-action', 'radius-compact', 'control-compact-height', 'material-border-width', 'focus', 'frost-selected-base', 'deemphasized-opacity', 'type-label-ui', 'type-content-ui', 'numeric-tabular', 'text-primary', 'danger', 'integer-geometry'],
     states: ['idle', 'hover', 'focus-visible', 'pressed', 'disabled'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#34-frost-action',
     forbiddenCustomizations: ['hauteur hors contrat', 'rayon local', 'taille de glyph locale', 'foreground destructif local', 'lueur cursor locale', 'recette hover visuelle locale'],
   },
@@ -75,8 +75,8 @@ export const UI_CATALOG = [
   },
   {
     id: 'frost-compact-control', role: 'Contrôle compact', material: 'frost', status: 'stable',
-    variants: ['icon', 'tag'], allowedProps: ['type', 'depth'], tokenRefs: ['--dc-control-compact-height', '--dc-radius-compact', '--dc-gray-024-243', '--dc-gray-030-240', '--dc-gray-050-230', '--dc-gray-040-235', '--dc-type-content', '--dc-disabled-opacity'],
-    foundationRefs: ['frost-base', 'frost-stacked-base', 'frost-selected-base', 'frost-rim', 'control-compact-height', 'radius-compact', 'material-border-width', 'type-content-ui', 'disabled-opacity'],
+    variants: ['icon', 'tag'], allowedProps: ['type', 'depth'], tokenRefs: ['--dc-control-compact-height', '--dc-radius-compact', '--dc-gray-024-243', '--dc-gray-030-240', '--dc-gray-050-230', '--dc-gray-040-235', '--dc-type-content', '--dc-deemphasized-opacity'],
+    foundationRefs: ['frost-base', 'frost-stacked-base', 'frost-selected-base', 'frost-rim', 'control-compact-height', 'radius-compact', 'material-border-width', 'type-content-ui', 'deemphasized-opacity'],
     states: ['idle', 'selected', 'hover', 'disabled'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#36-controles-compacts',
     forbiddenCustomizations: ['hauteur non canonique', 'matériau local'],
   },
@@ -109,8 +109,8 @@ export const UI_CATALOG = [
   },
   {
     id: 'dense-stat-readout', role: 'Relevé de statistiques dense', material: 'composition', status: 'stable',
-    variants: ['equal-columns'], allowedProps: ['class', 'data-dense-stat-state'], tokenRefs: ['--dc-dense-inline-gap', '--dc-data-icon-track-size-dense', '--dc-data-value-track-capacity-5', '--dc-space-content', '--dc-type-content', '--dc-gray-245-005', '--dc-gray-165-045', '--dc-data-state-negative', '--dc-data-state-capped', '--dc-data-state-buff'],
-    foundationRefs: ['type-content-ui', 'text-primary', 'text-muted', 'numeric-tabular', 'dense-inline-gap', 'data-icon-track-dense', 'data-value-track-capacity-5', 'space-content', 'data-state-negative', 'data-state-capped', 'data-state-buff', 'integer-geometry'],
+    variants: ['equal-columns'], allowedProps: ['class', 'data-dense-stat-state'], tokenRefs: ['--dc-dense-inline-gap', '--dc-dense-stat-row-gap', '--dc-data-icon-track-size-dense', '--dc-data-value-track-capacity-5', '--dc-space-content', '--dc-type-content', '--dc-gray-245-005', '--dc-gray-165-045', '--dc-data-state-negative', '--dc-data-state-capped', '--dc-data-state-buff'],
+    foundationRefs: ['type-content-ui', 'text-primary', 'text-muted', 'numeric-tabular', 'dense-inline-gap', 'dense-stat-row-gap', 'data-icon-track-dense', 'data-value-track-capacity-5', 'space-content', 'data-state-negative', 'data-state-capped', 'data-state-buff', 'integer-geometry'],
     states: ['normal', 'capped', 'buff', 'negative'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#74-releve-de-statistiques-dense',
     forbiddenCustomizations: ['largeur fixe de colonne', 'piste numérique en ch', 'états chromatiques simultanés', 'glow ou shadow colorée', 'assimilation de Negative à Danger', 'promotion implicite des icônes ou tooltips riches'],
   },
@@ -137,8 +137,8 @@ export const UI_CATALOG = [
   },
   {
     id: 'menu-action', role: 'Ligne d’action ponctuelle de menu', material: 'frost', status: 'stable',
-    variants: ['compact', 'compact-destructive'], allowedProps: ['label', 'icon', 'destructive', 'disabled', 'type'], tokenRefs: ['--dc-gray-024-243', '--dc-gray-050-230', '--dc-gray-040-235', '--dc-gray-255-000', '--dc-danger', '--dc-disabled-opacity', '--dc-radius-action', '--dc-menu-action-padding-inline', '--dc-menu-action-transition-duration', '--dc-menu-action-transition-easing', '--dc-space-content', '--dc-action-icon-size', '--dc-type-content'],
-    foundationRefs: ['frost-base', 'frost-selected-base', 'frost-rim', 'focus', 'danger', 'disabled-opacity', 'radius-action', 'material-border-width', 'space-content', 'type-content-ui', 'integer-geometry'],
+    variants: ['compact', 'compact-destructive'], allowedProps: ['label', 'icon', 'destructive', 'disabled', 'type'], tokenRefs: ['--dc-gray-024-243', '--dc-gray-050-230', '--dc-gray-040-235', '--dc-gray-255-000', '--dc-danger', '--dc-deemphasized-opacity', '--dc-radius-action', '--dc-menu-action-padding-inline', '--dc-menu-action-transition-duration', '--dc-menu-action-transition-easing', '--dc-space-content', '--dc-action-icon-size', '--dc-type-content'],
+    foundationRefs: ['frost-base', 'frost-selected-base', 'frost-rim', 'focus', 'danger', 'deemphasized-opacity', 'radius-action', 'material-border-width', 'space-content', 'type-content-ui', 'integer-geometry'],
     states: ['idle', 'hover', 'focus-visible', 'pressed', 'disabled', 'destructive'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#35-templates-de-composition',
     forbiddenCustomizations: ['variante descriptive', 'sous-texte', 'ombre locale', 'ripple', 'cursor light', 'foreground destructif local'],
   },

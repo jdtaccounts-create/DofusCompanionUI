@@ -94,6 +94,9 @@
   /* Micro-géométrie inline partagée par les compositions denses couvertes.
      Ce token n'appartient pas à l'échelle globale de spacing. */
   --dc-dense-inline-gap: 4px;
+  /* Micro-géométrie verticale entre lignes denses répétées ; distincte du
+     gap inline entre fragments d'une même ligne. */
+  --dc-dense-stat-row-gap: 4px;
   /* Capacités de nombres purs, mesurées avec fr-FR, Roboto 12/700 et
      tabular-nums. Le chiffre décrit l'enveloppe positive en chiffres : les
      séparateurs du formatter participent à la mesure sans en changer le nom. */
@@ -103,7 +106,7 @@
      un preset de gap, de hauteur ou de padding. */
   --dc-data-icon-track-size-dense: 18px;
   --dc-data-icon-track-size-roomy: 24px;
-  --dc-disabled-opacity: .50;
+  --dc-deemphasized-opacity: .50;
   --dc-radius-liquid: 18px;
   --dc-radius-action: 14px;
   --dc-radius-compact: 10px;
@@ -162,7 +165,6 @@
     0 0 20px rgb(255 111 192 / 28%),
     0 0 36px rgb(118 190 255 / 12%);
   --dc-frost-action-shadow: 0 3px 8px rgb(0 0 0 / 8%);
-  --dc-disabled-opacity: .50;
   --dc-catalog-backdrop: rgb(8 9 11);
 }
 
@@ -194,6 +196,5 @@
     0 0 18px rgb(238 74 166 / 25%),
     0 0 34px rgb(103 177 255 / 10%);
   --dc-frost-action-shadow: 0 3px 8px rgb(0 0 0 / 6%);
-  --dc-disabled-opacity: .50;
   --dc-catalog-backdrop: rgb(244 245 248);
 }

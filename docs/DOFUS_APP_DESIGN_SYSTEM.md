@@ -294,8 +294,8 @@ restantes appartiennent à une micro-géométrie nommée :
 
 - `--dc-dense-inline-gap` pour les fragments adjacents d’une ligne dense
   icône → valeur → libellé ;
-- `--dc-dense-stat-row-gap` local à `dense-stat-readout` pour le rythme
-  vertical.
+- `--dc-dense-stat-row-gap` entre deux `dense-stat-line` répétées pour le
+  rythme vertical.
 
 Même valeur numérique, rôles distincts. Elles ne rejoignent pas l'échelle
 globale.
@@ -307,8 +307,12 @@ globale.
 - Une primitive ne dessine jamais simultanément border, outline et ring pour
   le même focus.
 - Hover, pressed, selected et disabled sont des états distincts.
-- `--dc-disabled-opacity` = `0.50` est la valeur commune des contrôles qui
-  déclarent disabled.
+- `--dc-deemphasized-opacity` = `0.50` est une fondation physique
+  d’atténuation visuelle uniforme d’un élément entier. Disabled est l’un de
+  ses consommateurs ; la fondation ne porte pas à elle seule la sémantique
+  disabled, unavailable ou hidden.
+- `text-muted` reste un pigment de texte secondaire distinct : il ne modifie
+  pas l’alpha de l’élément entier.
 - Une couleur de donnée n'implique ni action destructive, ni Danger.
 - Le package conserve le comportement natif utile : clavier, saisie, rôles
   ARIA et activation.
@@ -429,7 +433,7 @@ fournis par le consommateur.
 - `N` pistes égales : `repeat(N, minmax(0, 1fr))` ;
 - gap entre colonnes : `--dc-space-content` = `8 px` ;
 - ligne intrinsèque déterminée par l’icône dense `18 × 18 px` ;
-- gap vertical local : `--dc-dense-stat-row-gap` = `4 px` ;
+- gap vertical entre lignes répétées : `--dc-dense-stat-row-gap` = `4 px` ;
 - micro-gap inline : `--dc-dense-inline-gap` = `4 px` ;
 - micro-ligne : dense / `capacity-5` = `18 / 36 px` ;
 - libellé résiduel mono-ligne avec ellipsis autorisée.

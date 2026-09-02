@@ -18,7 +18,7 @@ export interface CatalogFoundationProperty {
 }
 
 export interface CatalogFoundationSpecimen {
-  kind: 'typography' | 'spacing' | 'radius' | 'border' | 'disabled'
+  kind: 'typography' | 'spacing' | 'radius' | 'border' | 'opacity'
   text?: string
   fontSize?: string
   fontWeight?: string
@@ -161,6 +161,10 @@ export const UI_FOUNDATIONS: readonly CatalogFoundation[] = [
     sourceName: 'Ligne de statistique dense', sourceReference: 'tokens/theme.css · Design System § 7.3', properties: [{ label: 'Distance', dark: '4 px' }, { label: 'Portée', dark: 'Deux séparations adjacentes ; ne définit aucun rythme vertical' }], specimen: { kind: 'spacing' },
   },
   {
+    id: 'dense-stat-row-gap', category: 'Espacements et insets', name: 'Micro-gap dense vertical', token: '--dc-dense-stat-row-gap', dark: '4 px', light: '4 px', role: 'Distance verticale entre deux dense-stat-line répétées dans une composition dense.', scope: 'Micro-géométrie nommée, distincte du micro-gap inline et pas une fondation globale de spacing.', status: 'stable',
+    sourceName: 'Relevé de statistiques dense', sourceReference: 'tokens/theme.css · Design System § 7.4', properties: [{ label: 'Distance', dark: '4 px' }, { label: 'Portée', dark: 'Entre lignes répétées ; ne définit aucune séparation entre fragments d’une ligne' }], specimen: { kind: 'spacing' },
+  },
+  {
     id: 'data-icon-track-dense', category: 'Règles de géométrie', name: 'Piste d’icône dense', token: '--dc-data-icon-track-size-dense', dark: '18 px', light: '18 px', role: 'Relevé compact et répété.', scope: 'Piste/taille iconographique seulement ; ne prescrit ni gap ni hauteur de ligne.', status: 'stable',
     sourceName: 'Ligne de statistique dense', sourceReference: 'tokens/theme.css · Design System § 7.3', properties: [{ label: 'Piste', dark: '18 px' }, { label: 'Consommateurs', dark: 'dense-stat-readout, FM globale, Bonus Pano' }],
   },
@@ -217,8 +221,8 @@ export const UI_FOUNDATIONS: readonly CatalogFoundation[] = [
     sourceName: 'Palette associative commune', sourceReference: 'tokens/theme.css · Design System § 4', properties: [{ label: 'Entrée générique', dark: '--dc-accent-color-3' }, { label: 'Thèmes', dark: 'Même pigment résolu' }], swatch: true,
   },
   {
-    id: 'disabled-opacity', category: 'Élévations et opacités', name: 'Opacité disabled', token: '--dc-disabled-opacity', dark: '0.50', light: '0.50', role: 'État disabled par défaut des contrôles interactifs couverts.', scope: 'Fondation d’état interactive', status: 'stable',
-    sourceName: 'État disabled', sourceReference: 'tokens/theme.css · Design System § 3.B', properties: [{ label: 'Opacité', dark: '0.50' }, { label: 'Interaction', dark: 'Non applicable : le contrôle est inerte' }], specimen: { kind: 'disabled' },
+    id: 'deemphasized-opacity', category: 'Élévations et opacités', name: 'Opacité d’atténuation', token: '--dc-deemphasized-opacity', dark: '0.50', light: '0.50', role: 'Atténuation visuelle uniforme d’un élément qui conserve sa représentation tout en cédant la priorité perceptuelle.', scope: 'Fondation physique générique ; elle ne porte à elle seule aucune sémantique d’état.', status: 'stable',
+    sourceName: 'Atténuation visuelle commune', sourceReference: 'tokens/theme.css · Design System § 6', properties: [{ label: 'Opacité', dark: '0.50' }, { label: 'Consommateur actuel', dark: 'Disabled peut la consommer sans définir toute atténuation comme disabled' }], specimen: { kind: 'opacity' },
   },
   {
     id: 'integer-geometry', category: 'Règles de géométrie', name: 'Géométrie finale entière', definition: 'invariant de grille de pixels', dark: 'Coordonnées entières', light: 'Coordonnées entières', role: 'Évite les contours Frost/Liquid visuellement doublés.', scope: 'Règle générique obligatoire', status: 'stable',

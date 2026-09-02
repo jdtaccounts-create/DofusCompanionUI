@@ -59,10 +59,15 @@ test('action typography and destructive foreground come from common tokens', () 
   assert.match(material, /color: var\(--dc-danger\)/)
 })
 
-test('disabled actions consume the one common opacity', () => {
+test('disabled actions consume generic deemphasis without changing their interactions', () => {
   const material = readRepositoryFile('src/materials/frost.css')
   const tokens = readRepositoryFile('src/tokens/theme.css')
-  assert.match(tokens, /--dc-disabled-opacity: \.50/)
-  assert.match(material, /opacity: var\(--dc-disabled-opacity\) !important/)
-  assert.match(material, /\.dc-frost-compact-button:not\(\.frost-control\):disabled \{\s+opacity: var\(--dc-disabled-opacity\)/)
+  const removedLegacyToken = '--dc-' + 'disabled' + '-opacity'
+  assert.equal((tokens.match(/--dc-deemphasized-opacity:\s*\.50/g) ?? []).length, 1)
+  assert.ok(!tokens.includes(removedLegacyToken))
+  assert.doesNotMatch(tokens, /\.dc-theme-dark\s*\{[\s\S]*?--dc-deemphasized-opacity/)
+  assert.doesNotMatch(tokens, /\.dc-theme-light\s*\{[\s\S]*?--dc-deemphasized-opacity/)
+  assert.match(material, /opacity: var\(--dc-deemphasized-opacity\) !important/)
+  assert.match(material, /\.dc-frost-compact-button:not\(\.frost-control\):disabled \{\s+opacity: var\(--dc-deemphasized-opacity\)/)
+  assert.match(material, /\.dc-menu-action:disabled \{[\s\S]*?cursor: not-allowed;[\s\S]*?pointer-events: none;/)
 })

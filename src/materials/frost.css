@@ -81,8 +81,8 @@
 .dc-frost-action:not(.frost-action):disabled,
 .dc-frost-action:not(.frost-action).q-btn--disabled {
   /* Annule explicitement le défaut Quasar (.7) : disabled est un contrat
-     commun, et non un effet implicite de l'hôte. */
-  opacity: var(--dc-disabled-opacity) !important;
+     commun qui consomme la fondation physique d'atténuation. */
+  opacity: var(--dc-deemphasized-opacity) !important;
   cursor: not-allowed;
 }
 
@@ -251,8 +251,8 @@
 
 .dc-menu-action:disabled {
   /* Annule explicitement la règle globale Quasar `.disabled, [disabled]`
-     (0.6 !important) : le contrat commun disabled est 0.50. */
-  opacity: var(--dc-disabled-opacity) !important;
+     (0.6 !important) : disabled consomme l'atténuation commune .50. */
+  opacity: var(--dc-deemphasized-opacity) !important;
   cursor: not-allowed;
   pointer-events: none;
 }
@@ -555,7 +555,7 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
 }
 
 .dc-frost-compact-button:not(.frost-control):disabled {
-  opacity: var(--dc-disabled-opacity);
+  opacity: var(--dc-deemphasized-opacity);
   cursor: not-allowed;
 }
 

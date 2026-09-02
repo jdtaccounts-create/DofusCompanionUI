@@ -102,7 +102,7 @@ dans un dépôt consommateur.
 
 - `--dc-dense-inline-gap: 4px` relie les fragments adjacents icon → valeur → libellé ;
 - `--dc-dense-stat-row-gap: 4px` gouverne seulement le rythme vertical de
-  `dense-stat-readout` ;
+  `dense-stat-line` répétées dans une composition dense ;
 - `--dc-data-value-track-capacity-4: 30px` et
   `--dc-data-value-track-capacity-5: 36px` sont des enveloppes mesurées de
   nombres purs, jamais des largeurs universelles ;
