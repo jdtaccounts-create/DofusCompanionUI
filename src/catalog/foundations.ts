@@ -221,6 +221,10 @@ export const UI_FOUNDATIONS: readonly CatalogFoundation[] = [
     sourceName: 'Palette associative commune', sourceReference: 'tokens/theme.css · Design System § 4', properties: [{ label: 'Entrée générique', dark: '--dc-accent-color-3' }, { label: 'Thèmes', dark: 'Même pigment résolu' }], swatch: true,
   },
   {
+    id: 'deemphasized-grayscale', category: 'Élévations et opacités', name: 'Intensité de désaturation', token: '--dc-deemphasized-grayscale', dark: '0.8', light: '0.8', role: 'Intensité physique générique à passer à filter: grayscale(...) sur un élément choisi par la composition.', scope: 'Fondation physique générique ; elle ne définit ni état métier, ni disabled, ni cible, ni primitive consommatrice.', status: 'stable',
+    sourceName: 'Atténuation visuelle commune', sourceReference: 'tokens/theme.css · Design System § 6', properties: [{ label: 'Intensité grayscale', dark: '0.8' }, { label: 'Consommation', dark: 'La composition choisit explicitement l’élément à désaturer ; aucune primitive ne change automatiquement.' }],
+  },
+  {
     id: 'deemphasized-opacity', category: 'Élévations et opacités', name: 'Opacité d’atténuation', token: '--dc-deemphasized-opacity', dark: '0.50', light: '0.50', role: 'Atténuation visuelle uniforme d’un élément qui conserve sa représentation tout en cédant la priorité perceptuelle.', scope: 'Fondation physique générique ; elle ne porte à elle seule aucune sémantique d’état.', status: 'stable',
     sourceName: 'Atténuation visuelle commune', sourceReference: 'tokens/theme.css · Design System § 6', properties: [{ label: 'Opacité', dark: '0.50' }, { label: 'Consommateur actuel', dark: 'Disabled peut la consommer sans définir toute atténuation comme disabled' }], specimen: { kind: 'opacity' },
   },

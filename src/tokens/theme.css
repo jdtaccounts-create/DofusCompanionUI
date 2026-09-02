@@ -106,6 +106,9 @@
      un preset de gap, de hauteur ou de padding. */
   --dc-data-icon-track-size-dense: 18px;
   --dc-data-icon-track-size-roomy: 24px;
+  /* Intensité physique générique de désaturation. La composition qui la
+     consomme choisit seule sa cible et sa sémantique. */
+  --dc-deemphasized-grayscale: 0.8;
   --dc-deemphasized-opacity: .50;
   --dc-radius-liquid: 18px;
   --dc-radius-action: 14px;

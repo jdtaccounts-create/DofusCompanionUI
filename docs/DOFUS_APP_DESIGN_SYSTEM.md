@@ -311,6 +311,10 @@ globale.
   d’atténuation visuelle uniforme d’un élément entier. Disabled est l’un de
   ses consommateurs ; la fondation ne porte pas à elle seule la sémantique
   disabled, unavailable ou hidden.
+- `--dc-deemphasized-grayscale` = `0.8` est une fondation physique générique
+  d’intensité à passer explicitement à `filter: grayscale(...)`. Elle ne choisit
+  ni l’élément ciblé, ni un état métier, ni Disabled, et ne modifie aucune
+  primitive automatiquement.
 - `text-muted` reste un pigment de texte secondaire distinct : il ne modifie
   pas l’alpha de l’élément entier.
 - Une couleur de donnée n'implique ni action destructive, ni Danger.
