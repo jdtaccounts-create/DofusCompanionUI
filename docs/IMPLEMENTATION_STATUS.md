@@ -23,6 +23,8 @@ Exports actuels :
 - `./styles.css` → `dist/styles.css` ;
 - `./quasar` → `dist/quasar/index.js` + déclarations ;
 - `./catalog` → `dist/catalog/index.js` + déclarations.
+- `./experimental` → `dist/experimental/index.js` + déclarations ; surface
+  explicitement expérimentale, hors registre stable.
 
 Le dépôt est désormais autonome techniquement, tout en restant privé et non
 publié.
@@ -115,7 +117,8 @@ Le dépôt contient maintenant :
 - un build Vite de bibliothèque ESM, CSS et déclarations ;
 - un lifecycle `prepare` qui réutilise le build complet pour les installations
   Git ;
-- cinq exports distribuables ;
+- six exports distribuables, dont un sous-chemin expérimental explicitement
+  exclu du registre stable ;
 - une suite de 61 tests génériques ;
 - un validateur design system normal/strict sans baseline ni fingerprint ;
 - un validateur de frontières du package ;

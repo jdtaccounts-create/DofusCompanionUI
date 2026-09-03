@@ -16,6 +16,7 @@ export default defineConfig({
         'liquid/index': resolve(sourceRoot, 'liquid/index.ts'),
         'quasar/index': resolve(sourceRoot, 'quasar/index.ts'),
         'catalog/index': resolve(sourceRoot, 'catalog/index.ts'),
+        'experimental/index': resolve(sourceRoot, 'experimental/index.ts'),
         'styles-entry': resolve(sourceRoot, 'styles-entry.ts'),
       },
       formats: ['es'],

@@ -1,0 +1,6 @@
+/* Explicitly EXPERIMENTAL. This is an autonomous invisible-scroll viewport;
+   it neither imports nor overrides DcScrollArea's stable rail contract. */
+.dc-experimental-edge-blur-scroll-area { box-sizing: border-box; min-width: 0; min-height: 0; overflow-x: hidden; overflow-y: auto; scrollbar-width: none; }
+.dc-experimental-edge-blur-scroll-area::-webkit-scrollbar { display: none; }
+.dc-experimental-edge-blur-scroll-area:focus-visible { outline: var(--dc-material-border-width) solid var(--dc-focus); outline-offset: calc(var(--dc-material-border-width) * -1); }
+.dc-experimental-edge-blur-scroll-area [data-dc-experimental-edge-blur-fragment] { filter: blur(var(--dc-experimental-edge-blur-radius, 0px)); }

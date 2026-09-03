@@ -20,6 +20,7 @@ import DcColoredFrost from "../primitives/DcColoredFrost.vue";
 import DcMenuAction from "../primitives/DcMenuAction.vue";
 import DcTooltip from "../primitives/DcTooltip.vue";
 import DcSegmentedChoice from "../primitives/DcSegmentedChoice.vue";
+import EdgeBlurScrollLab from "./EdgeBlurScrollLab.vue";
 
 const themes = [
   { id: "dark", label: "Mode sombre" },
@@ -203,6 +204,7 @@ function returnToComponent() {
         ><a href="#catalog-dark-actions">Actions</a
         ><a href="#catalog-dark-controls">Champs et contrôles</a
         ><a href="#catalog-dark-scroll">Scroll</a
+        ><a href="#catalog-dark-scroll-edge-lab">Scroll sans rail · labo</a
         ><a href="#catalog-dark-dense-data">Hiérarchie dense</a
         ><a href="#catalog-dark-tooltips">Tooltips</a
         ><a href="#catalog-dark-templates">Menus et templates</a
@@ -799,6 +801,9 @@ function returnToComponent() {
             </div>
             <template #states><p>Tabuler dans le viewport, utiliser molette/flèches puis glisser le pouce. Le rail est absent sans overflow.</p></template
           ></CatalogComponentCard
+          ><section :id="`catalog-${theme.id}-scroll-edge-lab`" class="catalog-section catalog-edge-blur-scroll-section">
+            <EdgeBlurScrollLab />
+          </section>
           ><CatalogComponentCard
             :id="`component-segmented-choice-${theme.id}`"
             component-id="segmented-choice"

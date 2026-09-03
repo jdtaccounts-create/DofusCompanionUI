@@ -79,6 +79,8 @@ Exports déclarés actuellement :
 - `@dofus-companion/ui/styles.css`
 - `@dofus-companion/ui/quasar`
 - `@dofus-companion/ui/catalog`
+- `@dofus-companion/ui/experimental` — surface d'essai explicitement hors
+  registre stable ; elle ne constitue pas un contrat produit.
 
 Ces exports ciblent exclusivement le build distribué. Le package n'étant pas
 publié, la consommation depuis un registre reste volontairement hors périmètre.

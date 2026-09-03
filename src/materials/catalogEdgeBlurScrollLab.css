@@ -1,0 +1,90 @@
+/*
+ * CATALOGUE UNIQUEMENT — laboratoire explicitement non STABLE. Cette feuille
+ * ne cible aucune primitive publique et ne modifie pas DcScrollArea. V1 garde
+ * volontairement le viewport blur initial ; V2 ne porte son blur que dans le
+ * wrapper intérieur des cartes afin que la coque Frost reste nette.
+ */
+.catalog-edge-blur-scroll-lab { display: grid; gap: var(--dc-space-content); }
+.catalog-edge-blur-scroll-section { grid-column: 1 / -1; }
+.catalog-edge-blur-scroll-lab__heading { display: grid; gap: 4px; }
+
+.catalog-edge-blur-scroll-lab__heading h4,
+.catalog-edge-blur-scroll-lab__heading p,
+.catalog-edge-blur-scroll-lab__state { margin: 0; }
+
+.catalog-edge-blur-scroll-lab__heading h4,
+.catalog-edge-blur-scroll-lab__case > strong,
+.catalog-edge-blur-scroll-lab__variant > strong,
+.catalog-edge-blur-scroll-lab__state > strong { color: var(--dc-text); font: var(--dc-type-content); }
+
+.catalog-edge-blur-scroll-lab__heading p,
+.catalog-edge-blur-scroll-lab__state { color: var(--dc-text-muted); font: var(--dc-type-content); line-height: 1.5; }
+
+.catalog-edge-blur-scroll-lab__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--dc-space-content); }
+.catalog-edge-blur-scroll-lab__case { display: grid; min-width: 0; gap: var(--dc-space-content); }
+.catalog-edge-blur-scroll-lab__case--comparison { grid-column: 1 / -1; }
+.catalog-edge-blur-scroll-lab__variants { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--dc-space-content); }
+.catalog-edge-blur-scroll-lab__variant { display: grid; min-width: 0; gap: var(--dc-space-content); }
+
+.catalog-edge-blur-scroll-lab__frame,
+.catalog-edge-blur-scroll-lab__stable { box-sizing: border-box; height: 248px; min-height: 0; overflow: hidden; }
+.catalog-edge-blur-scroll-lab__frame { position: relative; padding: 0; }
+
+.catalog-edge-blur-scroll-lab__viewport { box-sizing: border-box; width: 100%; height: 100%; overflow-x: hidden; overflow-y: auto; padding: var(--dc-space-content); scrollbar-width: none; }
+.catalog-edge-blur-scroll-lab__viewport::-webkit-scrollbar { display: none; }
+.catalog-edge-blur-scroll-lab__viewport:focus-visible { outline: var(--dc-material-border-width) solid var(--dc-focus); outline-offset: calc(var(--dc-material-border-width) * -1); }
+
+.catalog-edge-blur-scroll-lab__stack { display: grid; gap: var(--dc-space-content); }
+.catalog-edge-blur-scroll-lab__stack--short { min-height: 100%; }
+.catalog-edge-blur-scroll-lab__card { display: grid; align-content: start; min-width: 0; padding: var(--dc-space-content); gap: 4px; }
+.catalog-edge-blur-scroll-lab__card > strong,
+.catalog-edge-blur-scroll-lab__v2-card-inner > strong,
+.catalog-edge-blur-scroll-lab__v3-card-content > strong,
+.catalog-edge-blur-scroll-lab__v4-card-inner > strong { color: var(--dc-text); font: var(--dc-type-content); }
+.catalog-edge-blur-scroll-lab__card > span:not(.catalog-edge-blur-scroll-lab__card-icon),
+.catalog-edge-blur-scroll-lab__v2-card-inner > span:not(.catalog-edge-blur-scroll-lab__card-icon):not(.catalog-edge-blur-scroll-lab__v2-card-edge),
+.catalog-edge-blur-scroll-lab__v3-card-content > span:not(.catalog-edge-blur-scroll-lab__card-icon),
+.catalog-edge-blur-scroll-lab__v4-card-inner > span { color: var(--dc-text-muted); font: var(--dc-type-content); line-height: 1.5; }
+.catalog-edge-blur-scroll-lab__card-icon { color: var(--dc-text-muted); font: var(--dc-type-content); line-height: 1; }
+.catalog-edge-blur-scroll-lab__fragment-row { display: inline-flex; align-items: center; min-width: 0; gap: var(--dc-dense-inline-gap); color: var(--dc-text-muted); font: var(--dc-type-content); line-height: 1.5; }
+.catalog-edge-blur-scroll-lab__fragment-row > .material-icons { flex: 0 0 auto; font-size: 18px; line-height: 1; }
+.catalog-edge-blur-scroll-lab__fragment-row--dense > strong { margin-left: auto; color: var(--dc-text); font: var(--dc-type-content); font-variant-numeric: tabular-nums; }
+.catalog-edge-blur-scroll-lab__card--short { min-height: 52px; }
+.catalog-edge-blur-scroll-lab__card--medium { min-height: 78px; }
+.catalog-edge-blur-scroll-lab__card--tall { min-height: 112px; }
+.catalog-edge-blur-scroll-lab__controls { display: flex; flex-wrap: wrap; gap: var(--dc-space-content); }
+.catalog-edge-blur-scroll-lab__controls .dc-frost-compact-control[aria-pressed='true'] { color: var(--dc-text); background: var(--dc-frost-selected-base); }
+
+/* V1 — témoin conservé. Le backdrop-filter de viewport est sciemment global
+   et floute donc également le rim d'une carte qui traverse la lisière. */
+.catalog-edge-blur-scroll-lab__edge { position: absolute; z-index: 1; right: 0; left: 0; height: var(--catalog-edge-blur-depth); pointer-events: none; background: rgb(0 0 0 / 0.001); backdrop-filter: blur(var(--catalog-edge-blur-radius)); -webkit-backdrop-filter: blur(var(--catalog-edge-blur-radius)); }
+.catalog-edge-blur-scroll-lab__edge--top { top: 0; mask-image: linear-gradient(to bottom, black 0%, rgb(0 0 0 / .7) var(--catalog-edge-blur-mask-midpoint), transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 0%, rgb(0 0 0 / .7) var(--catalog-edge-blur-mask-midpoint), transparent 100%); }
+.catalog-edge-blur-scroll-lab__edge--bottom { bottom: 0; mask-image: linear-gradient(to top, black 0%, rgb(0 0 0 / .7) var(--catalog-edge-blur-mask-midpoint), transparent 100%); -webkit-mask-image: linear-gradient(to top, black 0%, rgb(0 0 0 / .7) var(--catalog-edge-blur-mask-midpoint), transparent 100%); }
+
+/* V2 — le shell DcFrostPanel ne reçoit ni filter ni backdrop-filter. Seul
+   l'intérieur transparent, déjà clippé après le bord matériel, accueille les
+   couches calées sur la bande réelle du viewport. */
+.catalog-edge-blur-scroll-lab__v2-card { position: relative; padding: 0; overflow: hidden; isolation: isolate; }
+.catalog-edge-blur-scroll-lab__v2-card-inner { position: relative; display: grid; min-height: inherit; margin: var(--dc-material-border-width); padding: calc(var(--dc-space-content) - var(--dc-material-border-width)); gap: 4px; overflow: hidden; border-radius: calc(var(--dc-radius-action) - var(--dc-material-border-width)); }
+.catalog-edge-blur-scroll-lab__v2-card-edge { position: absolute; z-index: 1; right: 0; left: 0; height: var(--catalog-edge-blur-depth); pointer-events: none; background: rgb(0 0 0 / 0.001); backdrop-filter: blur(var(--catalog-edge-blur-radius)); -webkit-backdrop-filter: blur(var(--catalog-edge-blur-radius)); }
+.catalog-edge-blur-scroll-lab__v2-card-edge--top { top: var(--catalog-edge-blur-edge-offset); mask-image: linear-gradient(to bottom, black 0%, rgb(0 0 0 / .7) var(--catalog-edge-blur-mask-midpoint), transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 0%, rgb(0 0 0 / .7) var(--catalog-edge-blur-mask-midpoint), transparent 100%); }
+.catalog-edge-blur-scroll-lab__v2-card-edge--bottom { top: var(--catalog-edge-blur-edge-offset); mask-image: linear-gradient(to top, black 0%, rgb(0 0 0 / .7) var(--catalog-edge-blur-mask-midpoint), transparent 100%); -webkit-mask-image: linear-gradient(to top, black 0%, rgb(0 0 0 / .7) var(--catalog-edge-blur-mask-midpoint), transparent 100%); }
+
+/* V3 — aucune couche de backdrop. Le shell Frost est intact ; une copie purement
+   décorative du contenu reçoit le vrai filter blur et le masque inverse de la
+   couche réelle, pour un crossfade sharp -> blur sans voile ajouté. */
+.catalog-edge-blur-scroll-lab__v3-card { position: relative; padding: 0; overflow: hidden; isolation: isolate; }
+.catalog-edge-blur-scroll-lab__v3-card-inner { position: relative; min-height: inherit; margin: var(--dc-material-border-width); overflow: hidden; border-radius: calc(var(--dc-radius-action) - var(--dc-material-border-width)); }
+.catalog-edge-blur-scroll-lab__v3-card-content { display: grid; min-height: inherit; padding: calc(var(--dc-space-content) - var(--dc-material-border-width)); gap: 4px; }
+.catalog-edge-blur-scroll-lab__v3-card-content--sharp { position: relative; z-index: 1; }
+.catalog-edge-blur-scroll-lab__v3-card-content--blur { position: absolute; z-index: 2; inset: 0; pointer-events: none; filter: blur(var(--catalog-edge-blur-radius)); mask-image: var(--catalog-edge-blur-copy-mask); -webkit-mask-image: var(--catalog-edge-blur-copy-mask); }
+.catalog-edge-blur-scroll-lab__specimen-image { width: 18px; height: 18px; object-fit: cover; image-rendering: auto; }
+
+/* V4 bis — aucun backdrop ni copie décorative. Chaque fragment réel unique
+   est explicitement marqué et reçoit son rayon du moteur expérimental public.
+   Les coques DcFrostPanel et leurs intérieurs matériels restent sans filtre. */
+.catalog-edge-blur-scroll-lab__v4-card { position: relative; padding: 0; overflow: hidden; isolation: isolate; }
+.catalog-edge-blur-scroll-lab__v4-card-inner { display: grid; min-height: inherit; margin: var(--dc-material-border-width); padding: calc(var(--dc-space-content) - var(--dc-material-border-width)); gap: 4px; overflow: hidden; border-radius: calc(var(--dc-radius-action) - var(--dc-material-border-width)); }
+.catalog-edge-blur-scroll-lab__v4-fragment { min-width: 0; }
+
+@media (max-width: 900px) { .catalog-edge-blur-scroll-lab__variants { grid-template-columns: 1fr; } }

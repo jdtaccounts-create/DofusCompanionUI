@@ -35,6 +35,11 @@
       "import": "./dist/catalog/index.js",
       "default": "./dist/catalog/index.js"
     },
+    "./experimental": {
+      "types": "./dist/experimental/index.d.ts",
+      "import": "./dist/experimental/index.js",
+      "default": "./dist/experimental/index.js"
+    },
     "./styles.css": "./dist/styles.css",
     "./package.json": "./package.json"
   },
