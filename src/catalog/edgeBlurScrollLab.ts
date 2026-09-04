@@ -29,6 +29,20 @@ export const EDGE_BLUR_SCROLL_LAB_PRESETS = {
 export type EdgeBlurScrollLabPresetId = keyof typeof EDGE_BLUR_SCROLL_LAB_PRESETS
 export type EdgeBlurScrollLabState = 'no-overflow' | 'at-top' | 'middle' | 'at-bottom'
 
+/**
+ * Catalogue uniquement — V5 compare le même moteur V4 bis avec une seule
+ * variable locale : la profondeur du masque alpha terminal. Ces valeurs ne
+ * sont ni des tokens ni des valeurs par défaut de l'API expérimentale.
+ */
+export const EDGE_BLUR_SCROLL_LAB_V5_VARIANTS = {
+  'v4-bis': { label: 'V4 bis — blur 32 / 4', fadeDepthPx: null },
+  'v5-a': { label: 'V5-A — fade 8 px', fadeDepthPx: 8 },
+  'v5-b': { label: 'V5-B — fade 12 px', fadeDepthPx: 12 },
+  'v5-c': { label: 'V5-C — fade 16 px', fadeDepthPx: 16 },
+} as const
+
+export type EdgeBlurScrollLabV5VariantId = keyof typeof EDGE_BLUR_SCROLL_LAB_V5_VARIANTS
+
 const EDGE_BLUR_SCROLL_LAB_EPSILON_PX = 1
 
 export function deriveEdgeBlurScrollLabState(

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import {
   DC_EXPERIMENTAL_EDGE_BLUR_FRAGMENT_SELECTOR,
   DC_EXPERIMENTAL_EDGE_BLUR_RADIUS_PROPERTY,
@@ -10,16 +10,23 @@ import {
   serializeExperimentalEdgeBlurRadius,
 } from './edgeBlurContract'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   label: string
   edgeDepth: number
   maxBlur: number
-}>()
+  edgeFadeDepth?: number
+}>(), {
+  edgeFadeDepth: 0,
+})
 const emit = defineEmits<{ 'state-change': [state: ExperimentalEdgeBlurState] }>()
 
 const viewport = ref<HTMLElement | null>(null)
 const state = ref<ExperimentalEdgeBlurState>('no-overflow')
 const fragments = new Set<HTMLElement>()
+const hasEdgeFade = computed(() => props.edgeFadeDepth > 0)
+const edgeFadeStyle = computed(() => ({
+  '--dc-experimental-edge-fade-depth': `${Math.max(0, props.edgeFadeDepth)}px`,
+}))
 
 function collectFragments() {
   fragments.clear()
@@ -127,7 +134,14 @@ defineExpose({ focus, refresh, scrollTo })
 </script>
 
 <template>
-  <div ref="viewport" class="dc-experimental-edge-blur-scroll-area" tabindex="0" role="region" :aria-label="label" @scroll="scheduleRefresh" @keydown="onKeydown">
-    <slot />
+  <div
+    class="dc-experimental-edge-blur-scroll-area"
+    :data-dc-experimental-edge-blur-state="state"
+    :data-dc-experimental-edge-fade="hasEdgeFade ? 'active' : 'none'"
+    :style="edgeFadeStyle"
+  >
+    <div ref="viewport" class="dc-experimental-edge-blur-scroll-area__viewport" tabindex="0" role="region" :aria-label="label" @scroll="scheduleRefresh" @keydown="onKeydown">
+      <slot />
+    </div>
   </div>
 </template>

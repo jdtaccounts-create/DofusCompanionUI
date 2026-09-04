@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
   EDGE_BLUR_SCROLL_LAB_PRESETS,
+  EDGE_BLUR_SCROLL_LAB_V5_VARIANTS,
   deriveEdgeBlurScrollLabState,
   edgeBlurScrollLabVisibility,
 } from '../src/catalog/edgeBlurScrollLab'
@@ -72,4 +73,42 @@ test('the V1 through V4 bis labs hide only native scrollbars, render no rail or 
   assert.doesNotMatch(css, /catalog-edge-blur-scroll-lab__v2-card\s*\{[^}]*\b(?:filter|backdrop-filter)/)
   assert.match(stablePrimitive, /dc-scroll-area__rail/)
   assert.match(stablePrimitive, /dc-scroll-area__thumb/)
+})
+
+test('the catalog-only V5 comparison keeps V4 bis fixed and masks the viewport rather than individual cards', () => {
+  const component = readRepositoryFile('src/catalog/EdgeBlurScrollLab.vue')
+  const css = readRepositoryFile('src/materials/catalogEdgeBlurScrollLab.css')
+  const experimentalCss = readRepositoryFile('src/materials/experimentalEdgeBlur.css')
+  const experimentalComponent = readRepositoryFile('src/experimental/DcExperimentalEdgeBlurScrollArea.vue')
+  const experimentalExports = readRepositoryFile('src/experimental/index.ts')
+
+  assert.deepEqual(EDGE_BLUR_SCROLL_LAB_V5_VARIANTS, {
+    'v4-bis': { label: 'V4 bis — blur 32 / 4', fadeDepthPx: null },
+    'v5-a': { label: 'V5-A — fade 8 px', fadeDepthPx: 8 },
+    'v5-b': { label: 'V5-B — fade 12 px', fadeDepthPx: 12 },
+    'v5-c': { label: 'V5-C — fade 16 px', fadeDepthPx: 16 },
+  })
+  assert.match(component, /:edge-depth="32"/)
+  assert.match(component, /:max-blur="4"/)
+  assert.match(component, /moveV5Comparison\('top'\)/)
+  assert.match(component, /moveV5Comparison\('middle'\)/)
+  assert.match(component, /moveV5Comparison\('bottom'\)/)
+  assert.match(component, /:edge-fade-depth="variant\[1\]\.fadeDepthPx \?\? 0"/)
+  assert.doesNotMatch(component, /catalog-edge-blur-scroll-lab__v5-viewport-mask/)
+  assert.doesNotMatch(css, /catalog-edge-blur-scroll-lab__v5-viewport-mask/)
+  assert.doesNotMatch(css, /catalog-edge-blur-v5-fade-depth/)
+  assert.match(experimentalCss, /data-dc-experimental-edge-fade='active'/)
+  assert.match(experimentalCss, /data-dc-experimental-edge-blur-state='at-top'/)
+  assert.match(experimentalCss, /data-dc-experimental-edge-blur-state='middle'/)
+  assert.match(experimentalCss, /data-dc-experimental-edge-blur-state='at-bottom'/)
+  const v5MaskRules = Array.from(experimentalCss.matchAll(/data-dc-experimental-edge-fade='active'[^{}]*\{([^}]*)\}/g), (match) => match[1])
+  assert.equal(v5MaskRules.length, 3)
+  for (const rule of v5MaskRules) {
+    assert.doesNotMatch(rule, /backdrop-filter/)
+    assert.doesNotMatch(rule, /filter:\s*blur/)
+  }
+  assert.match(experimentalComponent, /edgeDepth: number/)
+  assert.match(experimentalComponent, /maxBlur: number/)
+  assert.match(experimentalExports, /DcExperimentalEdgeBlurScrollArea/)
+  assert.equal(UI_CATALOG_BY_ID.has('experimental-edge-blur-scroll-area'), false)
 })

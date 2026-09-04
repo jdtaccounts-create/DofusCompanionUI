@@ -9,16 +9,20 @@
 
 `DcExperimentalEdgeBlurScrollArea` porte un viewport vertical autonome, avec
 scroll natif masqué, focus clavier et région ARIA nommée. Le consommateur
-fournit seulement `label`, `edgeDepth` et `maxBlur`, puis marque chacun de ses
-fragments réels avec `data-dc-experimental-edge-blur-fragment`. Aucune carte,
-coque Frost, donnée métier ou valeur de réglage n'est connue par le moteur.
+fournit `label`, `edgeDepth`, `maxBlur` et, seulement s'il veut activer le
+second mécanisme V5, `edgeFadeDepth`. Cette dernière prop vaut `0` par défaut :
+V4 bis reste alors visuellement identique. Le consommateur marque chacun de
+ses fragments réels avec `data-dc-experimental-edge-blur-fragment`. Aucune
+carte, coque Frost, donnée métier ou valeur de réglage n'est connue par le
+moteur.
 
 L'API expose les états `no-overflow`, `at-top`, `middle` et `at-bottom`, et
 les méthodes de laboratoire `focus()` / `scrollTo()`. La courbe, l'epsilon et
 la sérialisation restent internes à cette extraction expérimentale. Le
 consommateur peut donc demander explicitement `edgeDepth=32` et `maxBlur=4`
 pour le premier essai Bonus Pano, sans que ces nombres deviennent des tokens
-ou des valeurs par défaut canoniques.
+ou des valeurs par défaut canoniques. V5 ne change ni ce calcul ni ces
+paramètres ; son fade alpha orthogonal reste optionnel et EXPERIMENTAL.
 
 ## Valeurs V4 bis
 

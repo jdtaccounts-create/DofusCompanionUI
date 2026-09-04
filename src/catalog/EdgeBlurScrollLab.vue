@@ -9,10 +9,12 @@ import {
 } from '../experimental'
 import {
   EDGE_BLUR_SCROLL_LAB_PRESETS,
+  EDGE_BLUR_SCROLL_LAB_V5_VARIANTS,
   deriveEdgeBlurScrollLabState,
   edgeBlurScrollLabVisibility,
   type EdgeBlurScrollLabPresetId,
   type EdgeBlurScrollLabState,
+  type EdgeBlurScrollLabV5VariantId,
 } from './edgeBlurScrollLab'
 
 type V2CardEdges = Record<string, { top: boolean; bottom: boolean; topOffset: string; bottomOffset: string }>
@@ -24,6 +26,8 @@ const v2Content = ref<HTMLElement | null>(null)
 const v3Viewport = ref<HTMLElement | null>(null)
 const v3Content = ref<HTMLElement | null>(null)
 const v4Viewport = ref<{ focus: () => void; scrollTo: (position: ExperimentalEdgeBlurScrollPosition) => void } | null>(null)
+type ExperimentalViewport = { focus: () => void; scrollTo: (position: ExperimentalEdgeBlurScrollPosition) => void }
+const v5Viewports = new Map<EdgeBlurScrollLabV5VariantId, ExperimentalViewport>()
 const v2CardInnerElements = new Map<string, HTMLElement>()
 const v3CardInnerElements = new Map<string, HTMLElement>()
 const activePresetId = ref<EdgeBlurScrollLabPresetId>('medium')
@@ -31,6 +35,12 @@ const interactiveState = ref<EdgeBlurScrollLabState>('no-overflow')
 const v2State = ref<EdgeBlurScrollLabState>('no-overflow')
 const v3State = ref<EdgeBlurScrollLabState>('no-overflow')
 const v4State = ref<EdgeBlurScrollLabState>('no-overflow')
+const v5States = ref<Record<EdgeBlurScrollLabV5VariantId, EdgeBlurScrollLabState>>({
+  'v4-bis': 'no-overflow',
+  'v5-a': 'no-overflow',
+  'v5-b': 'no-overflow',
+  'v5-c': 'no-overflow',
+})
 const v2CardEdges = ref<V2CardEdges>({})
 const v3CardMasks = ref<Record<string, Record<string, string>>>({})
 
@@ -189,6 +199,22 @@ function moveComparison(position: ExperimentalEdgeBlurScrollPosition) {
   interactiveViewport.value?.focus({ preventScroll: true })
 }
 
+function moveV5Comparison(position: ExperimentalEdgeBlurScrollPosition) {
+  for (const viewport of v5Viewports.values()) viewport.scrollTo(position)
+}
+
+function setV5Viewport(id: EdgeBlurScrollLabV5VariantId, viewport: unknown) {
+  if (viewport && typeof viewport === 'object' && 'scrollTo' in viewport && 'focus' in viewport) {
+    v5Viewports.set(id, viewport as ExperimentalViewport)
+  } else {
+    v5Viewports.delete(id)
+  }
+}
+
+function setV5State(id: EdgeBlurScrollLabV5VariantId, state: EdgeBlurScrollLabState) {
+  v5States.value[id] = state
+}
+
 function setV2CardInner(title: string, element: unknown) {
   if (element instanceof HTMLElement) v2CardInnerElements.set(title, element)
   else v2CardInnerElements.delete(title)
@@ -321,8 +347,8 @@ watch(activePresetId, () => nextTick(() => { refreshV2State(); refreshV3State() 
 
           <section class="catalog-edge-blur-scroll-lab__variant">
             <strong>D — Edge Blur V4 bis · fragments selon distance</strong>
-            <DcFrostPanel class="catalog-edge-blur-scroll-lab__frame" :surface="false" :data-edge-blur-state="v4State" :style="interactiveStyle">
-              <DcExperimentalEdgeBlurScrollArea ref="v4Viewport" class="catalog-edge-blur-scroll-lab__viewport" label="Laboratoire V4 bis fragments réellement floutés" :edge-depth="activePreset.depthPx" :max-blur="activePreset.blurPx" @state-change="v4State = $event">
+              <DcFrostPanel class="catalog-edge-blur-scroll-lab__frame" :surface="false" :data-edge-blur-state="v4State" :style="interactiveStyle">
+              <DcExperimentalEdgeBlurScrollArea ref="v4Viewport" class="catalog-edge-blur-scroll-lab__experimental-scroll-area" label="Laboratoire V4 bis fragments réellement floutés" :edge-depth="activePreset.depthPx" :max-blur="activePreset.blurPx" @state-change="v4State = $event">
                 <div class="catalog-edge-blur-scroll-lab__stack">
                   <DcFrostPanel v-for="card in fragmentCards" :key="`v4-${card.title}`" class="catalog-edge-blur-scroll-lab__card catalog-edge-blur-scroll-lab__v4-card" :class="`catalog-edge-blur-scroll-lab__card--${card.size}`" :surface="false">
                     <div class="catalog-edge-blur-scroll-lab__v4-card-inner">
@@ -341,6 +367,52 @@ watch(activePresetId, () => nextTick(() => { refreshV2State(); refreshV3State() 
             <p class="catalog-edge-blur-scroll-lab__state">État V4 bis : <strong>{{ v4State }}</strong>. Chaque fragment réel reçoit un rayon local calculé dans la bande active.</p>
           </section>
         </div>
+
+        <section class="catalog-edge-blur-scroll-lab__v5-comparison" aria-labelledby="catalog-edge-blur-scroll-v5-title">
+          <header class="catalog-edge-blur-scroll-lab__v5-heading">
+            <div>
+              <strong id="catalog-edge-blur-scroll-v5-title">V5 — V4 bis 32 / 4 + fade alpha terminal de coque</strong>
+              <p>Le blur reste porté par les fragments réels. Seul le masque alpha fixe du viewport varie : aucun masque pour V4 bis, puis 8, 12 ou 16 px.</p>
+            </div>
+            <div class="catalog-edge-blur-scroll-lab__controls" aria-label="Positions du comparatif V5">
+              <DcCompactControl @click="moveV5Comparison('top')">Début</DcCompactControl>
+              <DcCompactControl @click="moveV5Comparison('middle')">Milieu</DcCompactControl>
+              <DcCompactControl @click="moveV5Comparison('bottom')">Fin</DcCompactControl>
+            </div>
+          </header>
+
+          <div class="catalog-edge-blur-scroll-lab__v5-variants">
+            <section v-for="variant in Object.entries(EDGE_BLUR_SCROLL_LAB_V5_VARIANTS)" :key="variant[0]" class="catalog-edge-blur-scroll-lab__variant">
+              <strong>{{ variant[1].label }}</strong>
+              <DcFrostPanel class="catalog-edge-blur-scroll-lab__frame" :surface="false">
+                <DcExperimentalEdgeBlurScrollArea
+                  :ref="(viewport) => setV5Viewport(variant[0] as EdgeBlurScrollLabV5VariantId, viewport)"
+                  class="catalog-edge-blur-scroll-lab__experimental-scroll-area"
+                  :label="`${variant[1].label} — laboratoire edge blur`"
+                  :edge-depth="32"
+                  :max-blur="4"
+                  :edge-fade-depth="variant[1].fadeDepthPx ?? 0"
+                  @state-change="setV5State(variant[0] as EdgeBlurScrollLabV5VariantId, $event)"
+                >
+                  <div class="catalog-edge-blur-scroll-lab__stack">
+                    <DcFrostPanel v-for="card in fragmentCards" :key="`${variant[0]}-${card.title}`" class="catalog-edge-blur-scroll-lab__card catalog-edge-blur-scroll-lab__v4-card" :class="`catalog-edge-blur-scroll-lab__card--${card.size}`" :surface="false">
+                      <div class="catalog-edge-blur-scroll-lab__v4-card-inner">
+                        <template v-for="fragment in card.fragments" :key="`${variant[0]}-${fragment.id}`">
+                          <strong v-if="fragment.kind === 'title'" data-dc-experimental-edge-blur-fragment class="catalog-edge-blur-scroll-lab__v4-fragment">{{ fragment.text }}</strong>
+                          <span v-else-if="fragment.kind === 'icon-text'" data-dc-experimental-edge-blur-fragment class="catalog-edge-blur-scroll-lab__fragment-row catalog-edge-blur-scroll-lab__v4-fragment"><span class="material-icons" aria-hidden="true">{{ fragment.icon }}</span>{{ fragment.text }}</span>
+                          <img v-else-if="fragment.kind === 'image'" data-dc-experimental-edge-blur-fragment class="catalog-edge-blur-scroll-lab__specimen-image catalog-edge-blur-scroll-lab__v4-fragment" alt="" :src="specimenRaster">
+                          <span v-else-if="fragment.kind === 'dense'" data-dc-experimental-edge-blur-fragment class="catalog-edge-blur-scroll-lab__fragment-row catalog-edge-blur-scroll-lab__fragment-row--dense catalog-edge-blur-scroll-lab__v4-fragment"><span class="material-icons" aria-hidden="true">{{ fragment.icon }}</span><strong>{{ fragment.value }}</strong><span>{{ fragment.text }}</span></span>
+                          <span v-else data-dc-experimental-edge-blur-fragment class="catalog-edge-blur-scroll-lab__v4-fragment">{{ fragment.text }}</span>
+                        </template>
+                      </div>
+                    </DcFrostPanel>
+                  </div>
+                </DcExperimentalEdgeBlurScrollArea>
+              </DcFrostPanel>
+              <p class="catalog-edge-blur-scroll-lab__state">État : <strong>{{ v5States[variant[0] as EdgeBlurScrollLabV5VariantId] }}</strong>.</p>
+            </section>
+          </div>
+        </section>
       </section>
     </div>
   </section>

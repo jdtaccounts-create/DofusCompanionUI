@@ -24,7 +24,9 @@ Exports actuels :
 - `./quasar` → `dist/quasar/index.js` + déclarations ;
 - `./catalog` → `dist/catalog/index.js` + déclarations.
 - `./experimental` → `dist/experimental/index.js` + déclarations ; surface
-  explicitement expérimentale, hors registre stable.
+  explicitement expérimentale, hors registre stable. Elle inclut
+  `DcExperimentalEdgeBlurScrollArea`, dont `edgeFadeDepth=0` conserve V4 bis
+  sans fade ; toute profondeur positive reste une recherche locale.
 
 Le dépôt est désormais autonome techniquement, tout en restant privé et non
 publié.

@@ -1,6 +1,13 @@
 /* Explicitly EXPERIMENTAL. This is an autonomous invisible-scroll viewport;
    it neither imports nor overrides DcScrollArea's stable rail contract. */
-.dc-experimental-edge-blur-scroll-area { box-sizing: border-box; min-width: 0; min-height: 0; overflow-x: hidden; overflow-y: auto; scrollbar-width: none; }
-.dc-experimental-edge-blur-scroll-area::-webkit-scrollbar { display: none; }
-.dc-experimental-edge-blur-scroll-area:focus-visible { outline: var(--dc-material-border-width) solid var(--dc-focus); outline-offset: calc(var(--dc-material-border-width) * -1); }
+.dc-experimental-edge-blur-scroll-area { position: relative; box-sizing: border-box; min-width: 0; min-height: 0; }
+.dc-experimental-edge-blur-scroll-area:focus-within { outline: var(--dc-material-border-width) solid var(--dc-focus); outline-offset: calc(var(--dc-material-border-width) * -1); }
+.dc-experimental-edge-blur-scroll-area__viewport { box-sizing: border-box; width: 100%; height: 100%; min-width: 0; min-height: 0; overflow-x: hidden; overflow-y: auto; scrollbar-width: none; mask-image: none; -webkit-mask-image: none; }
+.dc-experimental-edge-blur-scroll-area__viewport::-webkit-scrollbar { display: none; }
 .dc-experimental-edge-blur-scroll-area [data-dc-experimental-edge-blur-fragment] { filter: blur(var(--dc-experimental-edge-blur-radius, 0px)); }
+
+/* V5 remains EXPERIMENTAL. The root stays unmasked so its focus signal does
+   not fade; only the fixed, scrollable viewport receives terminal alpha. */
+.dc-experimental-edge-blur-scroll-area[data-dc-experimental-edge-fade='active'][data-dc-experimental-edge-blur-state='at-top'] > .dc-experimental-edge-blur-scroll-area__viewport { mask-image: linear-gradient(to bottom, black 0, black calc(100% - var(--dc-experimental-edge-fade-depth)), transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 0, black calc(100% - var(--dc-experimental-edge-fade-depth)), transparent 100%); }
+.dc-experimental-edge-blur-scroll-area[data-dc-experimental-edge-fade='active'][data-dc-experimental-edge-blur-state='middle'] > .dc-experimental-edge-blur-scroll-area__viewport { mask-image: linear-gradient(to bottom, transparent 0, black var(--dc-experimental-edge-fade-depth), black calc(100% - var(--dc-experimental-edge-fade-depth)), transparent 100%); -webkit-mask-image: linear-gradient(to bottom, transparent 0, black var(--dc-experimental-edge-fade-depth), black calc(100% - var(--dc-experimental-edge-fade-depth)), transparent 100%); }
+.dc-experimental-edge-blur-scroll-area[data-dc-experimental-edge-fade='active'][data-dc-experimental-edge-blur-state='at-bottom'] > .dc-experimental-edge-blur-scroll-area__viewport { mask-image: linear-gradient(to bottom, transparent 0, black var(--dc-experimental-edge-fade-depth), black 100%); -webkit-mask-image: linear-gradient(to bottom, transparent 0, black var(--dc-experimental-edge-fade-depth), black 100%); }
