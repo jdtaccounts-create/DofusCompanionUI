@@ -38,6 +38,11 @@ const foundation = (section: CatalogContractSection, label: string, foundationId
 const specific = (section: CatalogContractSection, label: string, value: string): CatalogContractLine => ({ section, label, trace: 'specific', value })
 const derived = (section: CatalogContractSection, label: string, value: string): CatalogContractLine => ({ section, label, trace: 'derived', value })
 
+const stateTransition = [
+  foundation('motion', 'Durée courte de changement d’état', 'state-transition-duration'),
+  foundation('motion', 'Courbe de changement d’état', 'state-transition-easing'),
+]
+
 export const UI_CATALOG_CONTRACTS: Record<string, readonly CatalogContractLine[]> = {
   frostPanel: [
     specific('states', 'Disponibles', 'Repos ; cursor light seulement pour une surface Frost passive.'),
@@ -46,6 +51,8 @@ export const UI_CATALOG_CONTRACTS: Record<string, readonly CatalogContractLine[]
     foundation('border', 'Couleur de liseré', 'frost-rim'),
     foundation('border', 'Épaisseur', 'material-border-width'),
     specific('shadow', 'Élévation', '0 4px 11px — spécifique à DcFrostPanel ; sombre rgb(0 0 0 / 11%), clair rgb(0 0 0 / 8%).'),
+    ...stateTransition,
+    specific('motion', 'Propriétés animées', 'border-color, box-shadow ; aucun mouvement de curseur ni ouverture.'),
     specific('behaviour', 'Réponse curseur', 'Radial autorisé uniquement comme surface passive.'),
     foundation('reference', 'Grille de pixels', 'integer-geometry'),
   ],
@@ -57,6 +64,8 @@ export const UI_CATALOG_CONTRACTS: Record<string, readonly CatalogContractLine[]
     foundation('border', 'Couleur de liseré', 'frost-rim'),
     foundation('border', 'Épaisseur', 'material-border-width'),
     specific('shadow', 'Élévation réellement rendue', 'Hérite actuellement de DcFrostPanel : 0 4px 11px. Le 0 18px 42px reste une recette Frost Overlay legacy de l’hôte, non appliquée par cette primitive.'),
+    ...stateTransition,
+    specific('motion', 'Propriétés animées', 'border-color, box-shadow hérités de Frost ; aucune animation d’ouverture/fermeture.'),
     foundation('reference', 'Grille de pixels', 'integer-geometry'),
   ],
   liquidPanel: [
@@ -96,7 +105,8 @@ export const UI_CATALOG_CONTRACTS: Record<string, readonly CatalogContractLine[]
     foundation('interactive', 'Disabled — atténuation', 'deemphasized-opacity'),
     specific('interactive', 'Hover / focus', 'Hover garde le shell identique au repos ; focus-visible remplace seulement le liseré par la couleur Focus.'),
     specific('interactive', 'Ripple / cursor light', 'Interdits par le contrat DcAction.'),
-    specific('motion', 'Transition', '160 ms ease sur fond, bord, ombre, couleur et opacité — spécifique DcAction.'),
+    ...stateTransition,
+    specific('motion', 'Propriétés animées', 'border-color, background, box-shadow, color, opacity.'),
   ],
   actionIconDense: [
     specific('states', 'Disponibles', 'Même états que DcAction icon : hover fonctionnel, focus-visible, pressed et disabled.'),
@@ -113,6 +123,8 @@ export const UI_CATALOG_CONTRACTS: Record<string, readonly CatalogContractLine[]
     foundation('interactive', 'Pressed', 'frost-selected-base'),
     foundation('interactive', 'Disabled — atténuation', 'deemphasized-opacity'),
     specific('interactive', 'Cursor light / ripple', 'Interdits ; la densité ne modifie aucun état DcAction.'),
+    ...stateTransition,
+    specific('motion', 'Propriétés animées', 'Même liste que DcAction icon.'),
     foundation('reference', 'Grille de pixels', 'integer-geometry'),
   ],
   actionDestructive: [
@@ -121,6 +133,8 @@ export const UI_CATALOG_CONTRACTS: Record<string, readonly CatalogContractLine[]
     foundation('colours', 'Foreground', 'danger'),
     specific('border', 'Fond / bord / ombre', 'Restent neutres : aucune matière destructive distincte.'),
     specific('interactive', 'États', 'Même hover, focus, pressed et disabled que DcAction icon.'),
+    ...stateTransition,
+    specific('motion', 'Propriétés animées', 'Même liste que DcAction icon neutre.'),
   ],
   actionText: [
     specific('states', 'Disponibles', 'Même états que DcAction icon neutre.'),
@@ -135,7 +149,8 @@ export const UI_CATALOG_CONTRACTS: Record<string, readonly CatalogContractLine[]
     foundation('border', 'Épaisseur', 'material-border-width'),
     specific('shadow', 'Élévation', 'Même --dc-frost-action-shadow que DcAction icon.'),
     specific('interactive', 'États', 'Même focus, pressed, disabled, absence de ripple et de cursor light que DcAction icon.'),
-    specific('motion', 'Transition', 'Même transition 160 ms ease que DcAction icon.'),
+    ...stateTransition,
+    specific('motion', 'Propriétés animées', 'Même liste que DcAction icon.'),
   ],
   actionTextCompactColored: [
     specific('states', 'Disponibles', 'Repos, hover fonctionnel sans variation visuelle, pressed, focus-visible et enabled. Aucun disabled n’est requis par ce contrat.'),
@@ -153,7 +168,8 @@ export const UI_CATALOG_CONTRACTS: Record<string, readonly CatalogContractLine[]
     foundation('border', 'Liseré', 'material-border-width'),
     specific('interactive', 'Pressed / émission', 'DcColoredFrost intensifie le champ Danger homogène ; aucun émetteur, glow, ripple ou cursor light.'),
     specific('interactive', 'Focus', 'Focus-visible remplace le seul liseré Danger par Focus, sans ring ni seconde bordure.'),
-    specific('motion', 'Transition', '160 ms ease — contrat Frost coloré existant.'),
+    ...stateTransition,
+    specific('motion', 'Propriétés animées', 'border-color, background, box-shadow délégués à DcColoredFrost.'),
   ],
   fieldSearch: [
     specific('states', 'Disponibles', 'Repos, hover visuellement identique, focus réel ; disabled non stabilisé.'),
@@ -268,6 +284,8 @@ export const UI_CATALOG_CONTRACTS: Record<string, readonly CatalogContractLine[]
     specific('shadow', 'Élévation', '0 3px 8px ; spécifique DcCompactControl. La sélection persistante annule l’ombre.'),
     foundation('interactive', 'Disabled — atténuation', 'deemphasized-opacity'),
     specific('interactive', 'Cursor light', 'Interdite sur le contrôle interactif.'),
+    ...stateTransition,
+    specific('motion', 'Propriétés animées', 'border-color, background, box-shadow, color ; pas de transition opacity ajoutée.'),
   ],
   compactRack: [
     specific('states', 'Disponibles', 'Support passif ; les enfants portent base, stacked ou selected.'),
@@ -279,6 +297,8 @@ export const UI_CATALOG_CONTRACTS: Record<string, readonly CatalogContractLine[]
     foundation('border', 'Couleur de liseré', 'frost-rim'),
     foundation('border', 'Épaisseur', 'material-border-width'),
     specific('shadow', 'Élévation', 'Hérite de DcFrostPanel : 0 4px 11px.'),
+    ...stateTransition,
+    specific('motion', 'Propriétés animées', 'border-color, box-shadow hérités de Frost.'),
     specific('behaviour', 'Cursor light', 'Autorisé sur ce support Frost passif, jamais sur ses contrôles interactifs.'),
     foundation('reference', 'Grille de pixels', 'integer-geometry'),
   ],
@@ -358,7 +378,8 @@ export const UI_CATALOG_CONTRACTS: Record<string, readonly CatalogContractLine[]
     specific('interactive', 'Danger', 'Masque identité, topologie et émetteur : un champ Danger homogène et un liseré Danger ; pressed intensifie ce champ, focus-visible remplace temporairement le liseré par Focus.'),
     specific('interactive', 'Pressed', 'Opt-in pour une surface ponctuellement pressable : radial mono 124 px ; aucun déplacement ni filtre image. Un toggle persistant exprime asserted sans pressed.'),
     specific('interactive', 'Émetteur / hover', 'L’émetteur appartient au renderer partagé ; Tinté et Danger n’émettent jamais. Hover ne crée aucune variation visuelle.'),
-    specific('motion', 'Transition', '160 ms ease — propre au contrat Frost coloré.'),
+    ...stateTransition,
+    specific('motion', 'Propriétés animées', 'border-color, background, box-shadow ; aucun filtre image ajouté.'),
     foundation('reference', 'Grille de pixels', 'integer-geometry'),
   ],
   contextMenu: [
@@ -390,7 +411,8 @@ export const UI_CATALOG_CONTRACTS: Record<string, readonly CatalogContractLine[]
     foundation('interactive', 'Focus clavier', 'focus'),
     foundation('interactive', 'Disabled — atténuation', 'deemphasized-opacity'),
     specific('interactive', 'Ripple / cursor light', 'Interdits par le contrat DcMenuAction.'),
-    specific('motion', 'Transition', '--dc-menu-action-transition-duration / --dc-menu-action-transition-easing sur background-color, border-color, color et opacity uniquement.'),
+    ...stateTransition,
+    specific('motion', 'Propriétés animées', 'background-color, border-color, color, opacity ; alias publics de compatibilité --dc-menu-action-transition-duration / --dc-menu-action-transition-easing.'),
     foundation('reference', 'Grille de pixels', 'integer-geometry'),
   ],
   overlayDialog: [

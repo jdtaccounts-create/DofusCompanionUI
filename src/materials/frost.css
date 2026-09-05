@@ -11,7 +11,7 @@
     radial-gradient(180px 132px at var(--frost-x) var(--frost-y), rgb(124 196 255 / calc(.045 + var(--frost-proximity) * .13)) 0%, rgb(177 112 255 / calc(.022 + var(--frost-proximity) * .055)) 38%, transparent 74%),
     var(--dc-gray-024-243);
   box-shadow: 0 4px 11px rgb(0 0 0 / 11%);
-  transition: border-color .16s ease, box-shadow .16s ease;
+  transition: border-color var(--dc-state-transition-duration) var(--dc-state-transition-easing), box-shadow var(--dc-state-transition-duration) var(--dc-state-transition-easing);
   color: var(--dc-gray-245-005);
   font-family: var(--dc-font-ui);
 }
@@ -62,7 +62,7 @@
   color: var(--dc-gray-245-005);
   font: var(--dc-type-label);
   cursor: pointer;
-  transition: border-color .16s ease, background .16s ease, box-shadow .16s ease, color .16s ease, opacity .16s ease;
+  transition: border-color var(--dc-state-transition-duration) var(--dc-state-transition-easing), background var(--dc-state-transition-duration) var(--dc-state-transition-easing), box-shadow var(--dc-state-transition-duration) var(--dc-state-transition-easing), color var(--dc-state-transition-duration) var(--dc-state-transition-easing), opacity var(--dc-state-transition-duration) var(--dc-state-transition-easing);
 }
 
 .dc-frost-action:not(.frost-action):not(:disabled):not(.q-btn--disabled):active,
@@ -218,6 +218,8 @@
   white-space: nowrap;
   cursor: pointer;
   transition-property: background-color, border-color, color, opacity;
+  /* Alias de compatibilité vers le rythme d'état commun. La liste des
+     propriétés reste propre à la ligne de menu, pas à sa coque Overlay. */
   transition-duration: var(--dc-menu-action-transition-duration);
   transition-timing-function: var(--dc-menu-action-transition-easing);
 }
@@ -533,7 +535,7 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
      glyphs gardent leur propre pipeline de taille. */
   font: var(--dc-type-content);
   cursor: pointer;
-  transition: border-color .16s ease, background .16s ease, box-shadow .16s ease, color .16s ease;
+  transition: border-color var(--dc-state-transition-duration) var(--dc-state-transition-easing), background var(--dc-state-transition-duration) var(--dc-state-transition-easing), box-shadow var(--dc-state-transition-duration) var(--dc-state-transition-easing), color var(--dc-state-transition-duration) var(--dc-state-transition-easing);
 }
 
 .dc-frost-compact-button.dc-frost-depth-stacked:not(.frost-control) {
@@ -610,7 +612,7 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
     linear-gradient(to right, var(--dc-accent-color-1) 0%, transparent 75%, transparent 100%) bottom / 100% 1px no-repeat border-box,
     linear-gradient(to top, var(--dc-accent-color-1) 0%, transparent 75%, transparent 100%) left / 1px 100% no-repeat border-box,
     linear-gradient(var(--dc-accent-color-2), var(--dc-accent-color-2)) border-box;
-  transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+  transition: border-color var(--dc-state-transition-duration) var(--dc-state-transition-easing), background var(--dc-state-transition-duration) var(--dc-state-transition-easing), box-shadow var(--dc-state-transition-duration) var(--dc-state-transition-easing);
 }
 
 /* Sources physiques sans peinture : leurs boîtes restent proportionnelles à

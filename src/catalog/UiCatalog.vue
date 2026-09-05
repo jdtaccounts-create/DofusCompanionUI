@@ -39,6 +39,7 @@ const foundationCategories = [
   "Espacements et insets",
   "Rayons et bordures",
   "Élévations et opacités",
+  "Transitions d’état visuel",
   "Règles de géométrie",
 ] as const;
 const foundationsByCategory = computed(() =>

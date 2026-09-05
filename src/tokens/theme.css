@@ -79,8 +79,14 @@
   /* Ligne d'action de menu : son inset horizontal est propre à cette
      composition dense ; son gap icône/libellé consomme le gap fonctionnel. */
   --dc-menu-action-padding-inline: 8px;
-  --dc-menu-action-transition-duration: 160ms;
-  --dc-menu-action-transition-easing: ease;
+  /* Rythme court de changement d'état visuel. Aucune propriété animée,
+     cible ou animation d'ouverture/déplacement n'est imposée. */
+  --dc-state-transition-duration: 160ms;
+  --dc-state-transition-easing: ease;
+  /* Alias publics de compatibilité : DcMenuAction les conserve pour ne pas
+     casser les consommateurs existants ; aucune seconde valeur physique. */
+  --dc-menu-action-transition-duration: var(--dc-state-transition-duration);
+  --dc-menu-action-transition-easing: var(--dc-state-transition-easing);
   /* Sémantique commune Danger/Destructif : foreground uniquement. */
   --dc-danger: rgb(200 0 0);
   /* Alias de compatibilité DcAction : --dc-danger est l'autorité canonique. */

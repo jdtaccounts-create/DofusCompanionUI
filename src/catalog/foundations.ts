@@ -5,6 +5,7 @@ export type CatalogFoundationCategory =
   | 'Espacements et insets'
   | 'Rayons et bordures'
   | 'Élévations et opacités'
+  | 'Transitions d’état visuel'
   | 'Règles de géométrie'
 
 export type CatalogFoundationStatus = 'stable' | 'experimental' | 'candidate' | 'component-specific' | 'legacy'
@@ -62,6 +63,14 @@ const surfaceNeutralFormula = (dark: number, light: number): readonly CatalogFou
  * il rend le contrat existant inspectable dans ?ui-catalog.
  */
 export const UI_FOUNDATIONS: readonly CatalogFoundation[] = [
+  {
+    id: 'state-transition-duration', category: 'Transitions d’état visuel', name: 'Durée courte de changement d’état', token: '--dc-state-transition-duration', dark: '160 ms', light: '160 ms', role: 'Durée canonique des transitions courtes de changement d’état visuel.', scope: 'Rythme seulement : pressed/released, hover/focus animés, emphasis/deemphasis ou représentation comparable du même élément. Exclut ouverture/fermeture de dialogue, déplacement, navigation, loading, décoration et animation métier longue.', status: 'stable',
+    sourceName: 'Transitions courtes d’état visuel', sourceReference: 'tokens/theme.css · Design System § 6.1', properties: [{ label: 'Durée', dark: '160 ms' }, { label: 'Propriétés animées', dark: 'Choisies et classifiées par chaque primitive ou composition ; aucune cible automatique.' }],
+  },
+  {
+    id: 'state-transition-easing', category: 'Transitions d’état visuel', name: 'Courbe courte de changement d’état', token: '--dc-state-transition-easing', dark: 'ease', light: 'ease', role: 'Courbe canonique du rythme court de changement d’état visuel.', scope: 'Même portée que state-transition-duration ; ni vitesse d’animation universelle ni liste générique de propriétés.', status: 'stable',
+    sourceName: 'Transitions courtes d’état visuel', sourceReference: 'tokens/theme.css · Design System § 6.1', properties: [{ label: 'Courbe', dark: 'ease' }, inherited('Durée associée', 'state-transition-duration')],
+  },
   {
     id: 'font-ui', category: 'Typographies', name: 'Police UI commune', token: '--dc-font-ui',
     dark: 'Roboto + fallback système', light: 'Roboto + fallback système', role: 'Police générale de l’interface.', scope: 'Générique réutilisable', status: 'stable',

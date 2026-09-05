@@ -321,6 +321,40 @@ globale.
 - Le package conserve le comportement natif utile : clavier, saisie, rôles
   ARIA et activation.
 
+### 6.1 Transitions courtes de changement d’état visuel
+
+Fondation **STABLE** « short visual state transition » :
+
+- `--dc-state-transition-duration` = `160ms` ;
+- `--dc-state-transition-easing` = `ease`.
+
+Elle définit seulement le rythme des changements courts d’un même élément :
+pressed/released, hover/focus lorsqu’ils sont animés, emphasis/deemphasis et
+changements de représentation ou d’état matériel comparables. Chaque primitive
+ou composition choisit et classifie ses propriétés animées ; aucune propriété,
+cible, classe d’état ou animation n’est appliquée automatiquement.
+
+Sont exclus sans contrat dédié : ouverture/fermeture de dialogue, déplacement,
+navigation/page transition, loading, animation décorative, animation métier
+longue et toute propriété non classifiée. Ce n’est pas une vitesse d’animation
+universelle. Les signaux spatiaux de scroll et l’optique Liquid sont inchangés.
+
+Les consommateurs existants conservent exactement leurs listes de propriétés :
+
+| Recette | Propriétés animées |
+| --- | --- |
+| Base Frost (héritée par Overlay et Rack) | `border-color`, `box-shadow` ; aucune transition d’ouverture |
+| DcAction neutre | `border-color`, `background`, `box-shadow`, `color`, `opacity` |
+| DcMenuAction | `background-color`, `border-color`, `color`, `opacity` |
+| DcCompactControl | `border-color`, `background`, `box-shadow`, `color` |
+| DcColoredFrost (dont action texte colorée) | `border-color`, `background`, `box-shadow` |
+
+Les deux tokens publics `--dc-menu-action-transition-duration` et
+`--dc-menu-action-transition-easing` restent consommés par DcMenuAction comme
+**alias de compatibilité** vers cette fondation, sans autre valeur physique.
+Leur câblage existant reste opérant ; toute nouvelle consommation générique
+référence directement les tokens `--dc-state-transition-*`.
+
 ## 7. Typographie et alignement de données
 
 La police commune est Roboto avec fallback système.

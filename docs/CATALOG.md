@@ -63,6 +63,16 @@ dans un dépôt consommateur.
 
 ## Fondations principales
 
+### Transitions courtes d’état visuel
+
+`--dc-state-transition-duration: 160ms` et
+`--dc-state-transition-easing: ease` portent le rythme STABLE des changements
+courts d’état visuel, pas les propriétés animées. Les fiches Frost, actions,
+contrôles compacts et menus relient leurs listes propres à ces fondations.
+Les tokens de transition de menu restent des alias de compatibilité.
+Ouverture/fermeture, déplacement, navigation, loading et décoration ne sont
+pas couverts par cette généralisation (Design System § 6.1).
+
 ### Scroll : deux signaux stables
 
 ```vue

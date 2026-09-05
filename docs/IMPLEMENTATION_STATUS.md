@@ -80,6 +80,13 @@ publie ni API, ni géométrie, ni recette.
 
 ### Primitives et templates
 
+- rythme STABLE des transitions courtes d’état visuel :
+  `--dc-state-transition-duration` / `--dc-state-transition-easing` =
+  `160ms` / `ease` ; Frost, DcAction, DcCompactControl, DcColoredFrost et
+  DcMenuAction raccordés sans changement des propriétés animées ; aliases de
+  menu conservés pour compatibilité. Aucun rythme d’ouverture, déplacement,
+  loading ou scroll n’est généralisé (Design System § 6.1) ;
+
 - actions icône/texte, standard/dense et destructive ;
 - champs Search, texte et nombre dense capacité 3 ;
 - contrôle compact, Rack, choix segmenté et nombre compact libellé ;
@@ -127,6 +134,10 @@ Le dépôt contient maintenant :
   exclu du registre stable ;
 - une suite de tests génériques, complétée par les contrats edge-fade et une
   procédure runtime reproductible (voir `SCROLL_AREA_EDGE_FADE_VALIDATION.md`) ;
+- les garde-fous de rythme d’état dans
+  `tests/state-transition-foundations-contract.test.ts` et le runner catalogue
+  `tests/browser/state-transition.runtime.js` (Playwright CLI `run-code --filename`) :
+  thèmes sombre/clair, propriétés, interactions réelles et alias de compatibilité ;
 - un validateur design system normal/strict sans baseline ni fingerprint ;
 - un validateur de frontières du package ;
 - un contrôle de tarball et un smoke d'installation hors workspace.

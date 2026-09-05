@@ -7,6 +7,9 @@ const commonTokens = [
   '--dc-space-panel', '--dc-space-content', '--dc-material-border-width',
 ] as const
 
+const stateTransitionTokens = ['--dc-state-transition-duration', '--dc-state-transition-easing'] as const
+const stateTransitionFoundations = ['state-transition-duration', 'state-transition-easing'] as const
+
 export const UI_CATALOG = [
   {
     id: 'liquid-panel', role: 'Grand panneau structurel', material: 'liquid', status: 'stable',
@@ -26,22 +29,22 @@ export const UI_CATALOG = [
   },
   {
     id: 'frost-panel', role: 'Sous-panneau Frost', material: 'frost', status: 'stable',
-    variants: ['panel'], allowedProps: ['as', 'surface', 'variant'], tokenRefs: commonTokens,
-    foundationRefs: ['frost-base', 'frost-rim', 'radius-action', 'material-border-width', 'integer-geometry'],
+    variants: ['panel'], allowedProps: ['as', 'surface', 'variant'], tokenRefs: [...commonTokens, ...stateTransitionTokens],
+    foundationRefs: [...stateTransitionFoundations, 'frost-base', 'frost-rim', 'radius-action', 'material-border-width', 'integer-geometry'],
     states: ['idle', 'cursor-proximity'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#3-frost',
     forbiddenCustomizations: ['seconde bordure', 'gradient local', 'ombre ad hoc'],
   },
   {
     id: 'frost-overlay', role: 'Dialogue Frost', material: 'frost-overlay', status: 'stable',
-    variants: ['dialog'], allowedProps: ['as'], tokenRefs: commonTokens,
-    foundationRefs: ['frost-stacked-base', 'frost-rim', 'radius-action', 'material-border-width', 'integer-geometry'],
+    variants: ['dialog'], allowedProps: ['as'], tokenRefs: [...commonTokens, ...stateTransitionTokens],
+    foundationRefs: [...stateTransitionFoundations, 'frost-stacked-base', 'frost-rim', 'radius-action', 'material-border-width', 'integer-geometry'],
     states: ['open', 'cursor-proximity'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#33-frost-overlay',
     forbiddenCustomizations: ['matériau Liquid', 'fond différent par dialogue'],
   },
   {
     id: 'frost-action', role: 'Action standard', material: 'frost', status: 'stable',
-    variants: ['icon', 'icon-dense', 'icon-destructive', 'text-neutral', 'text-compact-colored-danger'], allowedProps: ['type', 'tone', 'variant', 'density', 'material', 'semanticState'], tokenRefs: ['--dc-radius-action', '--dc-radius-compact', '--dc-control-compact-height', '--dc-gray-024-243', '--dc-frost-colored-base', '--dc-frost-action-pressed-bg', '--dc-gray-040-235', '--dc-gray-255-000', '--dc-frost-action-shadow', '--dc-action-icon-size', '--dc-type-label', '--dc-type-content', '--dc-action-text-icon-size', '--dc-action-text-padding-inline', '--dc-action-text-gap', '--dc-gray-245-005', '--dc-danger', '--dc-deemphasized-opacity'],
-    foundationRefs: ['frost-base', 'frost-rim', 'radius-action', 'radius-compact', 'control-compact-height', 'material-border-width', 'focus', 'frost-selected-base', 'deemphasized-opacity', 'type-label-ui', 'type-content-ui', 'numeric-tabular', 'text-primary', 'danger', 'integer-geometry'],
+    variants: ['icon', 'icon-dense', 'icon-destructive', 'text-neutral', 'text-compact-colored-danger'], allowedProps: ['type', 'tone', 'variant', 'density', 'material', 'semanticState'], tokenRefs: [...stateTransitionTokens, '--dc-radius-action', '--dc-radius-compact', '--dc-control-compact-height', '--dc-gray-024-243', '--dc-frost-colored-base', '--dc-frost-action-pressed-bg', '--dc-gray-040-235', '--dc-gray-255-000', '--dc-frost-action-shadow', '--dc-action-icon-size', '--dc-type-label', '--dc-type-content', '--dc-action-text-icon-size', '--dc-action-text-padding-inline', '--dc-action-text-gap', '--dc-gray-245-005', '--dc-danger', '--dc-deemphasized-opacity'],
+    foundationRefs: [...stateTransitionFoundations, 'frost-base', 'frost-rim', 'radius-action', 'radius-compact', 'control-compact-height', 'material-border-width', 'focus', 'frost-selected-base', 'deemphasized-opacity', 'type-label-ui', 'type-content-ui', 'numeric-tabular', 'text-primary', 'danger', 'integer-geometry'],
     states: ['idle', 'hover', 'focus-visible', 'pressed', 'disabled'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#34-frost-action',
     forbiddenCustomizations: ['hauteur hors contrat', 'rayon local', 'taille de glyph locale', 'foreground destructif local', 'lueur cursor locale', 'recette hover visuelle locale'],
   },
@@ -75,14 +78,14 @@ export const UI_CATALOG = [
   },
   {
     id: 'frost-compact-control', role: 'Contrôle compact', material: 'frost', status: 'stable',
-    variants: ['icon', 'tag'], allowedProps: ['type', 'depth'], tokenRefs: ['--dc-control-compact-height', '--dc-radius-compact', '--dc-gray-024-243', '--dc-gray-030-240', '--dc-gray-050-230', '--dc-gray-040-235', '--dc-type-content', '--dc-deemphasized-opacity'],
-    foundationRefs: ['frost-base', 'frost-stacked-base', 'frost-selected-base', 'frost-rim', 'control-compact-height', 'radius-compact', 'material-border-width', 'type-content-ui', 'deemphasized-opacity'],
+    variants: ['icon', 'tag'], allowedProps: ['type', 'depth'], tokenRefs: [...stateTransitionTokens, '--dc-control-compact-height', '--dc-radius-compact', '--dc-gray-024-243', '--dc-gray-030-240', '--dc-gray-050-230', '--dc-gray-040-235', '--dc-type-content', '--dc-deemphasized-opacity'],
+    foundationRefs: [...stateTransitionFoundations, 'frost-base', 'frost-stacked-base', 'frost-selected-base', 'frost-rim', 'control-compact-height', 'radius-compact', 'material-border-width', 'type-content-ui', 'deemphasized-opacity'],
     states: ['idle', 'selected', 'hover', 'disabled'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#36-controles-compacts',
     forbiddenCustomizations: ['hauteur non canonique', 'matériau local'],
   },
   {
     id: 'frost-compact-rack', role: 'Rack compact', material: 'frost', status: 'stable',
-    variants: ['class', 'tag'], allowedProps: [], tokenRefs: ['--dc-radius-action', '--dc-space-compact-inset'], foundationRefs: ['frost-base', 'frost-rim', 'radius-action', 'material-border-width', 'integer-geometry'],
+    variants: ['class', 'tag'], allowedProps: [], tokenRefs: [...stateTransitionTokens, '--dc-radius-action', '--dc-space-compact-inset'], foundationRefs: [...stateTransitionFoundations, 'frost-base', 'frost-rim', 'radius-action', 'material-border-width', 'integer-geometry'],
     states: ['idle', 'selected'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#36-controles-compacts',
     forbiddenCustomizations: ['inset différent', 'frost supplémentaire entre les enfants'],
   },
@@ -116,8 +119,8 @@ export const UI_CATALOG = [
   },
   {
     id: 'frost-colored', role: 'Frost coloré sémantique', material: 'frost-colored', status: 'stable',
-    variants: ['icon-dominant', 'set-dominant', 'preset-gradient'], allowedProps: ['profile', 'accentLevel', 'pressed', 'pressable', 'semanticState', 'emissionMode', 'radius'], tokenRefs: ['--dc-gray-024-243', '--dc-frost-colored-base', '--dc-gray-040-235', '--dc-gray-255-000', '--dc-danger', '--dc-legendary-cyan', '--dc-legendary-neutral', '--dc-legendary-pink', '--dc-radius-action', '--dc-radius-compact', '--dc-material-border-width'],
-    foundationRefs: ['frost-base', 'frost-rim', 'focus', 'danger', 'legendary-cyan', 'legendary-neutral', 'legendary-pink', 'radius-action', 'radius-compact', 'material-border-width'],
+    variants: ['icon-dominant', 'set-dominant', 'preset-gradient'], allowedProps: ['profile', 'accentLevel', 'pressed', 'pressable', 'semanticState', 'emissionMode', 'radius'], tokenRefs: [...stateTransitionTokens, '--dc-gray-024-243', '--dc-frost-colored-base', '--dc-gray-040-235', '--dc-gray-255-000', '--dc-danger', '--dc-legendary-cyan', '--dc-legendary-neutral', '--dc-legendary-pink', '--dc-radius-action', '--dc-radius-compact', '--dc-material-border-width'],
+    foundationRefs: [...stateTransitionFoundations, 'frost-base', 'frost-rim', 'focus', 'danger', 'legendary-cyan', 'legendary-neutral', 'legendary-pink', 'radius-action', 'radius-compact', 'material-border-width'],
     states: ['neutral', 'tinted', 'asserted', 'danger-masks-identity-topology-and-suspends-emitter', 'hover-visually-stable', 'pressed-preserves-accent-level', 'focus-visible'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#4-frost-colorés',
     forbiddenCustomizations: ['glow CSS coloré extérieur', 'cursor light', 'pressed sur un toggle persistant', 'portée ou intensité de lumière locale', 'normalisation locale multi-émetteur', 'couleur calculée dans le moteur Liquid', 'vocabulaire métier dans le package commun', 'gap ou géométrie de consommateur dans le matériau'],
   },
@@ -137,8 +140,8 @@ export const UI_CATALOG = [
   },
   {
     id: 'menu-action', role: 'Ligne d’action ponctuelle de menu', material: 'frost', status: 'stable',
-    variants: ['compact', 'compact-destructive'], allowedProps: ['label', 'icon', 'destructive', 'disabled', 'type'], tokenRefs: ['--dc-gray-024-243', '--dc-gray-050-230', '--dc-gray-040-235', '--dc-gray-255-000', '--dc-danger', '--dc-deemphasized-opacity', '--dc-radius-action', '--dc-menu-action-padding-inline', '--dc-menu-action-transition-duration', '--dc-menu-action-transition-easing', '--dc-space-content', '--dc-action-icon-size', '--dc-type-content'],
-    foundationRefs: ['frost-base', 'frost-selected-base', 'frost-rim', 'focus', 'danger', 'deemphasized-opacity', 'radius-action', 'material-border-width', 'space-content', 'type-content-ui', 'integer-geometry'],
+    variants: ['compact', 'compact-destructive'], allowedProps: ['label', 'icon', 'destructive', 'disabled', 'type'], tokenRefs: [...stateTransitionTokens, '--dc-gray-024-243', '--dc-gray-050-230', '--dc-gray-040-235', '--dc-gray-255-000', '--dc-danger', '--dc-deemphasized-opacity', '--dc-radius-action', '--dc-menu-action-padding-inline', '--dc-menu-action-transition-duration', '--dc-menu-action-transition-easing', '--dc-space-content', '--dc-action-icon-size', '--dc-type-content'],
+    foundationRefs: [...stateTransitionFoundations, 'frost-base', 'frost-selected-base', 'frost-rim', 'focus', 'danger', 'deemphasized-opacity', 'radius-action', 'material-border-width', 'space-content', 'type-content-ui', 'integer-geometry'],
     states: ['idle', 'hover', 'focus-visible', 'pressed', 'disabled', 'destructive'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#35-templates-de-composition',
     forbiddenCustomizations: ['variante descriptive', 'sous-texte', 'ombre locale', 'ripple', 'cursor light', 'foreground destructif local'],
   },
