@@ -72,6 +72,15 @@ import '@dofus-companion/ui/styles.css'
 import { DcAction, DcField, DcScrollArea } from '@dofus-companion/ui'
 ```
 
+`DcScrollArea` conserve `visualCue="rail"` par défaut (axes et gaps
+historiques). Sa variante stable `visualCue="edge-fade"` est verticale,
+sans couloir de rail, avec un masque linéaire fixe de 32 px. Elle n'accepte ni
+gap ni profondeur libre. À hauteur ≤ 64 px, seul le masque est neutralisé.
+Voir le [contrat Scroll](./docs/DOFUS_APP_DESIGN_SYSTEM.md#8-scroll-marges-et-densité).
+L'ancien export `DcExperimentalEdgeBlurScrollArea` reste disponible sous
+`./experimental`, **EXPERIMENTAL / DEPRECATION CANDIDATE**, sans dépendance
+du stable vers l'expérimental.
+
 Exports déclarés actuellement :
 
 - `@dofus-companion/ui`

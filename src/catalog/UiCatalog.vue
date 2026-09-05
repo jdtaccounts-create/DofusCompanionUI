@@ -21,6 +21,7 @@ import DcMenuAction from "../primitives/DcMenuAction.vue";
 import DcTooltip from "../primitives/DcTooltip.vue";
 import DcSegmentedChoice from "../primitives/DcSegmentedChoice.vue";
 import EdgeBlurScrollLab from "./EdgeBlurScrollLab.vue";
+import ScrollAreaSpecimens from "./ScrollAreaSpecimens.vue";
 
 const themes = [
   { id: "dark", label: "Mode sombre" },
@@ -799,7 +800,8 @@ function returnToComponent() {
                 </DcScrollArea>
               </section>
             </div>
-            <template #states><p>Tabuler dans le viewport, utiliser molette/flèches puis glisser le pouce. Le rail est absent sans overflow.</p></template
+            <ScrollAreaSpecimens />
+            <template #states><p>Rail par défaut : molette, clavier et pouce draggable. Edge-fade : tester haut/milieu/bas, mutations et parcours Tab dans les contrôles réels. À 64 px ou moins, seul le masque est neutralisé.</p></template
           ></CatalogComponentCard
           ><section :id="`catalog-${theme.id}-scroll-edge-lab`" class="catalog-section catalog-edge-blur-scroll-section">
             <EdgeBlurScrollLab />

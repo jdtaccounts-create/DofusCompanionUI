@@ -35,7 +35,7 @@ catalogue ne suffit pas à lui seul.
 | `frost-overlay` | Frost Overlay | stable | Petite surface bloquante empilée. |
 | `frost-action` | Frost / Frost coloré composé | stable | Action icône ou texte, densité standard/dense et sémantiques déclarées. |
 | `frost-field` | Frost | stable | Champ Search, texte natif et nombre dense capacité 3. |
-| `scroll-area` | Composition | stable | Scroll vertical/horizontal, couloir 8 ou 14, sans layout shift. |
+| `scroll-area` | Composition | stable | `visualCue="rail"` par défaut, axes vertical/horizontal/both et couloir 8/14 ; `edge-fade` vertical sans couloir, masque linéaire fixe 32 px. |
 | `segmented-choice` | Frost coloré | stable | Choix exclusif générique à N options. |
 | `compact-labeled-number` | Frost | stable | Coque unique label + valeur numérique compacte. |
 | `frost-compact-control` | Frost | stable | Contrôle compact base/stacked et sélection neutre. |
@@ -62,6 +62,24 @@ Les statuts sont exclusifs :
 dans un dépôt consommateur.
 
 ## Fondations principales
+
+### Scroll : deux signaux stables
+
+```vue
+<DcScrollArea label="Liste" :gap="14">…</DcScrollArea>
+<DcScrollArea label="Liste" visual-cue="edge-fade">…</DcScrollArea>
+```
+
+Edge-fade n'accepte ni gap, ni profondeur libre, ni blur/fragments. Sa
+fondation spécifique est `--dc-scroll-edge-fade-depth` (32 px). Sans overflow,
+aucun masque. À hauteur ≤ 64 px, seul le masque est neutralisé ; le scroll
+reste fonctionnel sans rail automatique. Les futurs consommateurs atteignant
+réellement ce seuil exigent un audit dédié, pas une règle responsive implicite.
+
+Le specimen Scroll compare rail et edge-fade, avec grand bloc, contrôles
+focusables, contenu mutable et garde-fou 80/64/48. Le mode rail demeure le
+défaut global. L'export séparé `DcExperimentalEdgeBlurScrollArea` reste
+EXPERIMENTAL / DEPRECATION CANDIDATE ; le rapport du V6 rejeté est archivé.
 
 ### Typographie
 

@@ -130,6 +130,8 @@
   /* La piste ne peint rien. Le pouce stable consomme directement le
      pigment gris secondaire canonique, sans token de couleur Scroll dédié. */
   --dc-scroll-track: transparent;
+  /* DcScrollArea edge-fade only: perceptual continuation depth, never spacing. */
+  --dc-scroll-edge-fade-depth: 32px;
   --dc-space-compact-inset: 3px;
   --dc-material-border-width: 1px;
   --dc-catalog-backdrop: rgb(8 9 11);

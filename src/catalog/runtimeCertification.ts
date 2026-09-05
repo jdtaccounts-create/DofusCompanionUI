@@ -88,7 +88,11 @@ const runtimeLinks = (componentId: keyof typeof CONTRACT_ID_BY_COMPONENT): Runti
       property: line.label,
       foundationId: line.foundationId,
       token: UI_FOUNDATION_BY_ID.get(line.foundationId)?.token,
-      selector: target.selector,
+      selector: componentId === 'scroll-area' && line.foundationId === 'scroll-edge-fade-depth'
+        ? '.dc-scroll-area[data-visual-cue="edge-fade"] > .dc-scroll-area__viewport'
+        : componentId === 'scroll-area' && ['focus', 'material-border-width'].includes(line.foundationId)
+          ? '.dc-scroll-area[data-visual-cue="edge-fade"]'
+          : target.selector,
       implementation: target.implementation,
     }))
 }

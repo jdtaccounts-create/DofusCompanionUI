@@ -189,6 +189,10 @@ export const UI_FOUNDATIONS: readonly CatalogFoundation[] = [
     sourceName: 'Contrat Scroll canonique', sourceReference: 'Design System § 8', properties: [inherited('Gap 8', 'space-content'), inherited('Gap 14', 'space-panel'), { label: 'Rail dérivé', dark: '8 px → 4 px ; 14 px → 6 px' }, { label: 'Centrage dérivé', dark: '2 px / 2 px ; 4 px / 4 px' }, { label: 'Réservation de place', dark: 'Interdite : le viewport garde la même géométrie avec ou sans overflow' }],
   },
   {
+    id: 'scroll-edge-fade-depth', category: 'Règles de géométrie', name: 'Profondeur du signal edge-fade', token: '--dc-scroll-edge-fade-depth', dark: '32 px', light: '32 px', role: 'Profondeur perceptuelle fixe d’une bande alpha linéaire de continuation verticale.', scope: 'DcScrollArea edge-fade uniquement ; ni spacing, ni padding, ni prop de profondeur libre.', status: 'component-specific',
+    sourceName: 'Contrat Scroll edge-fade', sourceReference: 'tokens/theme.css · Design System § 8', properties: [{ label: 'Courbe', dark: 'Linéaire' }, { label: 'Garde technique', dark: 'Hauteur ≤ deux bandes : aucun masque, scroll intact, sans rail' }],
+  },
+  {
     id: 'control-compact-height', category: 'Règles de géométrie', name: 'Hauteur de contrôle compact', token: '--dc-control-compact-height', dark: '28 px', light: '28 px', role: 'Hauteur extérieure d’une coque de contrôle compact.', scope: 'Fondation commune des primitives compactes ; ne décrit ni une ligne de contenu ni une surface passive.', status: 'stable',
     sourceName: 'Géométrie compacte', sourceReference: 'tokens/theme.css · Design System § 3.B', properties: [{ label: 'Hauteur extérieure', dark: '28 px' }, { label: 'Portée', dark: 'DcCompactControl, DcSegmentedChoice, DcCompactLabeledNumber, DcField text / number dense, DcAction icon dense et DcAction text compact coloré' }, { label: 'Compatibilité', dark: '--dc-field-number-dense-height reste un alias de compatibilité, sans valeur physique propre' }],
   },

@@ -7,6 +7,11 @@
 
 ## API expérimentale extraite
 
+Statut actuel : **EXPERIMENTAL / DEPRECATION CANDIDATE**. L'export et le
+comportement restent inchangés pour les consommateurs existants. Le contrat
+stable distinct `DcScrollArea visualCue="edge-fade"` (§ 8 du Design System)
+ne dépend pas de cette API. La migration précède tout retrait futur.
+
 `DcExperimentalEdgeBlurScrollArea` porte un viewport vertical autonome, avec
 scroll natif masqué, focus clavier et région ARIA nommée. Le consommateur
 fournit `label`, `edgeDepth`, `maxBlur` et, seulement s'il veut activer le

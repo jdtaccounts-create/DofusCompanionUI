@@ -26,7 +26,9 @@ Exports actuels :
 - `./experimental` → `dist/experimental/index.js` + déclarations ; surface
   explicitement expérimentale, hors registre stable. Elle inclut
   `DcExperimentalEdgeBlurScrollArea`, dont `edgeFadeDepth=0` conserve V4 bis
-  sans fade ; toute profondeur positive reste une recherche locale.
+  sans fade ; toute profondeur positive de cette API reste une recherche locale.
+  Statut : **EXPERIMENTAL / DEPRECATION CANDIDATE**, export maintenu pour
+  compatibilité des consommateurs non encore migrés.
 
 Le dépôt est désormais autonome techniquement, tout en restant privé et non
 publié.
@@ -89,7 +91,9 @@ publie ni API, ni géométrie, ni recette.
 - `dense-data` ;
 - `dense-stat-line` ;
 - `dense-stat-readout` ;
-- géométrie de scroll gap 8/gap 14 ;
+- scroll rail par défaut, gap 8/gap 14 et axes historiques ; variante stable
+  `visualCue="edge-fade"` verticale, linéaire fixe 32 px, zéro inset de rail,
+  aucun blur/fragment ; garde technique sans masque à hauteur ≤ 64 px ;
 - contrats et fondations du catalogue.
 
 ### Renderer Liquid
@@ -121,7 +125,8 @@ Le dépôt contient maintenant :
   Git ;
 - six exports distribuables, dont un sous-chemin expérimental explicitement
   exclu du registre stable ;
-- une suite de 61 tests génériques ;
+- une suite de tests génériques, complétée par les contrats edge-fade et une
+  procédure runtime reproductible (voir `SCROLL_AREA_EDGE_FADE_VALIDATION.md`) ;
 - un validateur design system normal/strict sans baseline ni fingerprint ;
 - un validateur de frontières du package ;
 - un contrôle de tarball et un smoke d'installation hors workspace.

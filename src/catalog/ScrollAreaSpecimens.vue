@@ -1,0 +1,67 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import DcScrollArea from '../primitives/DcScrollArea.vue'
+import DcCompactControl from '../primitives/DcCompactControl.vue'
+import DcField from '../primitives/DcField.vue'
+import DcFrostPanel from '../primitives/DcFrostPanel.vue'
+import '../materials/catalogScrollAreaSpecimens.css'
+
+const fade = ref<InstanceType<typeof DcScrollArea> | null>(null)
+const height = ref(80)
+const count = ref(3)
+const value = ref('Texte sélectionnable')
+const clicks = ref(0)
+function move(position: number) {
+  const element = fade.value?.viewportElement
+  if (element) element.scrollTop = (element.scrollHeight - element.clientHeight) * position
+}
+</script>
+
+<template>
+  <section class="catalog-scroll-cues" aria-label="Comparaison des signaux de scroll">
+    <p>Rail : position relative. Edge-fade : continuation directionnelle, linéaire, sans blur ni espace de rail.</p>
+    <div class="catalog-scroll-cues__toolbar">
+      <DcCompactControl data-scroll-move="top" @click="move(0)">Haut</DcCompactControl>
+      <DcCompactControl data-scroll-move="middle" @click="move(0.5)">Milieu</DcCompactControl>
+      <DcCompactControl data-scroll-move="bottom" @click="move(1)">Bas</DcCompactControl>
+      <DcCompactControl data-scroll-add @click="count++">Ajouter une ligne</DcCompactControl>
+      <DcCompactControl data-scroll-remove @click="count = Math.max(0, count - 1)">Retirer une ligne</DcCompactControl>
+      <span>{{ clicks }} activations</span>
+    </div>
+    <div class="catalog-scroll-cues__pair">
+      <section>
+        <h4>Rail historique · gap 14</h4>
+        <DcScrollArea label="Contenu riche avec rail" data-scroll-rich-rail class="catalog-scroll-cues__rich">
+          <div class="catalog-scroll-cues__body">
+            <DcCompactControl @click="clicks++">Action initiale</DcCompactControl>
+            <DcFrostPanel class="catalog-scroll-cues__large">Grand bloc de contenu réel, supérieur à 200 px. Aucun fragment ni duplication de ce contenu.</DcFrostPanel>
+            <DcField v-model="value" variant="text" aria-label="Texte avec rail" />
+            <p v-for="index in count" :key="index">Contenu mutable {{ index }} — une ligne ajoutée ou retirée actualise le scroll.</p>
+            <DcCompactControl @click="clicks++">Action finale</DcCompactControl>
+          </div>
+        </DcScrollArea>
+      </section>
+      <section>
+        <h4>Edge-fade vertical · 32 px</h4>
+        <DcScrollArea ref="fade" visual-cue="edge-fade" label="Contenu riche avec edge-fade" data-scroll-rich-fade class="catalog-scroll-cues__rich">
+          <div class="catalog-scroll-cues__body">
+            <DcCompactControl data-scroll-first @click="clicks++">Action initiale</DcCompactControl>
+            <DcFrostPanel class="catalog-scroll-cues__large">Grand bloc de contenu réel, supérieur à 200 px. Aucun fragment ni duplication de ce contenu.</DcFrostPanel>
+            <DcField v-model="value" variant="text" aria-label="Texte avec edge-fade" />
+            <p v-for="index in count" :key="index">Contenu mutable {{ index }} — une ligne ajoutée ou retirée actualise le scroll.</p>
+            <DcCompactControl data-scroll-last @click="clicks++">Action finale</DcCompactControl>
+          </div>
+        </DcScrollArea>
+      </section>
+    </div>
+    <h4>Sans overflow — aucun masque</h4>
+    <DcScrollArea visual-cue="edge-fade" label="Liste courte sans fade" data-scroll-short class="catalog-scroll-cues__short">Contenu entièrement lisible.</DcScrollArea>
+    <h4>Garde technique — pas un usage de composition recommandé</h4>
+    <div class="catalog-scroll-cues__toolbar">
+      <DcCompactControl v-for="size in [80, 64, 48]" :key="size" :data-scroll-height="size" @click="height = size">{{ size }} px</DcCompactControl>
+    </div>
+    <DcScrollArea visual-cue="edge-fade" label="Viewport de test du garde-fou" data-scroll-guard class="catalog-scroll-cues__guard" :style="{ height: `${height}px` }">
+      <div class="catalog-scroll-cues__body"><p v-for="index in 10" :key="index">Ligne {{ index }} — scroll toujours fonctionnel.</p></div>
+    </DcScrollArea>
+  </section>
+</template>

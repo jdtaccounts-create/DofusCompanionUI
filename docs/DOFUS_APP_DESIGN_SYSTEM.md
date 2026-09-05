@@ -458,26 +458,102 @@ et ne sont pas des alias de Danger.
 
 ## 8. Scroll, marges et densité
 
-`DcScrollArea` est l'unique primitive de scroll commune. Elle supporte les axes
-vertical et horizontal avec deux contextes :
+`DcScrollArea` est l'unique primitive de scroll commune. Deux signaux visuels
+stables sont disponibles via `visualCue="rail" | "edge-fade"`.
+
+### Rail — défaut historique inchangé
+
+Sans `visualCue`, le mode est `rail`, l'axe `vertical`, le couloir `14`.
+Ce mode supporte `axis="vertical" | "horizontal" | "both"` et `gap=8 | 14` :
 
 | Couloir | Rail | Centrage |
 | --- | --- | --- |
 | `8 px` | `4 px` | `2 / 4 / 2` |
 | `14 px` | `6 px` | `4 / 6 / 4` |
 
-Règles communes :
+Règles du rail :
 
 - track transparent ;
 - thumb `--dc-gray-165-045` ;
 - aucune flèche, ombre, glow ou cursor light ;
 - rail visible uniquement en cas d'overflow ;
 - rail superposé dans le couloir existant ;
-- aucun espace réservé et aucun layout shift ;
+- aucun espace supplémentaire réservé lors de l'overflow et aucun layout shift ;
 - wheel, clavier et drag du thumb préservés.
 
 Le choix du couloir appartient à la géométrie du conteneur hôte. Le package ne
 compense jamais un layout legacy avec une largeur conditionnelle.
+
+### Edge-fade vertical — signal de continuation
+
+`visualCue="edge-fade"` accepte seulement l'axe vertical (implicite ou explicite).
+`gap` est interdit : aucun inset/padding de rail n'est hérité, aucun rail/thumb
+n'est rendu. Le viewport remplit exactement le rectangle intérieur fourni par
+l'hôte. L'API TypeScript discrimine les deux modes ; les appels JavaScript
+incompatibles provoquent aussi une erreur explicite.
+
+La source unique `--dc-scroll-edge-fade-depth: 32px` décrit une profondeur
+perceptuelle **spécifique à ce contrat**, jamais un spacing, un padding ou une
+prop libre du consommateur. Le masque alpha spatial est **linéaire**, sans
+blur, backdrop, fragment, copie de contenu ni animation temporelle. Seul le
+viewport est masqué ; la racine portant le focus ne l'est jamais.
+
+| Contenu / position | Masque |
+| --- | --- |
+| Aucun overflow | Aucun |
+| Haut | Bande de 32 px en bas |
+| Milieu | Deux bandes de 32 px, centre opaque |
+| Bas | Bande de 32 px en haut |
+
+Les bords actifs sont dérivés indépendamment des distances au début et à la
+fin. La tolérance de mesure est bornée à `min(1 px, overflow / 4)` : un
+overflow de 1 ou 2 px ne peut pas rester classé en haut lorsqu'il est en bas.
+Cette tolérance technique n'adapte ni le masque ni sa profondeur.
+
+**Précondition et garde technique.** La composition normale suppose un
+viewport de hauteur supérieure à deux bandes. À `height <= 64 px`, le
+composant neutralise uniquement le masque : contenu lisible, scroll intact,
+aucun rail automatique. Au retour au-dessus de 64 px, le fade de 32 px
+reprend. Ce seuil est dérivé de la profondeur ; il n'est ni un minimum de
+fenêtre/panneau ni une variante recommandée. Aucune formule responsive ou
+réduction de profondeur n'est autorisée. Une future migration d'un
+consommateur réellement susceptible d'atteindre cette zone doit s'arrêter
+pour décider spécifiquement de son besoin (edge-fade, rail ou autre).
+
+### Interactions et observation
+
+Les deux modes conservent la molette/trackpad et le scroll programmatique
+natifs ; les scrollbars natives sont cachées. Les commandes clavier ne sont
+traitées que si la cible est le viewport lui-même et que `defaultPrevented`
+est faux : les inputs, boutons, liens et contrôles descendants gardent leurs
+touches. La région reste nommée par `label` et accessible par Tab.
+
+Le mode edge-fade porte son indicateur de focus sur la racine non masquée.
+`scroll-padding-block` utilise la profondeur canonique sans réserver d'espace
+géométrique. Au focus d'un descendant, un ajustement de **ce seul viewport**
+place le contrôle et son outline dans la zone lisible, dans la limite des
+extrémités natives (opaques). Un contrôle plus grand que la zone centrale est
+centré, jamais redimensionné. Sous le seuil technique le masque est absent.
+
+ResizeObserver suit le viewport et le wrapper de contenu ; mutations de
+contenu, chargement d'images, scroll natif/programmatique et changements de
+props actualisent aussi l'état. Les invalidations sont coalescées par frame,
+sans polling permanent. Les mutations de styles produites par le composant
+ne sont pas réobservées en boucle.
+
+### Stratégie de consommation
+
+Edge-fade indique une **direction de continuation**, pas une position
+quantitative. Il est privilégié pour les essais de migrations frontend
+futures, sans rendre une occurrence automatiquement COVERED. Le retrait du
+couloir de rail exige une mesure avant/après chez chaque consommateur.
+Rail reste stable, disponible et **défaut global**. Une éventuelle inversion
+du défaut exigera une décision humaine distincte après preuves en contexte.
+
+`DcExperimentalEdgeBlurScrollArea` reste exporté séparément :
+**EXPERIMENTAL / DEPRECATION CANDIDATE**. Aucun code stable ne l'importe.
+Son retrait attend la migration de ses consommateurs. Le laboratoire SVG V6
+est rejeté ; son rapport historique est conservé, pas son specimen actif.
 
 ## 9. Thèmes et contrastes
 

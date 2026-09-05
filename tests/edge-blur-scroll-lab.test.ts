@@ -27,7 +27,7 @@ test('the experimental lab offers bounded comparison presets without promoting a
     assert.ok(preset.blurPx > 0)
     assert.ok(preset.maskMidpointPercent > 0 && preset.maskMidpointPercent < 100)
   }
-  assert.deepEqual(UI_CATALOG_BY_ID.get('scroll-area')?.variants, ['vertical-gap-8', 'vertical-gap-14', 'horizontal-gap-8', 'horizontal-gap-14'])
+  assert.deepEqual(UI_CATALOG_BY_ID.get('scroll-area')?.variants, ['vertical-gap-8', 'vertical-gap-14', 'horizontal-gap-8', 'horizontal-gap-14', 'vertical-edge-fade'])
   assert.equal(UI_CATALOG_BY_ID.get('scroll-area')?.status, 'stable')
 })
 

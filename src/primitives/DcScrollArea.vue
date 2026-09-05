@@ -4,22 +4,22 @@ import {
   DC_SCROLL_AREA_CLASS,
   DC_SCROLL_AREA_CONTENT_CLASS,
   DC_SCROLL_AREA_VIEWPORT_CLASS,
+  DC_SCROLL_EDGE_FADE_DEPTH_PROPERTY,
+  canRenderDcEdgeFade,
+  deriveDcScrollEdges,
   deriveDcScrollThumb,
   hasDcScrollOverflow,
-  type DcScrollAxis,
-  type DcScrollGap,
+  ownsDcScrollKeyboard,
+  resolveDcScrollOptions,
+  type DcScrollAreaProps,
 } from './scrollAreaContract'
 
 defineOptions({ inheritAttrs: false })
 
-const props = withDefaults(defineProps<{
-  axis?: DcScrollAxis
-  gap?: DcScrollGap
-  label: string
-}>(), {
-  axis: 'vertical',
-  gap: 14,
-})
+const props = defineProps<DcScrollAreaProps>()
+const options = computed(() => resolveDcScrollOptions(props))
+const edgeFade = computed(() => options.value.visualCue === 'edge-fade')
+const root = ref<HTMLElement | null>(null)
 
 const viewport = ref<HTMLElement | null>(null)
 const content = ref<HTMLElement | null>(null)
@@ -28,6 +28,13 @@ const horizontalOverflow = ref(false)
 const verticalScrollTop = ref(0)
 const horizontalScrollLeft = ref(0)
 const draggingAxis = ref<'vertical' | 'horizontal' | null>(null)
+const viewportHeight = ref(0)
+const viewportWidth = ref(0)
+const contentHeight = ref(0)
+const contentWidth = ref(0)
+const fadeDepth = ref(0)
+const edges = computed(() => deriveDcScrollEdges(viewportHeight.value, contentHeight.value, verticalScrollTop.value))
+const fadeAllowed = computed(() => edgeFade.value && canRenderDcEdgeFade(viewportHeight.value, fadeDepth.value))
 
 defineExpose({
   get viewportElement() {
@@ -35,33 +42,41 @@ defineExpose({
   },
 })
 
-const supportsVertical = computed(() => props.axis === 'vertical' || props.axis === 'both')
-const supportsHorizontal = computed(() => props.axis === 'horizontal' || props.axis === 'both')
+const supportsVertical = computed(() => options.value.axis === 'vertical' || options.value.axis === 'both')
+const supportsHorizontal = computed(() => options.value.axis === 'horizontal' || options.value.axis === 'both')
 const verticalThumb = computed(() => {
-  const element = viewport.value
-  return deriveDcScrollThumb(element?.clientHeight ?? 0, element?.scrollHeight ?? 0, verticalScrollTop.value)
+  return deriveDcScrollThumb(viewportHeight.value, contentHeight.value, verticalScrollTop.value)
 })
 const horizontalThumb = computed(() => {
-  const element = viewport.value
-  return deriveDcScrollThumb(element?.clientWidth ?? 0, element?.scrollWidth ?? 0, horizontalScrollLeft.value)
+  return deriveDcScrollThumb(viewportWidth.value, contentWidth.value, horizontalScrollLeft.value)
 })
 
 function refresh() {
   const element = viewport.value
   if (!element) return
+  viewportHeight.value = element.clientHeight
+  viewportWidth.value = element.clientWidth
+  contentHeight.value = element.scrollHeight
+  contentWidth.value = element.scrollWidth
+  if (edgeFade.value && root.value) {
+    // Same CSS source as the mask. No second numeric depth or breakpoint.
+    fadeDepth.value = Number.parseFloat(getComputedStyle(root.value).getPropertyValue(DC_SCROLL_EDGE_FADE_DEPTH_PROPERTY))
+  }
   verticalOverflow.value = supportsVertical.value && hasDcScrollOverflow(element.clientHeight, element.scrollHeight)
   horizontalOverflow.value = supportsHorizontal.value && hasDcScrollOverflow(element.clientWidth, element.scrollWidth)
   verticalScrollTop.value = element.scrollTop
   horizontalScrollLeft.value = element.scrollLeft
 }
 
+let animationFrame = 0
 function scheduleRefresh() {
-  requestAnimationFrame(refresh)
+  if (animationFrame) return
+  animationFrame = requestAnimationFrame(() => { animationFrame = 0; refresh() })
 }
 
 function onKeydown(event: KeyboardEvent) {
   const element = viewport.value
-  if (!element) return
+  if (!element || !ownsDcScrollKeyboard(event, element)) return
   const verticalStep = Math.max(1, Math.round(element.clientHeight / 3))
   const horizontalStep = Math.max(1, Math.round(element.clientWidth / 3))
   const verticalMax = Math.max(0, element.scrollHeight - element.clientHeight)
@@ -112,6 +127,32 @@ function onKeydown(event: KeyboardEvent) {
   refresh()
 }
 
+async function onFocusin(event: FocusEvent) {
+  const element = viewport.value
+  const target = event.target
+  if (!edgeFade.value || !element || !(target instanceof HTMLElement) || target === element) return
+  await nextTick()
+  if (!element.contains(target) || document.activeElement !== target) return
+  refresh()
+  if (!fadeAllowed.value) return
+  const view = element.getBoundingClientRect()
+  const rect = target.getBoundingClientRect()
+  const style = getComputedStyle(target)
+  const outline = Math.max(0, (Number.parseFloat(style.outlineWidth) || 0) + (Number.parseFloat(style.outlineOffset) || 0))
+  const inset = fadeDepth.value + outline
+  const top = rect.top - view.top
+  const bottom = rect.bottom - view.top
+  // Move only this viewport. Oversized controls are centered, never resized.
+  if (rect.height > element.clientHeight - 2 * inset) {
+    element.scrollTop += (top + bottom - element.clientHeight) / 2
+  } else if (top < inset) {
+    element.scrollTop += top - inset
+  } else if (bottom > element.clientHeight - inset) {
+    element.scrollTop += bottom - (element.clientHeight - inset)
+  }
+  refresh()
+}
+
 function thumbStyle(axis: 'vertical' | 'horizontal') {
   const thumb = axis === 'vertical' ? verticalThumb.value : horizontalThumb.value
   return axis === 'vertical'
@@ -155,25 +196,36 @@ function startDrag(axis: 'vertical' | 'horizontal', event: PointerEvent) {
 }
 
 let observer: ResizeObserver | undefined
+let mutations: MutationObserver | undefined
 onMounted(() => {
   observer = new ResizeObserver(scheduleRefresh)
   if (viewport.value) observer.observe(viewport.value)
   if (content.value) observer.observe(content.value)
+  mutations = new MutationObserver(scheduleRefresh)
+  if (content.value) mutations.observe(content.value, { childList: true, subtree: true, characterData: true })
   nextTick(refresh)
 })
 onBeforeUnmount(() => {
   observer?.disconnect()
+  mutations?.disconnect()
+  cancelAnimationFrame(animationFrame)
   stopDrag()
 })
-watch(() => [props.axis, props.gap], () => nextTick(refresh))
+watch(options, () => { stopDrag(); nextTick(refresh) }, { immediate: true })
 </script>
 
 <template>
   <section
+    ref="root"
     v-bind="$attrs"
     :class="DC_SCROLL_AREA_CLASS"
-    :data-axis="axis"
-    :data-gap="gap"
+    :data-axis="options.axis"
+    :data-gap="options.gap"
+    :data-visual-cue="options.visualCue"
+    :data-scroll-state="edgeFade ? edges.state : undefined"
+    :data-edge-fade-guard="edgeFade && !fadeAllowed || undefined"
+    :data-fade-top="fadeAllowed && edges.top || undefined"
+    :data-fade-bottom="fadeAllowed && edges.bottom || undefined"
     :data-overflow-x="horizontalOverflow || undefined"
     :data-overflow-y="verticalOverflow || undefined"
   >
@@ -185,11 +237,13 @@ watch(() => [props.axis, props.gap], () => nextTick(refresh))
       :aria-label="label"
       @scroll="refresh"
       @keydown="onKeydown"
+      @focusin="onFocusin"
+      @load.capture="scheduleRefresh"
     >
       <div ref="content" :class="DC_SCROLL_AREA_CONTENT_CLASS"><slot /></div>
     </div>
     <div
-      v-if="verticalOverflow"
+      v-if="!edgeFade && verticalOverflow"
       class="dc-scroll-area__rail dc-scroll-area__rail--vertical"
       aria-hidden="true"
     >
@@ -201,7 +255,7 @@ watch(() => [props.axis, props.gap], () => nextTick(refresh))
       />
     </div>
     <div
-      v-if="horizontalOverflow"
+      v-if="!edgeFade && horizontalOverflow"
       class="dc-scroll-area__rail dc-scroll-area__rail--horizontal"
       aria-hidden="true"
     >
