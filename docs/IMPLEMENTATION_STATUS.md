@@ -117,6 +117,19 @@ publie ni API, ni géométrie, ni recette.
 - shaders de référence exportés ;
 - transparence hors lentille et partition LOW/HIGH portées par le renderer.
 
+Le voile Overlay déjà contractuel est réalisé par `OverlayDepthVeils` et
+`materials/liquid.css` : flou de scène transparent 10 px, sous chaque passe
+canvas et devant la scène, jamais sur le contenu ni sur Structural. Shaders,
+API publique, rayon/réserve/insets, registre et fondations sont inchangés.
+Le catalogue monte le renderer réel sur les quatre familles d'Overlay.
+
+Preuves et procédure : [`LIQUID_OVERLAY_DEPTH_VEIL.md`](./LIQUID_OVERLAY_DEPTH_VEIL.md).
+Les tests unitaires et runtime sombre/clair protègent l'ownership, la géométrie,
+les plans, les interactions et le cycle de vie. Le contrat reste STABLE ; cela
+ne certifie ni ne migre automatiquement une occurrence hôte. Un hôte avec un
+voile local préexistant ou un contenu derrière le canvas doit être migré avant
+de consommer cette correction. Validation WebView2 consommatrice encore requise.
+
 ## Compatibilité connue
 
 Les surfaces Overlay transparentes présentent une divergence confirmée entre

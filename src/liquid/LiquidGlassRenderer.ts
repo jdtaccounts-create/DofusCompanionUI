@@ -1,5 +1,6 @@
 import type { LiquidLightEmitter, LiquidOccluder, LiquidScene, LiquidSceneAdapter, LiquidSurface } from './contracts'
 import { FRAGMENT_SHADER_SOURCE, OVERLAY_FRAGMENT_SHADER_SOURCE, VERTEX_SHADER_SOURCE } from './shaders'
+import { OverlayDepthVeils } from './OverlayDepthVeils'
 
 /** Invariants historiques du shader : ne pas augmenter sans mesure. */
 export const MAX_LIQUID_LENSES = 6
@@ -130,6 +131,7 @@ interface LiquidOverlayPass {
   gl: WebGL2RenderingContext
   program: WebGLProgram
   uniforms: Record<string, WebGLUniformLocation>
+  depthVeils: OverlayDepthVeils
 }
 
 /**
@@ -209,6 +211,8 @@ export class LiquidGlassRenderer {
     cancelAnimationFrame(this.traceFrame)
     this.unsubscribeAdapter?.()
     this.traceObserver?.disconnect()
+    this.overlayPass?.depthVeils.dispose()
+    this.contextualOverlayPass?.depthVeils.dispose()
     removeEventListener('resize', this.invalidateSurfaceMetrics)
     removeEventListener('scroll', this.invalidateSurfaceMetrics, true)
     removeEventListener('pointermove', this.handlePointer)
@@ -315,7 +319,7 @@ export class LiquidGlassRenderer {
     if (!gl) return null
     const renderer = compileLiquidProgram(gl, OVERLAY_FRAGMENT_SHADER_SOURCE)
     gl.clearColor(0, 0, 0, 0)
-    return { canvas, gl, program: renderer.program, uniforms: renderer.uniforms }
+    return { canvas, gl, program: renderer.program, uniforms: renderer.uniforms, depthVeils: new OverlayDepthVeils(canvas) }
   }
 
   private renderOverlays(
@@ -326,12 +330,19 @@ export class LiquidGlassRenderer {
     occluders: ReturnType<typeof packLiquidOccluders>,
     surfaces: LiquidSurface[],
   ) {
+    // Read both stacking levels before either pass writes veil geometry.
+    const baseZ = this.overlayPass ? getComputedStyle(this.overlayPass.canvas).zIndex : 'auto'
+    const contextualZ = this.contextualOverlayPass ? getComputedStyle(this.contextualOverlayPass.canvas).zIndex : 'auto'
+    const capped = (entries: LiquidSurface[]) => entries.slice(0, MAX_LIQUID_LENSES)
     if (!this.contextualOverlayPass) {
+      this.overlayPass?.depthVeils.sync(capped(surfaces), baseZ)
       this.renderOverlayPass(this.overlayPass, width, height, ratio, emitters, occluders, surfaces, 1)
       return
     }
 
     const planes = partitionLiquidOverlaySurfaces(surfaces)
+    this.overlayPass?.depthVeils.sync(capped(planes.base), baseZ)
+    this.contextualOverlayPass.depthVeils.sync(capped(planes.contextual), contextualZ)
     this.renderOverlayPass(this.overlayPass, width, height, ratio, emitters, occluders, planes.base, 1)
     this.renderOverlayPass(this.contextualOverlayPass, width, height, ratio, emitters, occluders, planes.contextual, 2)
   }

@@ -11,3 +11,17 @@
   overflow: hidden;
   padding: var(--dc-liquid-edge-reserve);
 }
+
+/* Contract-specific depth veil, NOT a global blur foundation. The shared
+   compositor positions it before its pass canvas; the shell/slot stays clear.
+   Radius and rectangle are copied from that same LiquidSurface. */
+.dc-liquid-overlay-depth-veil {
+  position: fixed;
+  pointer-events: none;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  overflow: hidden;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}

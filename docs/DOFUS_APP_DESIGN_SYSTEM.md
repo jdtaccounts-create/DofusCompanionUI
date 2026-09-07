@@ -64,6 +64,18 @@ surface contextuelle ne remonte jamais les autres lentilles. Le voile de
 composition est transparent et peut appliquer le flou canonique de scène
 `blur(10px)` ; il ne porte aucun tint, bord ou glow supplémentaire.
 
+Ce voile est réalisé par la composition commune hybride : le renderer possède
+ses éléments DOM et leur géométrie, `materials/liquid.css` possède le
+`backdrop-filter`. Chaque voile précède le canvas de sa passe dans le même
+parent et au même niveau de stacking. L'ordre requis est **scène → voile →
+canvas Liquid → contenu de l'Overlay**. La racine `DcLiquidOverlay` reste
+transparente et sans filtre : filtrer cette racine prélèverait aussi le rim
+déjà peint derrière elle. Structural ne crée aucun voile.
+
+Les hôtes ne doivent pas ajouter un second voile historique. Les règles de
+composition, preuves runtime et limites de migration sont détaillées dans
+[`LIQUID_OVERLAY_DEPTH_VEIL.md`](./LIQUID_OVERLAY_DEPTH_VEIL.md).
+
 ### Lumière et occlusion
 
 Les émetteurs et occluders sont des entrées génériques de scène. Le package ne

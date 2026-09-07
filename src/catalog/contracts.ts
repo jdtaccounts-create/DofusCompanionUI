@@ -386,7 +386,7 @@ export const UI_CATALOG_CONTRACTS: Record<string, readonly CatalogContractLine[]
   ],
   contextMenu: [
     specific('states', 'Disponibles', 'Fermé / ouvert.'),
-    specific('material', 'Coque', 'Liquid Glass Overlay — aperçu visuel indisponible dans ce catalogue.'),
+    specific('material', 'Coque', 'Liquid Glass Overlay — témoin renderer réel, mode menu, dans la section Surfaces.'),
     foundation('geometry', 'Rayon de coque', 'radius-liquid'),
     foundation('geometry', 'Réserve d’arête', 'liquid-edge-reserve'),
     foundation('spacing', 'Inset structurel', 'space-panel'),
@@ -419,7 +419,7 @@ export const UI_CATALOG_CONTRACTS: Record<string, readonly CatalogContractLine[]
   ],
   overlayDialog: [
     specific('states', 'Disponibles', 'Fermé / ouvert dans la composition applicative.'),
-    specific('material', 'Coque', 'Liquid Glass Overlay — aperçu visuel indisponible dans ce catalogue.'),
+    specific('material', 'Coque', 'Liquid Glass Overlay — témoin renderer réel, mode dialog, dans la section Surfaces.'),
     specific('geometry', 'Header', '34 px, grille 1fr auto 1fr — spécifique au template.'),
     foundation('geometry', 'Réserve d’arête', 'liquid-edge-reserve'),
     foundation('spacing', 'Inset structurel', 'space-panel'),
@@ -429,7 +429,7 @@ export const UI_CATALOG_CONTRACTS: Record<string, readonly CatalogContractLine[]
   ],
   workspaceOverlay: [
     specific('states', 'Disponibles', 'Fermé, ouvert, cursor-lit dans le renderer partagé.'),
-    specific('material', 'Coque', 'Liquid Glass Overlay — aperçu visuel indisponible dans ce catalogue.'),
+    specific('material', 'Coque', 'Liquid Glass Overlay — témoin renderer réel, mode workspace, dans la section Surfaces.'),
     foundation('geometry', 'Rayon nominal', 'radius-liquid'),
     foundation('geometry', 'Réserve d’arête', 'liquid-edge-reserve'),
     foundation('spacing', 'Inset structurel', 'space-panel'),

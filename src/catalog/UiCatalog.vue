@@ -22,6 +22,7 @@ import DcTooltip from "../primitives/DcTooltip.vue";
 import DcSegmentedChoice from "../primitives/DcSegmentedChoice.vue";
 import EdgeBlurScrollLab from "./EdgeBlurScrollLab.vue";
 import ScrollAreaSpecimens from "./ScrollAreaSpecimens.vue";
+import LiquidOverlaySpecimen from "./LiquidOverlaySpecimen.vue";
 
 const themes = [
   { id: "dark", label: "Mode sombre" },
@@ -416,8 +417,8 @@ function returnToComponent() {
             <h3>Primitives de surface</h3>
           </div>
           <p>
-            Liquid reste explicitement sans aperçu tant que son renderer partagé
-            n’est pas intégré au catalogue.
+            Le témoin Liquid Overlay ouvre le renderer partagé sur une scène
+            contrastée, avec une référence Structural sans voile.
           </p>
         </header>
         <div class="catalog-grid">
@@ -460,11 +461,10 @@ function returnToComponent() {
             @foundation-navigate="navigateFoundation"
             ><div class="catalog-liquid-notice">
               <strong
-                >Aperçu visuel indisponible — renderer Liquid non intégré au
-                catalogue</strong
+                >Référence Structural dans le témoin Liquid Overlay</strong
               ><span
-                >Cette boîte documente uniquement l’absence d’aperçu ; elle ne
-                simule pas Liquid Glass.</span
+                >Ouvrir le témoin voisin pour voir le matériau réel ; cette
+                notice ne simule pas Liquid Glass.</span
               >
             </div>
             <template #states
@@ -477,12 +477,7 @@ function returnToComponent() {
             :theme-id="theme.id"
             specimen-label="APERÇU"
             @foundation-navigate="navigateFoundation"
-            ><div class="catalog-liquid-notice">
-              <strong
-                >Aperçu visuel indisponible — renderer Liquid non intégré au
-                catalogue</strong
-              ><span>Le placeholder ne représente pas l’optique Liquid.</span>
-            </div>
+            ><LiquidOverlaySpecimen :theme="theme.id" />
             <template #states
               ><p>Ouvert ; cursor-lit par le renderer partagé.</p></template
             ></CatalogComponentCard
@@ -1074,7 +1069,7 @@ function returnToComponent() {
                 ><span class="material-icons">more_horiz</span></DcAction
               ><span>{{
                 contextMenuOpen[theme.id]
-                  ? "Structure ouverte ; aperçu Liquid indisponible."
+                  ? "Structure ouverte ; matériau réel dans le témoin Liquid Overlay, mode menu."
                   : "Ouvrir la structure du menu."
               }}</span>
             </div>
@@ -1114,11 +1109,10 @@ function returnToComponent() {
             @foundation-navigate="navigateFoundation"
             ><div class="catalog-liquid-notice">
               <strong
-                >Aperçu visuel indisponible — renderer Liquid non intégré au
-                catalogue</strong
+                >Témoin Liquid Overlay · mode dialog</strong
               ><span
-                >Le template est stable ; cette boîte ne représente pas sa coque
-                Liquid.</span
+                >Le témoin de la section Surfaces monte ce template avec le
+                renderer partagé, un champ et un scroll imbriqué.</span
               >
             </div>
             <template #states
@@ -1134,11 +1128,10 @@ function returnToComponent() {
             @foundation-navigate="navigateFoundation"
             ><div class="catalog-liquid-notice">
               <strong
-                >Aperçu visuel indisponible — renderer Liquid non intégré au
-                catalogue</strong
+                >Témoin Liquid Overlay · mode workspace</strong
               ><span
-                >Le template de surface de travail ne représente pas sa coque
-                Liquid ici.</span
+                >Le témoin de la section Surfaces montre le voile du grand
+                workspace sans filtrer son contenu.</span
               >
             </div>
             <template #states

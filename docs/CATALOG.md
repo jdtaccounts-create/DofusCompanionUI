@@ -150,6 +150,15 @@ primitives, contrats de scène, renderer et shaders ; l'application fournit un
 adaptateur de scène sans transmettre de vocabulaire métier. L'optique WebGL
 reste hors de la certification CSS de la matrice.
 
+L'entrée `liquid-overlay` ouvre désormais `LiquidOverlaySpecimen` : scène
+contrastée, référence Structural et quatre modes réels (`direct`, `menu`,
+`dialog`, `workspace`), en sombre et clair. Les trois templates utilisent leurs
+primitives publiques et le même renderer. Le voile commun précède le verre ;
+le texte et le scroll imbriqué restent au premier plan. Les dimensions du
+témoin sont uniquement des cas de vérification, pas des dimensions normatives.
+Voir [`LIQUID_OVERLAY_DEPTH_VEIL.md`](./LIQUID_OVERLAY_DEPTH_VEIL.md) pour
+l'A/B, les garde-fous et la limite de validation WebView2.
+
 Voir
 [`compatibility/LIQUID_GRAPHITE_GANESH.md`](./compatibility/LIQUID_GRAPHITE_GANESH.md)
 pour la limite de composition navigateur connue.

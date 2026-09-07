@@ -1,0 +1,26 @@
+/* Generic witness scene, not dimensions or styling for any consumer. */
+.catalog-liquid-scene { position: fixed; inset: 0; z-index: 20000; color: var(--dc-gray-245-005); font: var(--dc-type-content); }
+.catalog-liquid-scene p { line-height: 1.5; }
+.catalog-liquid-canvas { position: fixed; inset: 0; pointer-events: none; }
+.catalog-liquid-canvas--structural { z-index: 0; }
+.catalog-liquid-canvas--base { z-index: 4; }
+.catalog-liquid-canvas--contextual { z-index: 6; }
+.catalog-liquid-scene__backdrop { position: fixed; inset: 0 0 0 320px; z-index: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; overflow: hidden; pointer-events: none; }
+.catalog-liquid-scene__backdrop > div { padding: 16px; background: repeating-linear-gradient(90deg, var(--dc-gray-024-243) 0 8px, var(--dc-gray-165-045) 8px 16px); }
+.catalog-liquid-scene__toolbar { position: fixed; inset: 24px 24px auto; z-index: 8; display: flex; align-items: center; flex-wrap: wrap; gap: var(--dc-space-content); }
+.catalog-liquid-scene__structural { position: fixed; left: 32px; top: 160px; width: 260px; height: 160px; z-index: 2; border-radius: var(--dc-radius-liquid); padding: var(--dc-liquid-content-inset); }
+.catalog-liquid-scene__direct,
+.catalog-liquid-scene__dialog,
+.catalog-liquid-scene__workspace { position: fixed; left: 340px; top: 160px; z-index: 5; }
+.catalog-liquid-scene__direct { width: 420px; height: 240px; padding: var(--dc-liquid-content-inset); }
+.catalog-liquid-scene__menu { position: fixed; left: 340px; top: 160px; z-index: 7; width: max-content; display: grid; gap: var(--dc-space-content); padding: var(--dc-liquid-content-inset); }
+.catalog-liquid-scene__dialog { width: 560px; height: 400px; }
+.catalog-liquid-scene__workspace { width: calc(100vw - 380px); height: calc(100vh - 200px); }
+.catalog-liquid-scene__scroll { height: 100%; min-height: 0; }
+.catalog-liquid-scene__content { padding: var(--dc-space-panel); }
+@media (max-width: 950px) {
+  .catalog-liquid-scene__backdrop { inset: 250px 0 0; }
+  .catalog-liquid-scene__structural { top: 140px; width: 200px; height: 100px; }
+  .catalog-liquid-scene__direct, .catalog-liquid-scene__menu, .catalog-liquid-scene__dialog, .catalog-liquid-scene__workspace { left: 32px; top: 270px; max-width: calc(100vw - 64px); }
+  .catalog-liquid-scene__workspace { width: calc(100vw - 64px); height: calc(100vh - 302px); }
+}
