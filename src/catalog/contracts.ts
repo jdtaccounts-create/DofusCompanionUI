@@ -229,7 +229,7 @@ export const UI_CATALOG_CONTRACTS: Record<string, readonly CatalogContractLine[]
     foundation('colours', 'Pouce neutre', 'text-muted'),
     foundation('colours', 'Focus hors masque', 'focus'),
     specific('interactive', 'Hover / drag', 'Curseur grab / grabbing uniquement ; aucun pigment, halo ou état spectaculaire supplémentaire.'),
-    specific('interactive', 'Clavier / focus', 'Commandes seulement si la cible est le viewport et si defaultPrevented est faux. Scroll-padding et recentrage local du contrôle focusé dans la zone lisible ; les descendants gardent leurs touches. Racine focus-within non masquée.'),
+    specific('interactive', 'Clavier / focus', 'Région nommée accessible par Tab. Rail et edge-fade : ring sur la racine non masquée uniquement si son propre viewport est focus-visible en modalité clavier ; pointeur ou focus descendant sans ring de zone. Épaisseur canonique, offset intérieur égal au bord. Commandes seulement si la cible est le viewport et defaultPrevented faux. Scroll-padding et reveal edge-fade conservés ; les descendants possèdent leurs touches et leur indicateur.'),
     specific('motion', 'Mouvement', 'Signal alpha spatial statique, sans animation ni blur ; pas de branche reduced-motion nécessaire.'),
     specific('behaviour', 'API fermée', 'visualCue rail | edge-fade. Rail : axis vertical/horizontal/both, gap 8/14. Edge-fade : vertical seulement, gap interdit, aucune profondeur configurable, aucun blur ni fragment.'),
     specific('behaviour', 'Overflow', 'Le rail n’est rendu qu’en cas de débordement ; il est superposé dans le couloir, sans déplacer le viewport.'),

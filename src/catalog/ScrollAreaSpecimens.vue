@@ -4,6 +4,8 @@ import DcScrollArea from '../primitives/DcScrollArea.vue'
 import DcCompactControl from '../primitives/DcCompactControl.vue'
 import DcField from '../primitives/DcField.vue'
 import DcFrostPanel from '../primitives/DcFrostPanel.vue'
+import DcColoredFrost from '../primitives/DcColoredFrost.vue'
+import DcAction from '../primitives/DcAction.vue'
 import '../materials/catalogScrollAreaSpecimens.css'
 
 const fade = ref<InstanceType<typeof DcScrollArea> | null>(null)
@@ -11,6 +13,7 @@ const height = ref(80)
 const count = ref(3)
 const value = ref('Texte sélectionnable')
 const clicks = ref(0)
+const focusCues = ['rail', 'edge-fade'] as const
 function move(position: number) {
   const element = fade.value?.viewportElement
   if (element) element.scrollTop = (element.scrollHeight - element.clientHeight) * position
@@ -52,6 +55,24 @@ function move(position: number) {
             <DcCompactControl data-scroll-last @click="clicks++">Action finale</DcCompactControl>
           </div>
         </DcScrollArea>
+      </section>
+    </div>
+    <h4>Ownership du focus — zone ou contrôle, jamais les deux</h4>
+    <p>Cliquer une carte ne dessine aucun rectangle de zone. Depuis « Entrer au clavier », Tab cible le viewport : son ring apparaît, puis les flèches/PageDown défilent. Tab suivant : seule la carte porte son focus ; elle est révélée hors du fade.</p>
+    <div class="catalog-scroll-cues__pair">
+      <section v-for="cue in focusCues" :key="cue" :data-scroll-focus-specimen="cue">
+        <h4>{{ cue }}</h4>
+        <DcAction variant="text" data-scroll-focus-entry>Entrer au clavier</DcAction>
+        <DcScrollArea :visual-cue="cue" :label="`Navigation clavier ${cue}`" class="catalog-scroll-cues__rich" data-scroll-focus-zone>
+          <div class="catalog-scroll-cues__body">
+            <div class="catalog-scroll-cues__focus-space" aria-hidden="true" />
+            <DcColoredFrost as="button" type="button" pressable data-scroll-focus-first class="catalog-scroll-cues__focus-card" @click="clicks++">Premier contrôle</DcColoredFrost>
+            <DcColoredFrost as="button" type="button" pressable data-scroll-focus-oversized class="catalog-scroll-cues__focus-card catalog-scroll-cues__focus-card--oversized" @click="clicks++">Contrôle plus haut que la zone nette — révélé par centrage, sans redimensionnement.</DcColoredFrost>
+            <DcColoredFrost as="button" type="button" pressable data-scroll-focus-last class="catalog-scroll-cues__focus-card" @click="clicks++">Dernier contrôle</DcColoredFrost>
+            <div class="catalog-scroll-cues__focus-space" aria-hidden="true" />
+          </div>
+        </DcScrollArea>
+        <DcAction variant="text" data-scroll-focus-exit>Sortir de la zone</DcAction>
       </section>
     </div>
     <h4>Sans overflow — aucun masque</h4>

@@ -10,3 +10,7 @@
 .catalog-scroll-cues__large { min-height: 224px; padding: var(--dc-space-content); line-height: 1.5; }
 .catalog-scroll-cues__short { height: 96px; }
 .catalog-scroll-cues__guard { width: 100%; }
+/* Test envelopes only: ordinary and oversized focus targets, not API sizes. */
+.catalog-scroll-cues__focus-card { min-height: 52px; padding: var(--dc-space-content); font: var(--dc-type-content); line-height: 1.5; color: var(--dc-gray-245-005); }
+.catalog-scroll-cues__focus-card--oversized { height: 240px; }
+.catalog-scroll-cues__focus-space { height: 120px; }

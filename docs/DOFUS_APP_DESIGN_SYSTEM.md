@@ -595,7 +595,22 @@ traitées que si la cible est le viewport lui-même et que `defaultPrevented`
 est faux : les inputs, boutons, liens et contrôles descendants gardent leurs
 touches. La région reste nommée par `label` et accessible par Tab.
 
-Le mode edge-fade porte son indicateur de focus sur la racine non masquée.
+**Ownership du focus (rail et edge-fade).** Le viewport conserve `tabindex=0`,
+`role=region` et le nom fourni par `label`. Seul son propre focus-visible en
+modalité clavier déclenche le ring de zone : pigment Focus canonique
+`--dc-gray-255-000`, épaisseur `--dc-material-border-width`, offset intérieur
+égal à cette épaisseur. La racine non masquée dessine cet unique ring ; le
+viewport n'ajoute aucun outline natif. Il n'y a aucun changement de géométrie.
+
+La modalité pointer/clavier vient de `focusModality.ts`, partagée avec les
+actions/champs ; PageUp/PageDown appartiennent aux touches de navigation.
+Le sélecteur vise uniquement le **viewport enfant direct** focus-visible,
+jamais `:focus-within`. Un clic sur la zone ne fabrique pas un focus clavier.
+Un descendant focalisé, par pointeur ou clavier, possède son propre indicateur
+selon son contrat : aucun ring n'est propagé au scroll parent. Un scroll
+imbriqué ne déclenche donc pas le ring de ses ancêtres. Aucun prop de focus
+ni nouvelle fondation n'est exposé.
+
 `scroll-padding-block` utilise la profondeur canonique sans réserver d'espace
 géométrique. Au focus d'un descendant, un ajustement de **ce seul viewport**
 place le contrôle et son outline dans la zone lisible, dans la limite des

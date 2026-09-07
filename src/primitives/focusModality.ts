@@ -1,6 +1,6 @@
 /**
  * Le navigateur peut conserver `:focus-visible` après un clic selon son hôte
- * ou son historique de navigation. DcAction rend donc explicitement la
+ * ou son historique de navigation. Les primitives rendent donc explicitement la
  * modalité qui a conduit au focus : le style canonique ne peut apparaître
  * qu'après une interaction clavier.
  */
@@ -11,7 +11,7 @@ export function ensureDcFocusModality(): void {
   installed = true
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Tab' || event.key.startsWith('Arrow') || event.key === 'Home' || event.key === 'End') {
+    if (event.key === 'Tab' || event.key.startsWith('Arrow') || event.key === 'Home' || event.key === 'End' || event.key === 'PageUp' || event.key === 'PageDown') {
       document.documentElement.dataset.dcInputModality = 'keyboard'
     }
   }, true)

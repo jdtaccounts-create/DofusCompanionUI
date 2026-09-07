@@ -106,7 +106,7 @@ test('edge-fade has one canonical source, matching linear viewport masks and no 
   assert.match(primitive, /@focusin="onFocusin"/)
   assert.match(primitive, /ownsDcScrollKeyboard\(event, element\)/)
   assert.doesNotMatch(primitive, /setInterval|data-dc-experimental/)
-  assert.match(css, /:focus-within \{\s*outline:/)
+  assert.doesNotMatch(css, /:focus-within/)
   assert.match(css, /scroll-padding-block: var\(--dc-scroll-edge-fade-depth\)/)
   assert.match(readRepositoryFile('src/index.ts'), /DcScrollAreaProps, DcScrollVisualCue/)
 })
@@ -114,5 +114,23 @@ test('edge-fade has one canonical source, matching linear viewport masks and no 
 test('runtime certification targets the actual masked viewport and unmasked focus root', () => {
   const links = RUNTIME_CERTIFICATION_MATRIX.find(entry => entry.componentId === 'scroll-area')!.foundations
   assert.equal(links.find(link => link.foundationId === 'scroll-edge-fade-depth')?.selector, '.dc-scroll-area[data-visual-cue="edge-fade"] > .dc-scroll-area__viewport')
-  assert.equal(links.find(link => link.foundationId === 'focus')?.selector, '.dc-scroll-area[data-visual-cue="edge-fade"]')
+  assert.equal(links.find(link => link.foundationId === 'focus')?.selector, '.dc-scroll-area')
+})
+
+test('both scroll cues draw one unmasked ring only for their own keyboard-focused viewport', () => {
+  const primitive = readRepositoryFile('src/primitives/DcScrollArea.vue')
+  const css = readRepositoryFile('src/materials/scroll.css')
+  assert.match(primitive, /import \{ ensureDcFocusModality \} from '\.\/focusModality'/)
+  assert.match(primitive, /onMounted\(\(\) => \{\s*ensureDcFocusModality\(\)/)
+  assert.match(primitive, /tabindex="0"\s+role="region"\s+:aria-label="label"/)
+  assert.match(css, /:root\[data-dc-input-modality='keyboard'\] \.dc-scroll-area:has\(> \.dc-scroll-area__viewport:focus-visible\) \{\s*outline: var\(--dc-material-border-width\) solid var\(--dc-gray-255-000\);\s*outline-offset: calc\(-1 \* var\(--dc-material-border-width\)\);/)
+  assert.equal([...css.matchAll(/outline:\s*var\(--dc-material-border-width\)/g)].length, 1)
+  assert.doesNotMatch(css, /:focus-within/)
+  const entry = UI_CATALOG_BY_ID.get('scroll-area')!
+  assert.ok(entry.states.includes('viewport-focus-visible'))
+  assert.ok(entry.states.includes('descendant-focus-reveal'))
+  assert.deepEqual(entry.allowedProps, ['visualCue', 'axis', 'gap', 'label'])
+  const specimen = readRepositoryFile('src/catalog/ScrollAreaSpecimens.vue')
+  assert.match(specimen, /data-scroll-focus-specimen/)
+  assert.match(specimen, /DcColoredFrost as="button"[\s\S]*data-scroll-focus-oversized/)
 })

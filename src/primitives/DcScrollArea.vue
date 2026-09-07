@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { ensureDcFocusModality } from './focusModality'
 import {
   DC_SCROLL_AREA_CLASS,
   DC_SCROLL_AREA_CONTENT_CLASS,
@@ -198,6 +199,7 @@ function startDrag(axis: 'vertical' | 'horizontal', event: PointerEvent) {
 let observer: ResizeObserver | undefined
 let mutations: MutationObserver | undefined
 onMounted(() => {
+  ensureDcFocusModality()
   observer = new ResizeObserver(scheduleRefresh)
   if (viewport.value) observer.observe(viewport.value)
   if (content.value) observer.observe(content.value)

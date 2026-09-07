@@ -91,6 +91,15 @@ focusables, contenu mutable et garde-fou 80/64/48. Le mode rail demeure le
 défaut global. L'export séparé `DcExperimentalEdgeBlurScrollArea` reste
 EXPERIMENTAL / DEPRECATION CANDIDATE ; le rapport du V6 rejeté est archivé.
 
+Le specimen « Ownership du focus » compare aussi deux vraies zones avec
+actions et cartes Frost interactives, en sombre/clair. Tab depuis « Entrer au
+clavier » cible la région nommée : son viewport est focusable pour les touches
+de navigation et le ring canonique apparaît sur la racine non masquée. Tab
+suivant ou clic sur une carte : seul le descendant possède son focus, aucun
+rectangle de zone. Clic sur le viewport : aucun faux ring clavier. Le reveal
+edge-fade reste actif en haut/bas et centre les contrôles trop hauts sans les
+redimensionner. Aucune nouvelle prop ni changement de profondeur 32 px/inset.
+
 ### Typographie
 
 - police : `--dc-font-ui` ;

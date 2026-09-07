@@ -106,6 +106,15 @@ publie ni API, ni géométrie, ni recette.
 - scroll rail par défaut, gap 8/gap 14 et axes historiques ; variante stable
   `visualCue="edge-fade"` verticale, linéaire fixe 32 px, zéro inset de rail,
   aucun blur/fragment ; garde technique sans masque à hauteur ≤ 64 px ;
+- focus ScrollArea corrigé pour rail et edge-fade : viewport nommé/focusable
+  conservé, ring canonique sur la racine uniquement pour le focus-visible
+  clavier de son viewport direct, jamais propagé depuis un descendant. Modalité
+  commune avec actions/champs, PageUp/PageDown inclus ; focus reveal inchangé.
+  Specimens interactifs sombre/clair et preuves dans
+  `tests/browser/scroll-focus.runtime.js` et `SCROLL_AREA_EDGE_FADE_VALIDATION.md`.
+  Validation humaine du specimen « Ownership du focus » acquise au checkpoint :
+  ring de zone au clavier sur le viewport uniquement, bords correctement épousés.
+  Validation des consommateurs desktop distincte, après repin du package ;
 - contrats et fondations du catalogue.
 
 ### Renderer Liquid

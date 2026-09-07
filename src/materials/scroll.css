@@ -25,6 +25,15 @@
   min-height: 0;
   overflow: auto;
   scrollbar-width: none;
+  /* The unmasked root owns the replacement indicator below, for both cues. */
+  outline: none;
+}
+
+/* Only this viewport's keyboard focus paints the zone. A focused descendant
+   (including a nested scroll area) owns its own indicator. */
+:root[data-dc-input-modality='keyboard'] .dc-scroll-area:has(> .dc-scroll-area__viewport:focus-visible) {
+  outline: var(--dc-material-border-width) solid var(--dc-gray-255-000);
+  outline-offset: calc(-1 * var(--dc-material-border-width));
 }
 
 .dc-scroll-area__viewport::-webkit-scrollbar {
@@ -95,12 +104,7 @@
 
 /* Stable edge-fade v1: zero rail inset; the host alone owns the rectangle. */
 .dc-scroll-area[data-visual-cue='edge-fade'] { padding: 0; }
-.dc-scroll-area[data-visual-cue='edge-fade']:focus-within {
-  outline: var(--dc-material-border-width) solid var(--dc-gray-255-000);
-  outline-offset: calc(-1 * var(--dc-material-border-width));
-}
 .dc-scroll-area[data-visual-cue='edge-fade'] > .dc-scroll-area__viewport {
-  outline: none;
   mask-image: none;
   -webkit-mask-image: none;
   scroll-padding-block: var(--dc-scroll-edge-fade-depth);

@@ -135,7 +135,7 @@ async (page) => {
       });
       assert(detail.tag === tag && detail.contained, `${theme}: Tab reaches ${tag}`);
       assert(detail.top >= (detail.fadeTop ? 32 : 0) && detail.bottom <= detail.height - (detail.fadeBottom ? 32 : 0), `${theme}: focused ${tag} outside fade bands`);
-      assert(detail.rootOutline === 'solid' && detail.rootMask === 'none', `${theme}: focus root visible/unmasked`);
+      assert(detail.rootOutline === 'none' && detail.rootMask === 'none', `${theme}: descendant owns focus, no propagated root ring`);
       focus.push(detail);
       if (tag === 'INPUT') {
         const before = (await metrics(fade)).top;

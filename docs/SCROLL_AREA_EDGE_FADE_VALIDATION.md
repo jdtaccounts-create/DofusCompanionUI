@@ -57,8 +57,10 @@ réactives : une mutation à scrollOffset inchangé recalcule aussi leur taille.
 Parcours **Tab réel** : viewport → bouton initial → input → bouton final.
 Dans les deux thèmes (viewport 248 px), rectangles verticaux observés :
 `0–28`, `110–138`, `220–248`. Les contrôles sont hors bandes actives ; au
-début/à la fin le bord correspondant est opaque. Racine focus solid, jamais
-masquée. Captures sombre/clair inspectées pendant la passe.
+début/à la fin le bord correspondant est opaque. La promotion initiale peignait
+une racine focus solid via focus-within. **Ce déclenchement est remplacé par
+la correction d'ownership du 7 septembre ci-dessous** ; le focus d'un descendant
+ne peint plus la racine. Les anciennes captures ne certifient pas ce nouvel état.
 
 L'input conserve Home/ArrowRight et le caret, Espace active le bouton sans
 scroll volé, les flèches du viewport fonctionnent, un événement déjà annulé
@@ -100,3 +102,94 @@ L'API expérimentale reste exportée et son code intact. La nouvelle variante
 stable ne l'importe pas. Rail reste le défaut global. L'état de chaque
 consommateur et toute évolution de géométrie lors d'une migration restent à
 certifier dans le dépôt hôte ; aucune application n'est migrée par cette passe.
+
+## Correction d'ownership du focus — 7 septembre 2026
+
+Décision humaine : rejeter le rectangle de zone causé par un descendant
+focusé, sans retirer la navigation clavier de la région.
+
+### Cause et contrat final
+
+Le sélecteur `edge-fade:focus-within` remonte à l'introduction95a88685. Il
+déclenchait le ring dès qu'un enfant recevait le focus, même au pointeur.
+La racine hors masque était pertinente ; l'ownership du déclenchement ne
+l'était pas. Le rail n'avait pas de règle analogue mais laissait le viewport
+à son outline navigateur, sans câblage au pigment Focus commun.
+
+Rail et edge-fade consomment maintenant le même sélecteur :
+`:root[data-dc-input-modality='keyboard'] .dc-scroll-area:has(> .dc-scroll-area__viewport:focus-visible)`.
+Le ring reste sur la racine non masquée, sans déformation ni clipping par le
+fade. Le combinateur enfant direct interdit la propagation depuis un contrôle
+ou un scroll imbriqué. L'outline natif du viewport est remplacé par ce seul
+indicateur ; aucun outline global n'est supprimé.
+
+Focus = `--dc-gray-255-000` (fondation `focus`, blanc sombre/noir clair), bord
+`--dc-material-border-width`, offset intérieur dérivé −bord. Le pigment est
+canonique d'après les fondations et les actions, pas par héritage de l'ancienne
+recette. Pas de couleur/ring/token/prop nouveau. `focusModality.ts` est installé
+par DcScrollArea également lorsqu'il est consommé seul ; PageUp/PageDown
+complètent ses touches de navigation. Actions/champs gardent leur détecteur.
+DcColoredFrost conserve son focus-visible natif et son propre liseré.
+
+Classification selon la grille demandée pour cette passe : **A — canonique**
+pour le pigment/épaisseur Focus et la modalité commune ; **B — spécifique
+justifié** pour le dessin sur la racine non masquée et son offset intérieur,
+dérivé du bord existant et conservé. Ce B ne désigne pas un câblage incomplet
+au sens de la grille générale du dépôt. Le C de propagation parent et le défaut
+de câblage du rail sont résolus. Aucun C résiduel ni décision de contrat D
+restante. Validation humaine de présentation du ring acquise dans le catalogue.
+
+### Invariants
+
+`tabindex=0`, `role=region`, `label`, ownership clavier et handler onFocusin
+inchangés. Masques directionnels 32 px, garde ≤ 64 px, scroll-padding, absence de rail
+en edge-fade, thumbs/drag rail, refresh/observers et reveal haut/bas/oversized
+sont conservés. Aucune migration de consommateur dans cette passe.
+
+### Reproduction
+
+Catalogue UI source local `http://127.0.0.1:5187/?ui-catalog#component-scroll-area-dark`.
+Specimen « Ownership du focus », rail/edge-fade en sombre/clair :
+« Entrer au clavier » → Tab viewport → Arrow/PageDown → Tab carte → clic.
+Les dimensions 52/240/120 px du contenu sont des enveloppes de test, pas des tokens.
+
+Runner complémentaire :
+`playwright-cli --session ui-scroll-focus run-code --filename <repo>/tests/browser/scroll-focus.runtime.js`.
+Le runner historique `scroll-area.runtime.js` reste utilisé pour les 87 cas de
+scroll/garde/drag/mutations ; son assertion focus enfant exige désormais
+l'absence de ring parent au lieu de valider le défaut historique.
+
+### Résultats vérifiés le 7 septembre 2026
+
+- Ciblés scroll contract/types + focus modality + action : **18/18**.
+- Suite UI : **92/92**, aucun skip ; typecheck/build : **OK**.
+- `ui:validate`, `ui:validate:strict` : **0 erreur stricte**, sans baseline ;
+  `ui:boundaries` et `git diff --check` : **OK**.
+- Catalogue réel, Chrome 152 / Windows, viewport 1280 × 720 :
+  `scroll-focus.runtime.js` **76/76**, `scroll-area.runtime.js` **87/87**.
+  Aucun pageerror, aucune erreur console ni overlay Vite dans le smoke.
+- Sombre/clair et rail/edge-fade : ring 1 px, offset −1 px, blanc/noir ;
+  racine non masquée. Pointer viewport sans ring même lorsque le navigateur
+  conserve `:focus-visible` ; passage PageDown rétablit le mode clavier.
+  Descendant pointer/clavier : aucun ring parent, focus et activation propres.
+- Réintroduction temporaire du seul ancien sélecteur dans la page de test :
+  rectangle parent reproduit ; retrait : défaut supprimé. Aucun style injecté
+  n'est conservé dans le produit.
+- Reveal edge-fade : cibles haut/bas hors des bandes actives ; contrôle de
+  240 px centré dans le viewport de 248 px sans redimensionnement. Rectangles
+  inchangés entre états de focus ; profondeur 32 et garde 80→64→48→64→80,
+  wheel/drag vertical et horizontal, mutations et ownership clavier validés.
+- Captures inspectées dans `D:/Temp/ui-scroll-focus-{dark,light}-{viewport,descendant}.png` :
+  ring complet et net pour la zone au clavier ; liseré de carte seul lorsque
+  la carte possède le focus. Preuve navigateur, pas certification optique
+  WebView2 ; validation humaine du ring dans le catalogue acquise au checkpoint.
+
+Validation humaine de checkpoint : clic descendant sans ring parent, focus
+clavier descendant limité à son indicateur, viewport clavier avec ring canonique
+épousant correctement les bords et navigation conservée. Cette validation est
+catalogue/browser ; les consommateurs desktop seront vérifiés séparément après
+repin, sans être modifiés par ce checkpoint.
+
+Le premier contrôle de couleur a été synchronisé sur la fin réelle de la
+transition du liseré DcColoredFrost, plutôt que sur deux frames insuffisantes.
+La primitive et sa transition n'ont pas été modifiées pour satisfaire le test.
