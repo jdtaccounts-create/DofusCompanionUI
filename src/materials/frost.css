@@ -645,6 +645,14 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
   --dc-frost-colored-emitter-radius: var(--dc-radius-compact);
 }
 
+/* Pression neutre opt-in : même pigment transitoire que DcAction, sans
+   reprendre sa géométrie ni créer une sélection persistante. Les profils
+   accentués et Danger conservent exclusivement leur propre intensification. */
+.dc-frost-colored--pressed:not(.frost-colored):not(.dc-frost-colored--accented):not(.dc-frost-colored--danger),
+.dc-frost-colored--pressable:not(.frost-colored):not(.dc-frost-colored--accented):not(.dc-frost-colored--danger):active {
+  background: var(--dc-gray-050-230);
+}
+
 .dc-frost-colored--accented:not(.frost-colored) {
   --dc-frost-colored-accent: var(--dc-accent-color-1);
   background: color-mix(in srgb, var(--dc-frost-colored-accent) var(--dc-frost-colored-rest-radial-alpha), var(--dc-frost-colored-pigment));

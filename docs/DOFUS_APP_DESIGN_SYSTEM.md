@@ -223,6 +223,27 @@ fournit un `AccentProfile` déjà résolu :
 Ces noms décrivent seulement la source générique de résolution. Le package ne
 connaît aucune association métier.
 
+### Pression neutre explicite
+
+Sans niveau d'accent résolu ni `semanticState="danger"`, `DcColoredFrost`
+reste neutre. Il fournit un feedback transitoire seulement avec `pressable` :
+activation native `:active` ou `pressed=true` contrôlé par l'hôte.
+`pressed=true` seul ne change pas un Frost neutre non pressable.
+
+Le fond emploie alors `--dc-gray-050-230` (50 sombre / 230 clair), le pigment
+de pression déjà consommé par `DcAction`, sans reprendre sa géométrie. Le
+liseré, l'ombre, le contenu et les dimensions restent inchangés ; aucun accent,
+Danger, filtre ou émission n'est ajouté. Repos, hover et focus-visible gardent
+leur contrat. Press/release utilise les transitions courtes communes
+`--dc-state-transition-duration` / `--dc-state-transition-easing` ; le retour
+commence au relâchement, sans délai ni état retenu par la primitive.
+
+Pressed n'est pas selected. La primitive ne crée ni rôle interactif ni
+`aria-pressed` ; élément natif, activation clavier et éventuelle sémantique
+toggle appartiennent à l'hôte. Les surfaces accentuées et Danger conservent
+leur intensification historique, y compris le `pressed` contrôlé sans
+`pressable`. Cette capacité ne crée aucune nouvelle famille de carte.
+
 ### Niveaux
 
 - `tinted` : base colorée opaque, radial mono, liseré Frost neutre, aucune

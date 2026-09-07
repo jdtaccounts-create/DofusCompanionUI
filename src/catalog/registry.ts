@@ -119,9 +119,9 @@ export const UI_CATALOG = [
   },
   {
     id: 'frost-colored', role: 'Frost coloré sémantique', material: 'frost-colored', status: 'stable',
-    variants: ['icon-dominant', 'set-dominant', 'preset-gradient'], allowedProps: ['profile', 'accentLevel', 'pressed', 'pressable', 'semanticState', 'emissionMode', 'radius'], tokenRefs: [...stateTransitionTokens, '--dc-gray-024-243', '--dc-frost-colored-base', '--dc-gray-040-235', '--dc-gray-255-000', '--dc-danger', '--dc-legendary-cyan', '--dc-legendary-neutral', '--dc-legendary-pink', '--dc-radius-action', '--dc-radius-compact', '--dc-material-border-width'],
-    foundationRefs: [...stateTransitionFoundations, 'frost-base', 'frost-rim', 'focus', 'danger', 'legendary-cyan', 'legendary-neutral', 'legendary-pink', 'radius-action', 'radius-compact', 'material-border-width'],
-    states: ['neutral', 'tinted', 'asserted', 'danger-masks-identity-topology-and-suspends-emitter', 'hover-visually-stable', 'pressed-preserves-accent-level', 'focus-visible'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#4-frost-colorés',
+    variants: ['icon-dominant', 'set-dominant', 'preset-gradient'], allowedProps: ['profile', 'accentLevel', 'pressed', 'pressable', 'semanticState', 'emissionMode', 'radius'], tokenRefs: [...stateTransitionTokens, '--dc-gray-024-243', '--dc-gray-050-230', '--dc-frost-colored-base', '--dc-gray-040-235', '--dc-gray-255-000', '--dc-danger', '--dc-legendary-cyan', '--dc-legendary-neutral', '--dc-legendary-pink', '--dc-radius-action', '--dc-radius-compact', '--dc-material-border-width'],
+    foundationRefs: [...stateTransitionFoundations, 'frost-base', 'frost-selected-base', 'frost-rim', 'focus', 'danger', 'legendary-cyan', 'legendary-neutral', 'legendary-pink', 'radius-action', 'radius-compact', 'material-border-width'],
+    states: ['neutral', 'neutral-pressed-opt-in', 'tinted', 'asserted', 'danger-masks-identity-topology-and-suspends-emitter', 'hover-visually-stable', 'pressed-preserves-accent-level', 'focus-visible'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#4-frost-colorés',
     forbiddenCustomizations: ['glow CSS coloré extérieur', 'cursor light', 'pressed sur un toggle persistant', 'portée ou intensité de lumière locale', 'normalisation locale multi-émetteur', 'couleur calculée dans le moteur Liquid', 'vocabulaire métier dans le package commun', 'gap ou géométrie de consommateur dans le matériau'],
   },
   {

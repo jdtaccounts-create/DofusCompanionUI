@@ -10,9 +10,9 @@ const props = withDefaults(defineProps<{
   profile?: AccentProfile
   /** Niveau générique : association teintée ou accent affirmé avec émission. */
   accentLevel?: AccentLevel
-  /** Intensification stable du radial pendant une activation ponctuelle. */
+  /** Feedback transitoire contrôlé ; le neutre exige également pressable. */
   pressed?: boolean
-  /** Autorise le même état intensifié pendant l'activation native du contrôle. */
+  /** Autorise le feedback pendant l'activation native, y compris sans accent. */
   pressable?: boolean
   /** État sémantique stable : il remplace la source d'accent sans connaître le domaine hôte. */
   semanticState?: FrostSemanticState
@@ -26,7 +26,7 @@ const resolvedAccentLevel = computed<AccentLevel | undefined>(() => props.profil
 const isAccented = computed(() => Boolean(resolvedAccentLevel.value))
 const isAsserted = computed(() => resolvedAccentLevel.value === 'asserted')
 const isDanger = computed(() => props.semanticState === 'danger')
-const supportsIntensifiedPress = computed(() => isAccented.value || isDanger.value)
+const supportsPressedFeedback = computed(() => isAccented.value || isDanger.value || props.pressable)
 const usesSpatialPaletteEmission = computed(() => isAsserted.value
   && !isDanger.value
   && props.profile?.source === 'preset-gradient'
@@ -54,8 +54,8 @@ const topRightEmitterStyle = computed(() => ({
       isAccented && 'dc-frost-colored--accented',
       isDanger && 'dc-frost-colored--danger',
       resolvedAccentLevel && `dc-frost-colored--${resolvedAccentLevel}`,
-      props.pressed && supportsIntensifiedPress && 'dc-frost-colored--pressed',
-      props.pressable && supportsIntensifiedPress && 'dc-frost-colored--pressable',
+      props.pressed && supportsPressedFeedback && 'dc-frost-colored--pressed',
+      props.pressable && 'dc-frost-colored--pressable',
       `dc-frost-colored--radius-${props.radius}`,
       props.profile && `dc-frost-colored--${props.profile.source}`,
     ]"

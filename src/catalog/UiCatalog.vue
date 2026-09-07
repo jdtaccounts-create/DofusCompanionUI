@@ -511,6 +511,16 @@ function returnToComponent() {
             <p>Fond et liseré Frost neutres ; aucun profil résolu, aucun marqueur d’émetteur, aucune émission.</p>
           </DcFrostPanel>
           <DcFrostPanel as="article" :surface="false" class="catalog-accent-lab-card">
+            <header><strong>A2 — neutre pressable</strong><span class="catalog-status" data-status="stable">STABLE</span></header>
+            <DcColoredFrost as="button" type="button" pressable aria-label="Specimen Frost neutre pressable">Sans profil actif</DcColoredFrost>
+            <p>Repos et hover identiques au neutre passif. Tab pour Focus ; maintenir le clic ou Espace pour le pressed neutre, puis relâcher. Aucune sélection persistante.</p>
+          </DcFrostPanel>
+          <DcFrostPanel as="article" :surface="false" class="catalog-accent-lab-card">
+            <header><strong>A3 — pressed neutre (témoin)</strong><span class="catalog-status" data-status="stable">STABLE</span></header>
+            <DcColoredFrost as="button" type="button" pressable pressed aria-label="Specimen Frost neutre pressed">Sans profil actif</DcColoredFrost>
+            <p>Témoin de comparaison figé uniquement dans le catalogue : pigment pressed commun, liseré et ombre inchangés. Ce n’est pas un toggle.</p>
+          </DcFrostPanel>
+          <DcFrostPanel as="article" :surface="false" class="catalog-accent-lab-card">
             <header><strong>B — icon-dominant affirmé</strong><span class="catalog-status" data-status="stable">STABLE</span></header>
             <DcColoredFrost as="button" :profile="accentProfiles.iconDominant" accent-level="asserted" aria-label="Specimen profil icon dominant affirmé">Profil résolu</DcColoredFrost>
             <p>Base colorée opaque commune, radial fixe 118 × 118 px, pigment 15 % sombre / 12 % clair et stop transparent 73 %. Aucun glow CSS extérieur.</p>
@@ -1608,7 +1618,6 @@ function returnToComponent() {
 .catalog-accent-lab-card > .dc-frost-colored {
   min-height: 34px;
   padding-inline: var(--dc-space-content);
-  color: var(--dc-text);
   font: var(--dc-type-content);
   cursor: pointer;
 }

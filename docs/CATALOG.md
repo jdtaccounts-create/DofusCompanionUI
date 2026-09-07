@@ -204,6 +204,15 @@ seule arête physique, et son mode spatial éventuel délègue intégralement ra
 et force au renderer Liquid. Danger masque le profil et l'émission, puis le
 restaure exactement à sa sortie.
 
+Le neutre explicitement `pressable` reçoit le pigment pressed commun
+`--dc-gray-050-230` pendant `:active` ou `pressed=true`. Sans `pressable`,
+`pressed` seul ne modifie pas le neutre. Aucun état selected, rôle ou
+`aria-pressed` n'est fabriqué ; dimensions, liseré et ombre sont préservés.
+Les témoins A / A2 / A3 du catalogue comparent le neutre passif, le contrôle
+pressable réel (hover, Tab, clic maintenu ou Espace) et le pressed contrôlé
+figé pour comparaison, en sombre et clair. E / G conservent les témoins
+accent pressed et Danger pressable. Aucun nouveau contrat item-card.
+
 ## Catalogue visuel vivant
 
 `UiCatalog` et `UiCatalogHarness` sont les hôtes génériques du catalogue. Un

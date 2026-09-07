@@ -130,8 +130,8 @@ export const UI_FOUNDATIONS: readonly CatalogFoundation[] = [
     sourceName: 'Neutres de surface canoniques', sourceReference: 'tokens/theme.css · Design System § 3.B', properties: [{ label: 'Pigment de repos', dark: 'rgb(30 30 30)', light: 'rgb(240 240 240)' }, ...surfaceNeutralFormula(30, 240)], swatch: true,
   },
   {
-    id: 'frost-selected-base', category: 'Couleurs et pigments', name: 'Gris 050/230', token: '--dc-gray-050-230', dark: 'rgb(50 50 50)', light: 'rgb(230 230 230)', role: 'Pigment consommé par la sélection persistante d’un contrôle compact neutre.', scope: 'Pigment gris canonique', status: 'stable',
-    sourceName: 'Neutres de surface canoniques', sourceReference: 'tokens/theme.css · Design System § 3.B', properties: [{ label: 'Pigment selected', dark: 'rgb(50 50 50)', light: 'rgb(230 230 230)' }, ...surfaceNeutralFormula(50, 230)], swatch: true,
+    id: 'frost-selected-base', category: 'Couleurs et pigments', name: 'Gris 050/230', token: '--dc-gray-050-230', dark: 'rgb(50 50 50)', light: 'rgb(230 230 230)', role: 'Pigment de sélection persistante compacte et de pression neutre transitoire (DcAction, DcMenuAction, DcColoredFrost pressable). Ces états restent sémantiquement distincts.', scope: 'Pigment gris canonique', status: 'stable',
+    sourceName: 'Neutres de surface canoniques', sourceReference: 'tokens/theme.css · Design System § 3.B / § 4', properties: [{ label: 'Pigment selected / pressed selon le contrat consommateur', dark: 'rgb(50 50 50)', light: 'rgb(230 230 230)' }, ...surfaceNeutralFormula(50, 230)], swatch: true,
   },
   {
     id: 'frost-rim', category: 'Couleurs et pigments', name: 'Gris 040/235', token: '--dc-gray-040-235', dark: 'rgb(40 40 40)', light: 'rgb(235 235 235)', role: 'Pigment consommé par le bord matériel unique de Frost.', scope: 'Pigment gris canonique', status: 'stable',

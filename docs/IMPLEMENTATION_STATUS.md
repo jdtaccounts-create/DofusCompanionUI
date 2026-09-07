@@ -76,6 +76,11 @@ publie ni API, ni géométrie, ni recette.
 - Frost Overlay ;
 - Frost coloré avec profils résolus, niveaux `tinted` / `asserted`, pressed et
   `semanticState="danger"` ;
+- capacité du contrat `DcColoredFrost` existant : pressed neutre explicitement
+  `pressable`, pigment `--dc-gray-050-230` et transitions courtes communes.
+  Neutre passif, repos/hover/focus et pressed accent/Danger inchangés ; aucune
+  sélection persistante, nouvelle API ou promotion item-card. Specimens
+  génériques A2/A3 sombre/clair pour la validation perceptuelle humaine ;
 - thèmes sombre et clair et palette grise canonique.
 
 ### Primitives et templates
