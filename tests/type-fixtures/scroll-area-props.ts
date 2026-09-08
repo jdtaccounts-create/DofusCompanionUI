@@ -2,6 +2,11 @@ import type { DcScrollAreaProps } from '../../src/primitives/scrollAreaContract'
 
 const accepts = (_props: DcScrollAreaProps) => {}
 accepts({ label: 'Default' })
+accepts({ label: 'Default explicit', viewportTabbable: true })
+accepts({ label: 'Rail descendants', viewportTabbable: false })
+accepts({ label: 'Fade descendants', visualCue: 'edge-fade', viewportTabbable: false })
+// @ts-expect-error Tab policy is boolean, not a numeric or string tabindex API.
+accepts({ label: 'Invalid', viewportTabbable: -1 })
 accepts({ label: 'Rail', axis: 'both', gap: 8 })
 accepts({ label: 'Rail', visualCue: 'rail', axis: 'horizontal', gap: 14 })
 accepts({ label: 'Fade', visualCue: 'edge-fade' })

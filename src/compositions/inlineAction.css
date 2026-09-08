@@ -1,0 +1,33 @@
+/* inline-action — composition sans surface, sur élément natif enabled.
+   L'hôte possède le libellé, la destination ou le handler, et le layout. */
+.dc-inline-action {
+  appearance: none;
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--dc-gray-245-005);
+  font: var(--dc-type-content);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+  text-align: inherit;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  text-decoration: underline solid currentColor;
+  text-decoration-thickness: auto;
+  text-underline-offset: auto;
+  text-decoration-skip-ink: auto;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Hover et active restent visuellement identiques au repos. Aucun état
+   matériel, délai, couleur visited ou disabled n'est ajouté à ce contrat. */
+.dc-inline-action:focus-visible {
+  outline: var(--dc-material-border-width) solid var(--dc-gray-255-000);
+  outline-offset: 0;
+}

@@ -193,3 +193,27 @@ repin, sans être modifiés par ce checkpoint.
 Le premier contrôle de couleur a été synchronisé sur la fin réelle de la
 transition du liseré DcColoredFrost, plutôt que sur deux frames insuffisantes.
 La primitive et sa transition n'ont pas été modifiées pour satisfaire le test.
+
+## Opt-out de l'ordre Tab — 8 septembre 2026
+
+`viewportTabbable=true` conserve le défaut historique. `false` change seulement
+le tabindex du viewport nommé en `-1`. Ses descendants gardent leur parcours,
+leur focus propre et leur reveal ; le viewport reste focalisable par programme
+avec ses commandes clavier. Aucun CSS, masque, profondeur, inset ou algorithme
+de reveal n'est modifié. Le contrat normatif actuel est le §8 du Design System ;
+les mentions historiques « pas de prop » ci-dessus décrivent le checkpoint précédent.
+
+Catalogue source, Chrome/Windows, dark/light, rail et edge-fade :
+
+- `scroll-tab-opt-out.runtime.js` : **58/58** ; Tab/Shift+Tab direct vers les
+  contrôles, sortie sans piège, reveal haut/bas, pas de ring parent, focus
+  programmatique, Arrow/Page/Home/End, wheel, touch natif et no-overflow ;
+- `scroll-focus.runtime.js` : **76/76**, comportement du défaut inchangé ;
+- `scroll-area.runtime.js` : **87/87**, guard80/64/48, scroll-padding,
+  contenu mutable, thumbs/drag horizontal et vertical inchangés ;
+- ciblés inline-action/scroll/types **15/15**, suite **99/99**, build/typecheck
+  OK, strict0, boundaries/diff OK. Aucun baseline/fingerprint/allowlist changé.
+
+Les gestes tactiles sont des événements navigateur CDP touchStart/Move/End,
+pas un appel au handler applicatif. Preuve navigateur, pas certification tactile
+matérielle ou optique WebView2. La validation des consommateurs reste séparée.

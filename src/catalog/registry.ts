@@ -12,6 +12,15 @@ const stateTransitionFoundations = ['state-transition-duration', 'state-transiti
 
 export const UI_CATALOG = [
   {
+    id: 'inline-action', role: 'Action texte inline', material: 'composition', status: 'stable',
+    variants: ['content-multiline'], allowedProps: ['class'],
+    tokenRefs: ['--dc-type-content', '--dc-gray-245-005', '--dc-gray-255-000', '--dc-material-border-width'],
+    foundationRefs: ['type-content-ui-multiline', 'text-primary', 'numeric-tabular', 'focus', 'material-border-width'],
+    states: ['idle', 'hover-visually-stable', 'focus-visible', 'active-visually-stable'],
+    documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#62-action-texte-inline',
+    forbiddenCustomizations: ['plaque ou matériau', 'couleur visited ou hover locale', 'typo locale', 'suppression du soulignement', 'faux lien utilisé comme bouton', 'disabled sans contrat dédié'],
+  },
+  {
     id: 'liquid-panel', role: 'Grand panneau structurel', material: 'liquid', status: 'stable',
     variants: ['default', 'primary-action'], allowedProps: ['as', 'primary', 'exteriorRimOnly'],
     tokenRefs: ['--dc-radius-liquid', '--dc-liquid-edge-reserve', '--dc-liquid-structural-inset', '--dc-liquid-content-inset'], states: ['idle', 'cursor-lit'],
@@ -57,7 +66,7 @@ export const UI_CATALOG = [
   },
   {
     id: 'scroll-area', role: 'Zone de défilement neutre', material: 'composition', status: 'stable',
-    variants: ['vertical-gap-8', 'vertical-gap-14', 'horizontal-gap-8', 'horizontal-gap-14', 'vertical-edge-fade'], allowedProps: ['visualCue', 'axis', 'gap', 'label'], tokenRefs: ['--dc-scroll-gap-8', '--dc-scroll-gap-14', '--dc-scroll-size-gap-8', '--dc-scroll-size-gap-14', '--dc-scroll-track', '--dc-gray-165-045', '--dc-scroll-edge-fade-depth', '--dc-gray-255-000', '--dc-material-border-width'],
+    variants: ['vertical-gap-8', 'vertical-gap-14', 'horizontal-gap-8', 'horizontal-gap-14', 'vertical-edge-fade'], allowedProps: ['visualCue', 'axis', 'gap', 'label', 'viewportTabbable'], tokenRefs: ['--dc-scroll-gap-8', '--dc-scroll-gap-14', '--dc-scroll-size-gap-8', '--dc-scroll-size-gap-14', '--dc-scroll-track', '--dc-gray-165-045', '--dc-scroll-edge-fade-depth', '--dc-gray-255-000', '--dc-material-border-width'],
     foundationRefs: ['space-content', 'space-panel', 'text-muted', 'scroll-geometry', 'integer-geometry', 'scroll-edge-fade-depth', 'focus', 'material-border-width'],
     states: ['no-overflow', 'overflow', 'wheel', 'keyboard', 'drag', 'at-top', 'middle', 'at-bottom', 'small-viewport-guard', 'viewport-focus-visible', 'descendant-focus-reveal'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#8-scroll-marges-et-densité',
     forbiddenCustomizations: ['scrollbar globale', 'largeur réservée au contenu', 'ombre ou halo', 'couleur métier', 'cursor light'],

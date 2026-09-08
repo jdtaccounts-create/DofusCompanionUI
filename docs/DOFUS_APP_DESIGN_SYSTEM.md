@@ -399,6 +399,32 @@ Les deux tokens publics `--dc-menu-action-transition-duration` et
 Leur câblage existant reste opérant ; toute nouvelle consommation générique
 référence directement les tokens `--dc-state-transition-*`.
 
+### 6.2 Action texte inline
+
+`inline-action` est une composition **STABLE** sans surface, distribuée par
+la classe `dc-inline-action` dans l'export public `./styles.css`. Ce n'est ni
+une variante de DcAction, ni un matériau, ni une nouvelle famille typographique.
+
+- Contenu UI multiligne : `font:var(--dc-type-content); line-height:1.5`,
+  soit 12/700/1.5 ; wrap naturel autorisé, texte complet sans clamp/ellipsis ;
+- texte principal `--dc-gray-245-005`, chiffres tabulaires ;
+- soulignement permanent explicite `underline solid currentColor` ;
+- épaisseur, décalage et skip-ink explicitement `auto` : choix des algorithmes
+  typographiques natifs, pas canonisation d'une mesure pixel propre au navigateur ;
+- hover et active visuellement stables, curseur pointer ; aucun nouveau
+  pigment, fond, plaque, filtre, shadow, animation, spacing ou état pressed ;
+- focus-visible : un seul outline solid, épaisseur `--dc-material-border-width`,
+  pigment Focus `--dc-gray-255-000`, offset nul sans effet sur le layout.
+
+L'API est une classe sur **élément natif enabled** : `button type="button"`
+pour une commande (Entrée et Espace natifs), `a href` pour une vraie navigation
+(Entrée native). Pas de faux lien pour une commande, élément interactif imbriqué,
+ou rôle/tabindex simulé. L'hôte fournit texte, handler/destination et layout.
+Le contrat ne possède ni taille de zone métier ni géométrie de carte.
+Le reset CSS retire seulement les styles UA de bouton, pas ses comportements.
+Disabled, toggle, variantes de taille/ton et couleur visited distincte sont hors
+contrat v1 ; un besoin futur exige une décision dédiée, pas un style local.
+
 ## 7. Typographie et alignement de données
 
 La police commune est Roboto avec fallback système.
@@ -639,9 +665,9 @@ Les deux modes conservent la molette/trackpad et le scroll programmatique
 natifs ; les scrollbars natives sont cachées. Les commandes clavier ne sont
 traitées que si la cible est le viewport lui-même et que `defaultPrevented`
 est faux : les inputs, boutons, liens et contrôles descendants gardent leurs
-touches. La région reste nommée par `label` et accessible par Tab.
+touches. La région reste nommée par `label` et accessible par Tab par défaut.
 
-**Ownership du focus (rail et edge-fade).** Le viewport conserve `tabindex=0`,
+**Ownership du focus (rail et edge-fade).** Le viewport conserve par défaut `tabindex=0`,
 `role=region` et le nom fourni par `label`. Seul son propre focus-visible en
 modalité clavier déclenche le ring de zone : pigment Focus canonique
 `--dc-gray-255-000`, épaisseur `--dc-material-border-width`, offset intérieur
@@ -654,8 +680,18 @@ Le sélecteur vise uniquement le **viewport enfant direct** focus-visible,
 jamais `:focus-within`. Un clic sur la zone ne fabrique pas un focus clavier.
 Un descendant focalisé, par pointeur ou clavier, possède son propre indicateur
 selon son contrat : aucun ring n'est propagé au scroll parent. Un scroll
-imbriqué ne déclenche donc pas le ring de ses ancêtres. Aucun prop de focus
-ni nouvelle fondation n'est exposé.
+imbriqué ne déclenche donc pas le ring de ses ancêtres. Aucune nouvelle fondation
+de focus n'est exposée.
+
+**Ordre Tab opt-in du consommateur.** `viewportTabbable: boolean` vaut `true`
+par défaut. `false` remplace uniquement `tabindex=0` par `tabindex=-1` : Tab et
+Shift+Tab accèdent directement aux descendants interactifs, sans étape de zone.
+La région et son nom restent présents ; aucun descendant n'est désactivé.
+La focalisation programmatique du viewport reste possible, avec les mêmes touches
+Arrow/Page/Home/End et le même indicateur si son propre focus est clavier.
+Le focus descendant ne peint jamais le parent. Reveal, wheel/touch natifs,
+scroll-padding, garde et géométrie restent identiques. Cette API ne choisit pas
+le parcours métier, ne masque pas globalement le focus et ne change pas le défaut.
 
 `scroll-padding-block` utilise la profondeur canonique sans réserver d'espace
 géométrique. Au focus d'un descendant, un ajustement de **ce seul viewport**

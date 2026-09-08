@@ -44,6 +44,20 @@ const stateTransition = [
 ]
 
 export const UI_CATALOG_CONTRACTS: Record<string, readonly CatalogContractLine[]> = {
+  inlineAction: [
+    specific('states', 'Disponibles', 'Enabled : repos, hover stable, focus-visible ; active sans traitement visuel distinct. Disabled non stabilisé.'),
+    specific('material', 'Surface', 'Aucune plaque, fond, bord matériel, ombre ou filtre. Zéro padding/marge ajouté au texte.'),
+    foundation('typography', 'Rôle avec wrap', 'type-content-ui-multiline'),
+    foundation('typography', 'Chiffres', 'numeric-tabular'),
+    specific('typography', 'Soulignement', 'underline solid currentColor ; thickness, offset et skip-ink auto explicites. Aucun métrique pixel de navigateur érigé en token.'),
+    foundation('colours', 'Texte et soulignement', 'text-primary'),
+    foundation('interactive', 'Focus clavier', 'focus'),
+    foundation('interactive', 'Épaisseur de l’indicateur', 'material-border-width'),
+    specific('interactive', 'Indicateur', 'Un outline solid sur :focus-visible, offset nul, sans réserve de layout. Pas de border/ring supplémentaire.'),
+    specific('interactive', 'Hover / active', 'Curseur pointer, typo/pigment/soulignement inchangés. Aucune animation ni recette matérielle.'),
+    specific('behaviour', 'DOM natif', 'Classe dc-inline-action sur button type=button pour une commande (Entrée/Espace), ou a href pour une vraie navigation (Entrée). L’hôte possède handlers et destination. Pas de rôle simulé, disabled ou contenu interactif imbriqué.'),
+    specific('behaviour', 'Wrap', 'Naturel autorisé, donc line-height 1.5 même sur une seule ligne ; texte complet, aucun clamp ni ellipsis. Largeur et placement appartiennent à l’hôte.'),
+  ],
   frostPanel: [
     specific('states', 'Disponibles', 'Repos ; cursor light seulement pour une surface Frost passive.'),
     foundation('material', 'Pigment de repos', 'frost-base'),
@@ -229,6 +243,7 @@ export const UI_CATALOG_CONTRACTS: Record<string, readonly CatalogContractLine[]
     foundation('colours', 'Pouce neutre', 'text-muted'),
     foundation('colours', 'Focus hors masque', 'focus'),
     specific('interactive', 'Hover / drag', 'Curseur grab / grabbing uniquement ; aucun pigment, halo ou état spectaculaire supplémentaire.'),
+    specific('interactive', 'Ordre Tab', 'viewportTabbable=true par défaut : tabindex=0. false : tabindex=-1, sans désactiver la région nommée, le focus programmatique, les descendants, leurs touches ou leur reveal. Le choix appartient au parcours clavier du consommateur, pour rail comme edge-fade.'),
     specific('interactive', 'Clavier / focus', 'Région nommée accessible par Tab. Rail et edge-fade : ring sur la racine non masquée uniquement si son propre viewport est focus-visible en modalité clavier ; pointeur ou focus descendant sans ring de zone. Épaisseur canonique, offset intérieur égal au bord. Commandes seulement si la cible est le viewport et defaultPrevented faux. Scroll-padding et reveal edge-fade conservés ; les descendants possèdent leurs touches et leur indicateur.'),
     specific('motion', 'Mouvement', 'Signal alpha spatial statique, sans animation ni blur ; pas de branche reduced-motion nécessaire.'),
     specific('behaviour', 'API fermée', 'visualCue rail | edge-fade. Rail : axis vertical/horizontal/both, gap 8/14. Edge-fade : vertical seulement, gap interdit, aucune profondeur configurable, aucun blur ni fragment.'),

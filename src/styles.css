@@ -7,5 +7,6 @@
 @import './materials/experimentalEdgeBlur.css';
 @import './materials/catalogEdgeBlurScrollLab.css';
 @import './compositions/denseData.css';
+@import './compositions/inlineAction.css';
 @import './compositions/denseStatLine.css';
 @import './compositions/denseStatReadout.css';

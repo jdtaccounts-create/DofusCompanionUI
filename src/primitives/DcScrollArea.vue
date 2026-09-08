@@ -17,7 +17,7 @@ import {
 
 defineOptions({ inheritAttrs: false })
 
-const props = defineProps<DcScrollAreaProps>()
+const { viewportTabbable = true, ...props } = defineProps<DcScrollAreaProps>()
 const options = computed(() => resolveDcScrollOptions(props))
 const edgeFade = computed(() => options.value.visualCue === 'edge-fade')
 const root = ref<HTMLElement | null>(null)
@@ -234,7 +234,7 @@ watch(options, () => { stopDrag(); nextTick(refresh) }, { immediate: true })
     <div
       ref="viewport"
       :class="DC_SCROLL_AREA_VIEWPORT_CLASS"
-      tabindex="0"
+      :tabindex="viewportTabbable ? 0 : -1"
       role="region"
       :aria-label="label"
       @scroll="refresh"

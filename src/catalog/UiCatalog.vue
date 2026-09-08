@@ -7,6 +7,7 @@ import {
 } from "./foundations";
 import { UI_CATALOG } from "./registry";
 import CatalogComponentCard from "./CatalogComponentCard.vue";
+import InlineActionSpecimen from "./InlineActionSpecimen.vue";
 import DcAction from "../primitives/DcAction.vue";
 import DcCompactControl from "../primitives/DcCompactControl.vue";
 import DcCompactRack from "../primitives/DcCompactRack.vue";
@@ -663,6 +664,16 @@ function returnToComponent() {
                 >
               </div></template
             ></CatalogComponentCard
+          ><CatalogComponentCard
+            :id="`component-inline-action-${theme.id}`"
+            component-id="inline-action"
+            contract-id="inlineAction"
+            name="Action texte inline"
+            :theme-id="theme.id"
+            @foundation-navigate="navigateFoundation"
+            ><InlineActionSpecimen />
+            <template #states><p>Enabled ; hover et active stables ; focus-visible clavier. Aucun disabled.</p></template>
+            </CatalogComponentCard
           ><CatalogComponentCard
             :id="`component-action-text-compact-colored-${theme.id}`"
             component-id="frost-action"

@@ -35,9 +35,9 @@ publié.
 
 ## Registre commun
 
-`src/catalog/registry.ts` contient **21 entrées** :
+`src/catalog/registry.ts` contient **22 entrées** :
 
-- **20 STABLE** ;
+- **21 STABLE** ;
 - **1 EXPERIMENTAL** : `item-card`.
 
 Entrées stables :
@@ -62,8 +62,9 @@ Entrées stables :
 18. `menu-action`
 19. `overlay-dialog`
 20. `workspace-overlay`
+21. `inline-action`
 
-`src/catalog/runtimeCertification.ts` dérive **20 cibles runtime**, une pour
+`src/catalog/runtimeCertification.ts` dérive **21 cibles runtime**, une pour
 chaque entrée stable. `item-card` est volontairement exclu : son statut ne
 publie ni API, ni géométrie, ni recette.
 
@@ -100,6 +101,14 @@ publie ni API, ni géométrie, ni recette.
 
 ### Compositions génériques
 
+- `inline-action` STABLE : classe publique `dc-inline-action` via `./styles.css`,
+  sur bouton de commande ou lien natif de navigation enabled. Contenu UI
+  multiligne12/700/1.5, texte principal, underline solid/currentColor permanent,
+  thickness/offset/skip-ink auto explicites ; hover/active stables, outline Focus
+  unique sans plaque ni espacement ajouté. Aucune primitive Vue ou token nouveau,
+  disabled hors v1. Specimen interactif sombre/clair et tests
+  `inline-action-contract.test.ts` / `browser/inline-action.runtime.js` ;
+
 - micro-rythme vertical stable `--dc-dense-row-gap: 4px` entre éléments d'un
   même bloc dense (stats, métadonnées, identité). Ni sections, ni heading →
   contenu, ni groupes distincts, ni spacing structurel. `dense-stat-readout`
@@ -117,6 +126,11 @@ publie ni API, ni géométrie, ni recette.
   `visualCue="edge-fade"` verticale, linéaire fixe 32 px, zéro inset de rail,
   aucun blur/fragment ; garde technique sans masque à hauteur ≤ 64 px ;
 - focus ScrollArea corrigé pour rail et edge-fade : viewport nommé/focusable
+  avec `viewportTabbable=true` par défaut ; opt-out public `false` → `tabindex=-1`
+  pour un parcours direct des descendants, sans changement du focus programmatique,
+  reveal, wheel/touch ni des touches du viewport réellement focalisé. Specimen
+  sombre/clair rail/edge-fade et runner `browser/scroll-tab-opt-out.runtime.js` ;
+  le contrat de focus historique est
   conservé, ring canonique sur la racine uniquement pour le focus-visible
   clavier de son viewport direct, jamais propagé depuis un descendant. Modalité
   commune avec actions/champs, PageUp/PageDown inclus ; focus reveal inchangé.

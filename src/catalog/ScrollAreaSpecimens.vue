@@ -75,6 +75,22 @@ function move(position: number) {
         <DcAction variant="text" data-scroll-focus-exit>Sortir de la zone</DcAction>
       </section>
     </div>
+    <h4>Navigation directe vers les descendants — viewport hors Tab</h4>
+    <p>Depuis Entrer, Tab cible directement le premier contrôle, puis le dernier et Sortir. Shift+Tab revient sans étape de viewport ; le contrôle hors champ est révélé.</p>
+    <div class="catalog-scroll-cues__pair">
+      <section v-for="cue in focusCues" :key="cue" :data-scroll-tab-opt-out="cue">
+        <h4>{{ cue }}</h4>
+        <DcAction variant="text" data-scroll-tab-entry>Entrer</DcAction>
+        <DcScrollArea :visual-cue="cue" :viewport-tabbable="false" :label="`Parcours des descendants ${cue}`" class="catalog-scroll-cues__rich" data-scroll-tab-zone>
+          <div class="catalog-scroll-cues__body">
+            <DcColoredFrost as="button" type="button" pressable data-scroll-tab-first class="catalog-scroll-cues__focus-card" @click="clicks++">Premier contrôle</DcColoredFrost>
+            <div class="catalog-scroll-cues__focus-card--oversized" aria-hidden="true" />
+            <DcColoredFrost as="button" type="button" pressable data-scroll-tab-last class="catalog-scroll-cues__focus-card" @click="clicks++">Dernier contrôle</DcColoredFrost>
+          </div>
+        </DcScrollArea>
+        <DcAction variant="text" data-scroll-tab-exit>Sortir</DcAction>
+      </section>
+    </div>
     <h4>Sans overflow — aucun masque</h4>
     <DcScrollArea visual-cue="edge-fade" label="Liste courte sans fade" data-scroll-short class="catalog-scroll-cues__short">Contenu entièrement lisible.</DcScrollArea>
     <h4>Garde technique — pas un usage de composition recommandé</h4>

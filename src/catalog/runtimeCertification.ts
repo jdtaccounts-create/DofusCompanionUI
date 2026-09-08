@@ -34,6 +34,7 @@ export interface RuntimeCertificationEntry {
 }
 
 const CONTRACT_ID_BY_COMPONENT = {
+  'inline-action': 'inlineAction',
   'liquid-panel': 'liquidPanel',
   'liquid-overlay': 'liquidOverlay',
   'frost-panel': 'frostPanel',
@@ -57,6 +58,7 @@ const CONTRACT_ID_BY_COMPONENT = {
 } as const satisfies Record<StableCatalogId, keyof typeof UI_CATALOG_CONTRACTS>
 
 const RUNTIME_TARGET_BY_COMPONENT = {
+  'inline-action': { selector: '.dc-inline-action', implementation: 'compositions/inlineAction.css + native button or link' },
   'liquid-panel': { selector: '.dc-liquid-panel', implementation: 'primitives/DcLiquidPanel.vue + liquid renderer adapter' },
   'liquid-overlay': { selector: '.dc-liquid-overlay', implementation: 'primitives/DcLiquidOverlay.vue + liquid renderer adapter' },
   'frost-panel': { selector: '.dc-frost-panel:not(.frost-subpanel)', implementation: 'materials/frost.css + primitives/DcFrostPanel.vue' },

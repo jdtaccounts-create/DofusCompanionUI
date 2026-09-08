@@ -17,8 +17,8 @@ composant + variantes + états
 → point d'implémentation
 ```
 
-Le registre contient actuellement **20 entrées** : **19 stable** et
-**1 experimental**. La matrice contient donc **19 cibles stables**. Elle ne
+Le registre contient actuellement **22 entrées** : **21 stable** et
+**1 experimental**. La matrice contient donc **21 cibles stables**. Elle ne
 certifie pas les compositions ou occurrences d'une application consommatrice.
 
 Une fondation déclarée dans une fiche exprime une consommation attendue. La
@@ -34,6 +34,7 @@ catalogue ne suffit pas à lui seul.
 | `frost-panel` | Frost | stable | Surface passive opaque sans grille métier. |
 | `frost-overlay` | Frost Overlay | stable | Petite surface bloquante empilée. |
 | `frost-action` | Frost / Frost coloré composé | stable | Action icône ou texte, densité standard/dense et sémantiques déclarées. |
+| `inline-action` | Composition sans surface | stable | Classe `dc-inline-action` sur commande/native navigation enabled ; Contenu UI multiligne, principal, underline permanent, hover stable et Focus commun. |
 | `frost-field` | Frost | stable | Champ Search, texte natif et nombre dense capacité 3. |
 | `scroll-area` | Composition | stable | `visualCue="rail"` par défaut, axes vertical/horizontal/both et couloir 8/14 ; `edge-fade` vertical sans couloir, masque linéaire fixe 32 px. |
 | `segmented-choice` | Frost coloré | stable | Choix exclusif générique à N options. |
@@ -98,7 +99,13 @@ de navigation et le ring canonique apparaît sur la racine non masquée. Tab
 suivant ou clic sur une carte : seul le descendant possède son focus, aucun
 rectangle de zone. Clic sur le viewport : aucun faux ring clavier. Le reveal
 edge-fade reste actif en haut/bas et centre les contrôles trop hauts sans les
-redimensionner. Aucune nouvelle prop ni changement de profondeur 32 px/inset.
+redimensionner. La profondeur 32 px et les insets restent inchangés.
+
+`viewportTabbable` vaut `true` par défaut (`tabindex=0`). Avec
+`:viewport-tabbable="false"`, le viewport nommé utilise `tabindex=-1` : le
+second specimen permet le parcours Entrer → contrôles → Sortir dans les deux
+sens, sans étape ni ring parent. Focus programmatique et navigation du viewport,
+wheel/touch et reveal des descendants restent disponibles en rail et edge-fade.
 
 ### Typographie
 
