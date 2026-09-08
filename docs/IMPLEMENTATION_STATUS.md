@@ -100,6 +100,16 @@ publie ni API, ni géométrie, ni recette.
 
 ### Compositions génériques
 
+- micro-rythme vertical stable `--dc-dense-row-gap: 4px` entre éléments d'un
+  même bloc dense (stats, métadonnées, identité). Ni sections, ni heading →
+  contenu, ni groupes distincts, ni spacing structurel. `dense-stat-readout`
+  migré ; `--dc-dense-stat-row-gap` conservé comme alias déprécié ;
+- Label UI multiligne stable `type-label-ui-multiline` : composition opt-in
+  Label UI + line-height 1.5, soit 14/800/1.5. Le défaut 14/800/1 et Contenu UI
+  multiligne 12/700/1.5 sont inchangés. Aucun nouveau rôle de base, prop ou
+  style automatique ; specimens dans les fondations du catalogue et tests
+  `dense-rhythm-multiline-foundations.test.ts` / `browser/dense-rhythm-multiline.runtime.js` ;
+
 - `dense-data` ;
 - `dense-stat-line` ;
 - `dense-stat-readout` ;

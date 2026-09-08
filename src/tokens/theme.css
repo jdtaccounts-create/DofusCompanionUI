@@ -100,9 +100,12 @@
   /* Micro-géométrie inline partagée par les compositions denses couvertes.
      Ce token n'appartient pas à l'échelle globale de spacing. */
   --dc-dense-inline-gap: 4px;
-  /* Micro-géométrie verticale entre lignes denses répétées ; distincte du
-     gap inline entre fragments d'une même ligne. */
-  --dc-dense-stat-row-gap: 4px;
+  /* Lignes/éléments successifs d'un même bloc dense : statistiques,
+     métadonnées ou identité compactes. Ni sections, ni heading → contenu,
+     ni groupes distincts, ni spacing structurel ; distinct du gap inline. */
+  --dc-dense-row-gap: 4px;
+  /* Alias déprécié de compatibilité ; aucune valeur physique indépendante. */
+  --dc-dense-stat-row-gap: var(--dc-dense-row-gap);
   /* Capacités de nombres purs, mesurées avec fr-FR, Roboto 12/700 et
      tabular-nums. Le chiffre décrit l'enveloppe positive en chiffres : les
      séparateurs du formatter participent à la mesure sans en changer le nom. */

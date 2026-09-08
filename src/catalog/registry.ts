@@ -112,8 +112,8 @@ export const UI_CATALOG = [
   },
   {
     id: 'dense-stat-readout', role: 'Relevé de statistiques dense', material: 'composition', status: 'stable',
-    variants: ['equal-columns'], allowedProps: ['class', 'data-dense-stat-state'], tokenRefs: ['--dc-dense-inline-gap', '--dc-dense-stat-row-gap', '--dc-data-icon-track-size-dense', '--dc-data-value-track-capacity-5', '--dc-space-content', '--dc-type-content', '--dc-gray-245-005', '--dc-gray-165-045', '--dc-data-state-negative', '--dc-data-state-capped', '--dc-data-state-buff'],
-    foundationRefs: ['type-content-ui', 'text-primary', 'text-muted', 'numeric-tabular', 'dense-inline-gap', 'dense-stat-row-gap', 'data-icon-track-dense', 'data-value-track-capacity-5', 'space-content', 'data-state-negative', 'data-state-capped', 'data-state-buff', 'integer-geometry'],
+    variants: ['equal-columns'], allowedProps: ['class', 'data-dense-stat-state'], tokenRefs: ['--dc-dense-inline-gap', '--dc-dense-row-gap', '--dc-data-icon-track-size-dense', '--dc-data-value-track-capacity-5', '--dc-space-content', '--dc-type-content', '--dc-gray-245-005', '--dc-gray-165-045', '--dc-data-state-negative', '--dc-data-state-capped', '--dc-data-state-buff'],
+    foundationRefs: ['type-content-ui', 'text-primary', 'text-muted', 'numeric-tabular', 'dense-inline-gap', 'dense-row-gap', 'data-icon-track-dense', 'data-value-track-capacity-5', 'space-content', 'data-state-negative', 'data-state-capped', 'data-state-buff', 'integer-geometry'],
     states: ['normal', 'capped', 'buff', 'negative'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#74-releve-de-statistiques-dense',
     forbiddenCustomizations: ['largeur fixe de colonne', 'piste numérique en ch', 'états chromatiques simultanés', 'glow ou shadow colorée', 'assimilation de Negative à Danger', 'promotion implicite des icônes ou tooltips riches'],
   },

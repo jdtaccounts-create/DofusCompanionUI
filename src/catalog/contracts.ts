@@ -351,7 +351,7 @@ export const UI_CATALOG_CONTRACTS: Record<string, readonly CatalogContractLine[]
     foundation('typography', 'Valeur et libellé', 'type-content-ui'),
     foundation('typography', 'Chiffres', 'numeric-tabular'),
     foundation('spacing', 'Padding et colonnes voisines', 'space-content'),
-    foundation('spacing', 'Rythme vertical entre lignes', 'dense-stat-row-gap'),
+    foundation('spacing', 'Rythme vertical entre lignes', 'dense-row-gap'),
     foundation('spacing', 'Micro-gap inline partagé', 'dense-inline-gap'),
     foundation('colours', 'Valeur normale', 'text-primary'),
     foundation('colours', 'Libellé', 'text-muted'),

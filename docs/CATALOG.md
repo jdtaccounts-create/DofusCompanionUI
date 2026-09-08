@@ -105,8 +105,15 @@ redimensionner. Aucune nouvelle prop ni changement de profondeur 32 px/inset.
 - police : `--dc-font-ui` ;
 - Label UI : `--dc-type-label` = `14 px / 800 / 1` ;
 - Contenu UI : `--dc-type-content` = `12 px / 700 / 1` ;
-- multiligne : Contenu UI + `line-height: 1.5` ;
+- Contenu UI multiligne : Contenu UI + `line-height: 1.5`, toujours 12/700/1.5 ;
+- Label UI multiligne : composition opt-in Label UI + `line-height: 1.5`,
+  soit 14/800/1.5, pour titre/label principal destiné au wrap. Ni boutons
+  mono-ligne, ni valeurs/lignes denses, ni texte courant ;
 - chiffres visibles : `font-variant-numeric: tabular-nums`.
+
+Les fiches `type-label-ui`, `type-label-ui-multiline` et
+`type-content-ui-multiline` montrent leurs specimens de lecture ; les thèmes
+sombre/clair du catalogue permettent de vérifier les pigments inchangés.
 
 ### Géométrie
 
@@ -138,8 +145,11 @@ redimensionner. Aucune nouvelle prop ni changement de profondeur 32 px/inset.
 ### Micro-géométries
 
 - `--dc-dense-inline-gap: 4px` relie les fragments adjacents icon → valeur → libellé ;
-- `--dc-dense-stat-row-gap: 4px` gouverne seulement le rythme vertical de
-  `dense-stat-line` répétées dans une composition dense ;
+- `--dc-dense-row-gap: 4px` gouverne les lignes/éléments successifs d'un même
+  bloc dense : stats, métadonnées ou identité compactes. Jamais sections,
+  heading → contenu, groupes fonctionnels distincts ou spacing structurel ;
+- `--dc-dense-stat-row-gap: var(--dc-dense-row-gap)` reste un alias déprécié
+  de compatibilité, pas une deuxième source ;
 - `--dc-data-value-track-capacity-4: 30px` et
   `--dc-data-value-track-capacity-5: 36px` sont des enveloppes mesurées de
   nombres purs, jamais des largeurs universelles ;

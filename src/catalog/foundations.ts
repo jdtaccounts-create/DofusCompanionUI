@@ -100,11 +100,18 @@ export const UI_FOUNDATIONS: readonly CatalogFoundation[] = [
     specimen: { kind: 'typography', text: '7 75 750 995', fontSize: '12px', fontWeight: '700', lineHeight: '1', colourFoundationId: 'text-primary' },
   },
   {
-    id: 'type-content-ui-multiline', category: 'Typographies', name: 'Composition multiligne', definition: 'Contenu UI + line-height de lecture',
+    id: 'type-content-ui-multiline', category: 'Typographies', name: 'Contenu UI multiligne', definition: 'Contenu UI + line-height de lecture',
     dark: 'Contenu UI / 1.5', light: 'Contenu UI / 1.5', role: 'Tooltip, description ou aide réellement destinée à se répartir sur plusieurs lignes.', scope: 'Règle de composition · pas une troisième typographie', status: 'stable',
     sourceName: 'Typographie et alignement', sourceReference: 'Design System § 7',
     properties: [inherited('Famille', 'font-ui'), inherited('Taille', 'type-content-ui'), inherited('Graisse', 'type-content-ui'), { label: 'Interligne', dark: '1.5 — seulement en composition multiligne' }, { label: 'Couleur / rôle sémantique', dark: 'Texte principal ou Texte secondaire' }],
     specimen: { kind: 'typography', text: 'Une aide détaillée peut se répartir proprement sur plusieurs lignes.', fontSize: '12px', fontWeight: '700', lineHeight: '1.5', colourFoundationIds: ['text-primary', 'text-muted'] },
+  },
+  {
+    id: 'type-label-ui-multiline', category: 'Typographies', name: 'Label UI multiligne', definition: 'Label UI + line-height de lecture 1.5',
+    dark: '14 px / 800 / 1.5', light: '14 px / 800 / 1.5', role: 'Titre ou label principal destiné au wrap ; texte court structuré sur plusieurs lignes.', scope: 'Composition opt-in, pas une nouvelle famille typographique. Exclut boutons/labels mono-ligne, valeurs denses, lignes de stats et texte courant Contenu UI.', status: 'stable',
+    sourceName: 'Typographie et alignement', sourceReference: 'Design System § 7',
+    properties: [inherited('Famille', 'font-ui'), inherited('Taille', 'type-label-ui'), inherited('Graisse', 'type-label-ui'), { label: 'Interligne', dark: '1.5 — seulement en composition multiligne explicite' }, { label: 'Couleur / rôle sémantique', dark: 'Texte principal ou Texte secondaire, sans changement de pigment' }],
+    specimen: { kind: 'typography', text: 'Un titre principal complet destiné à se répartir naturellement sur plusieurs lignes.', fontSize: '14px', fontWeight: '800', lineHeight: '1.5', colourFoundationIds: ['text-primary', 'text-muted'] },
   },
   {
     id: 'type-rich-tooltip', category: 'Typographies spécifiques / à auditer', name: 'Tooltip riche', definition: 'composition historique de fiche',
@@ -170,8 +177,8 @@ export const UI_FOUNDATIONS: readonly CatalogFoundation[] = [
     sourceName: 'Ligne de statistique dense', sourceReference: 'tokens/theme.css · Design System § 7.3', properties: [{ label: 'Distance', dark: '4 px' }, { label: 'Portée', dark: 'Deux séparations adjacentes ; ne définit aucun rythme vertical' }], specimen: { kind: 'spacing' },
   },
   {
-    id: 'dense-stat-row-gap', category: 'Espacements et insets', name: 'Micro-gap dense vertical', token: '--dc-dense-stat-row-gap', dark: '4 px', light: '4 px', role: 'Distance verticale entre deux dense-stat-line répétées dans une composition dense.', scope: 'Micro-géométrie nommée, distincte du micro-gap inline et pas une fondation globale de spacing.', status: 'stable',
-    sourceName: 'Relevé de statistiques dense', sourceReference: 'tokens/theme.css · Design System § 7.4', properties: [{ label: 'Distance', dark: '4 px' }, { label: 'Portée', dark: 'Entre lignes répétées ; ne définit aucune séparation entre fragments d’une ligne' }], specimen: { kind: 'spacing' },
+    id: 'dense-row-gap', category: 'Espacements et insets', name: 'Micro-rythme dense vertical', token: '--dc-dense-row-gap', dark: '4 px', light: '4 px', role: 'Espacement vertical entre lignes ou éléments successifs appartenant au même bloc dense : statistiques répétées, métadonnées et identité compactes.', scope: 'Exclut séparation entre sections, heading → contenu, groupes fonctionnels distincts et spacing structurel. Distinct du micro-gap inline ; pas une échelle globale.', status: 'stable',
+    sourceName: 'Micro-rythme dense', sourceReference: 'tokens/theme.css · Design System § 5', properties: [{ label: 'Distance', dark: '4 px' }, { label: 'Compatibilité', dark: '--dc-dense-stat-row-gap = var(--dc-dense-row-gap) ; alias déprécié, pas source canonique' }], specimen: { kind: 'spacing' },
   },
   {
     id: 'data-icon-track-dense', category: 'Règles de géométrie', name: 'Piste d’icône dense', token: '--dc-data-icon-track-size-dense', dark: '18 px', light: '18 px', role: 'Relevé compact et répété.', scope: 'Piste/taille iconographique seulement ; ne prescrit ni gap ni hauteur de ligne.', status: 'stable',

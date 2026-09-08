@@ -322,13 +322,24 @@ Aucune variante combinatoire dédiée n'est créée.
 | Bord Frost | `--dc-material-border-width` | `1 px` |
 | Inset visuel Rack | `--dc-space-compact-inset` | `3 px`, dérivé |
 
-Le concept générique de gap dense `4 px` n'existe pas. Les valeurs `4 px`
-restantes appartiennent à une micro-géométrie nommée :
+Les valeurs `4 px` appartiennent à une micro-géométrie nommée, pas à une
+échelle globale de spacing :
 
 - `--dc-dense-inline-gap` pour les fragments adjacents d’une ligne dense
   icône → valeur → libellé ;
-- `--dc-dense-stat-row-gap` entre deux `dense-stat-line` répétées pour le
-  rythme vertical.
+- `--dc-dense-row-gap: 4px` : espacement vertical entre lignes ou éléments
+  successifs appartenant au même bloc dense. Il couvre les statistiques
+  répétées, métadonnées compactes, identité compacte et lignes sémantiquement
+  équivalentes d'un même bloc.
+
+Exemples corrects : nom → niveau → type dans une identité compacte,
+ligne de statistique → ligne suivante. Exemples incorrects : séparation entre
+sections, heading → contenu, groupes fonctionnels distincts et spacing
+structurel. Ces relations conservent leurs propres fondations/contrats.
+
+`--dc-dense-stat-row-gap: var(--dc-dense-row-gap)` reste un **alias déprécié
+de compatibilité**, sans valeur indépendante. Les consommateurs internes et
+les nouvelles intégrations utilisent le nom canonique `--dc-dense-row-gap`.
 
 Même valeur numérique, rôles distincts. Elles ne rejoignent pas l'échelle
 globale.
@@ -397,8 +408,22 @@ La police commune est Roboto avec fallback système.
 | Label UI | `--dc-type-label` | `14 px / 800 / 1` |
 | Contenu UI | `--dc-type-content` | `12 px / 700 / 1` |
 
-Une composition multiligne garde Contenu UI et applique seulement
-`line-height: 1.5`. Elle ne crée pas une troisième typographie.
+Deux compositions multiligne explicites sont autorisées, sans troisième
+famille typographique :
+
+- **Contenu UI multiligne** (`type-content-ui-multiline`) : Contenu UI +
+  `line-height: 1.5`, soit `12 px / 700 / 1.5`, pour description, aide et tooltip.
+- **Label UI multiligne** (`type-label-ui-multiline`) : Label UI +
+  `line-height: 1.5`, soit `14 px / 800 / 1.5`, pour titre/label principal
+  réellement destiné au wrap ou texte court structuré sur plusieurs lignes.
+
+La composition Label multiligne s'écrit explicitement
+`font: var(--dc-type-label); line-height: 1.5`. Elle conserve le pigment du
+rôle et le texte complet en wrap naturel. Elle ne s'applique pas automatiquement
+aux labels : boutons/labels mono-ligne, valeurs denses et lignes de stats
+gardent leur contrat. Le texte courant relève de Contenu UI multiligne.
+Le Label UI par défaut reste `14 px / 800 / 1`, même si un autre titre utilise
+la composition multiligne ; aucun token ni sélecteur global ne change ce défaut.
 
 Toute valeur numérique visible hérite de
 `font-variant-numeric: tabular-nums`. Cette règle concerne les chiffres `0–9`
@@ -504,7 +529,7 @@ fournis par le consommateur.
 - `N` pistes égales : `repeat(N, minmax(0, 1fr))` ;
 - gap entre colonnes : `--dc-space-content` = `8 px` ;
 - ligne intrinsèque déterminée par l’icône dense `18 × 18 px` ;
-- gap vertical entre lignes répétées : `--dc-dense-stat-row-gap` = `4 px` ;
+- gap vertical entre lignes répétées : `--dc-dense-row-gap` = `4 px` ;
 - micro-gap inline : `--dc-dense-inline-gap` = `4 px` ;
 - micro-ligne : dense / `capacity-5` = `18 / 36 px` ;
 - libellé résiduel mono-ligne avec ellipsis autorisée.
