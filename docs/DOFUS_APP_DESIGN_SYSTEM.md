@@ -434,6 +434,27 @@ numériques.
 Le `line-height` sert à la lecture, jamais au centrage géométrique. Les
 alignements de contrôle utilisent flex ou grid.
 
+### Règle de choix : wrap autorisé ou interdit
+
+Pour les rôles typographiques UI, le contrat de wrap détermine l'interligne :
+
+- **Wrap autorisé → `line-height: 1.5`.**
+- **Wrap interdit → `line-height: 1`.**
+
+Le choix porte sur le rôle et son contrat, jamais sur le nombre de lignes
+effectivement rendu : un texte autorisé à wrapper reste à `1.5` lorsqu'il tient
+sur une ligne ; un texte interdit de wrap reste à `1` même s'il déborde.
+Les compositions multiligne existantes portent le cas avec wrap, sans créer
+de nouveau rôle, token ou style global automatique.
+
+La hauteur d'une icône, d'une piste ou d'un conteneur n'est pas l'interligne
+typographique du texte qu'il contient.
+
+Cette décision ne migre pas rétroactivement les contrats et occurrences déjà
+certifiés. Toute contradiction existante doit être relevée explicitement avant
+une correction dédiée ; elle ne doit être ni réécrite silencieusement ni
+présentée comme une exception implicite à cette règle.
+
 ### 7.1 Capacité d'une piste numérique répétée
 
 Une piste numérique fixe n'est légitime que lorsqu'elle aligne des valeurs
