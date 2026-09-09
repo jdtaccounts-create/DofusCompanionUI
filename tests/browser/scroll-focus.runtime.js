@@ -31,10 +31,12 @@ async (page) => {
       await specimen.locator('[data-scroll-focus-entry]').click();
       await page.keyboard.press('Tab'); await settle();
       let s = await state(root); evidence.keyboardViewport = s;
-      assert(s.viewportActive && s.visible && s.modality === 'keyboard', `${key}: Tab targets viewport in keyboard modality`);
-      assert(s.rootRing === 'solid' && s.rootWidth === '1px' && s.rootOffset === '-1px' && s.rootColor === (theme === 'dark' ? 'rgb(255, 255, 255)' : 'rgb(0, 0, 0)'), `${key}: one canonical Focus ring`);
+      assert((cue === 'rail' ? s.viewportActive : s.firstActive) && s.visible && s.modality === 'keyboard', `${key}: Tab targets rail viewport or edge-fade descendant`);
+      if (cue === 'rail') assert(s.rootRing === 'solid' && s.rootWidth === '1px' && s.rootOffset === '-1px' && s.rootColor === (theme === 'dark' ? 'rgb(255, 255, 255)' : 'rgb(0, 0, 0)'), `${key}: one canonical Focus ring`);
+      else assert(s.rootRing === 'none', `${key}: no edge-fade zone ring`);
       assert(s.rootMask === 'none' && s.viewRing === 'none', `${key}: root unmasked, no second viewport ring`);
-      assert(s.tabindex === 0 && s.role === 'region' && !!s.label, `${key}: accessible named keyboard region`);
+      assert(s.tabindex === (cue === 'rail' ? 0 : -1) && s.role === 'region' && !!s.label, `${key}: named region with cue-owned Tab order`);
+      await view.focus();
       await page.keyboard.press('Home'); await page.keyboard.press('ArrowDown');
       const arrowTop = (await state(root)).top;
       await page.keyboard.press('PageDown');
@@ -43,12 +45,16 @@ async (page) => {
       await page.keyboard.press('End'); s = await state(root);
       assert(s.top === s.contentHeight-s.height, `${key}: End reaches bottom`);
       await page.keyboard.press('Home');
+      assert((await state(root)).top === 0, `${key}: Home reaches top`);
+      await page.keyboard.press('End'); await page.keyboard.press('ArrowUp');
+      s = await state(root); assert(s.top < s.contentHeight-s.height, `${key}: ArrowUp scrolls back`);
+      await page.keyboard.press('Home');
       await view.click({position:{x:10,y:8}}); await settle();
       s = await state(root); evidence.pointerViewport = s;
       assert(s.viewportActive && s.modality === 'pointer' && s.rootRing === 'none' && s.viewRing === 'none', `${key}: pointer viewport has no keyboard ring`);
       await page.keyboard.press('PageDown'); await settle();
       s = await state(root);
-      assert(s.top > 0 && s.modality === 'keyboard' && s.rootRing === 'solid', `${key}: PageDown restores keyboard modality/ring after pointer`);
+      assert(s.top > 0 && s.modality === 'keyboard' && s.rootRing === (cue === 'rail' ? 'solid' : 'none'), `${key}: programmatic/pointer viewport navigation preserves cue focus contract`);
       await first.click(); await settle(); s = await state(root); evidence.pointerDescendant = s;
       assert(s.firstActive && s.rootRing === 'none' && s.viewRing === 'none', `${key}: clicked descendant has no propagated ring`);
       if (cue === 'edge-fade') {
@@ -58,7 +64,9 @@ async (page) => {
         await old.evaluate(el => el.remove());
         assert((await state(root)).rootRing === 'none', `${key}: removing old selector restores ownership`);
       }
-      await specimen.locator('[data-scroll-focus-entry]').click(); await page.keyboard.press('Tab'); await page.keyboard.press('Home'); await page.keyboard.press('Tab'); await settle();
+      await specimen.locator('[data-scroll-focus-entry]').click(); await page.keyboard.press('Tab');
+      if (cue === 'rail') { await page.keyboard.press('Home'); await page.keyboard.press('Tab'); }
+      await settle();
       // DcColoredFrost transitions its border: wait for the real canonical endpoint.
       await page.waitForFunction(expected => getComputedStyle(document.activeElement).borderTopColor === expected,
         theme === 'dark' ? 'rgb(255, 255, 255)' : 'rgb(0, 0, 0)');

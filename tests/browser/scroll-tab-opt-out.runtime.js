@@ -38,7 +38,7 @@ async (page) => {
       await page.keyboard.press('Shift+Tab')
       assert(await specimen.locator('[data-scroll-tab-entry]').evaluate(e=>e===document.activeElement), `${key}: reverse exits without viewport`)
       await view.focus(); await page.keyboard.press('End'); await settle(); s=await state()
-      assert(s.activeViewport&&s.top===s.max&&s.ring==='solid', `${key}: programmatic viewport keyboard still works`)
+      assert(s.activeViewport&&s.top===s.max&&s.ring===(cue==='rail'?'solid':'none'), `${key}: programmatic viewport keyboard still works with cue-owned ring`)
       await page.keyboard.press('Home'); await page.keyboard.press('ArrowDown'); const arrow=(await state()).top
       await page.keyboard.press('PageDown'); assert((await state()).top>arrow&&arrow>0, `${key}: Arrow/Page preserved`)
       await page.keyboard.press('Home'); await view.hover(); await page.mouse.wheel(0,150)
@@ -63,6 +63,8 @@ async (page) => {
       const saved=await content.evaluate(e=>{const f=document.createDocumentFragment();while(e.firstChild)f.append(e.firstChild);e._qaSaved=f;return true})
       await settle(); s=await state()
       assert(saved&&s.max===0&&s.mask==='none'&&s.tab===-1, `${key}: no-overflow retains opt-out without mask`)
+      await view.focus();await page.keyboard.press('Home');await settle();
+      assert((await state()).ring===(cue==='rail'?'solid':'none'), `${key}: no-overflow focus preserves cue-owned ring`)
       await content.evaluate(e=>{e.append(e._qaSaved);delete e._qaSaved}); await settle()
       const final=await state()
       assert(final.rect.width===initial.rect.width&&final.rect.height===initial.rect.height, `${key}: geometry unchanged`)

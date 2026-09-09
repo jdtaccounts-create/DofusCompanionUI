@@ -5,6 +5,7 @@ export const DC_SCROLL_AREA_CONTENT_CLASS = 'dc-scroll-area__content'
 export type DcScrollAxis = 'vertical' | 'horizontal' | 'both'
 export type DcScrollGap = 8 | 14
 export type DcScrollVisualCue = 'rail' | 'edge-fade'
+/** viewportTabbable controls rail only; edge-fade always keeps tabindex=-1. */
 export type DcScrollAreaProps = { label: string; viewportTabbable?: boolean } & (
   | { visualCue?: 'rail'; axis?: DcScrollAxis; gap?: DcScrollGap }
   | { visualCue: 'edge-fade'; axis?: 'vertical'; gap?: never }

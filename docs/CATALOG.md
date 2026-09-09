@@ -94,17 +94,18 @@ EXPERIMENTAL / DEPRECATION CANDIDATE ; le rapport du V6 rejeté est archivé.
 
 Le specimen « Ownership du focus » compare aussi deux vraies zones avec
 actions et cartes Frost interactives, en sombre/clair. Tab depuis « Entrer au
-clavier » cible la région nommée : son viewport est focusable pour les touches
-de navigation et le ring canonique apparaît sur la racine non masquée. Tab
+clavier » cible le viewport en rail, mais directement le premier contrôle en
+edge-fade. Seul le rail montre le ring canonique du viewport. Tab
 suivant ou clic sur une carte : seul le descendant possède son focus, aucun
 rectangle de zone. Clic sur le viewport : aucun faux ring clavier. Le reveal
 edge-fade reste actif en haut/bas et centre les contrôles trop hauts sans les
 redimensionner. La profondeur 32 px et les insets restent inchangés.
 
-`viewportTabbable` vaut `true` par défaut (`tabindex=0`). Avec
-`:viewport-tabbable="false"`, le viewport nommé utilise `tabindex=-1` : le
-second specimen permet le parcours Entrer → contrôles → Sortir dans les deux
-sens, sans étape ni ring parent. Focus programmatique et navigation du viewport,
+`viewportTabbable` gouverne uniquement le rail : true par défaut (`tabindex=0`),
+false pour l'opt-out. Edge-fade impose `tabindex=-1` et aucun ring de zone même
+si la prop vaut true. Le second specimen oppose rail/false et edge-fade/true :
+Entrer → contrôles → Sortir dans les deux sens, sans étape de viewport.
+Focus programmatique et navigation du viewport (sans ring en edge-fade),
 wheel/touch et reveal des descendants restent disponibles en rail et edge-fade.
 
 ### Typographie

@@ -54,6 +54,7 @@ async (page) => {
       const m = await metrics(guard);
       assert(m.height === height && m.guard === (height <= 64), `${theme}: height ${height} guard`);
       assert((m.mask === 'none') === (height <= 64) && m.top > 0 && m.rails === 0 && m.depth === '32px', `${theme}: height ${height} scroll works, depth fixed, no rail`);
+      assert(await guardView.getAttribute('tabindex') === '-1' && await guard.evaluate(el => getComputedStyle(el).outlineStyle) === 'none', `${theme}: height ${height} no viewport Tab stop or ring`);
       transitions.push({ height, guard: m.guard, mask: m.mask });
     }
     const previousHeight = (await metrics(fade)).scrollHeight;
@@ -117,7 +118,7 @@ async (page) => {
     await fade.locator('[data-focus-fixture]').evaluate(el => el.remove());
     await settle();
 
-    // Actual Tab sequence: viewport -> first button -> input -> last button.
+    // Programmatically focused viewport remains a starting point, never a Tab stop.
     await view.evaluate(el => { el.scrollTop = 0; });
     await view.focus();
     await page.keyboard.press('Home');

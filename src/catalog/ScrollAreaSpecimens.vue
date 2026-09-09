@@ -58,7 +58,7 @@ function move(position: number) {
       </section>
     </div>
     <h4>Ownership du focus — zone ou contrôle, jamais les deux</h4>
-    <p>Cliquer une carte ne dessine aucun rectangle de zone. Depuis « Entrer au clavier », Tab cible le viewport : son ring apparaît, puis les flèches/PageDown défilent. Tab suivant : seule la carte porte son focus ; elle est révélée hors du fade.</p>
+    <p>Rail : Tab cible le viewport et son ring, puis les contrôles. Edge-fade : Tab va directement aux contrôles, révélés hors du fade ; aucun ring de zone, même en focus programmatique du viewport.</p>
     <div class="catalog-scroll-cues__pair">
       <section v-for="cue in focusCues" :key="cue" :data-scroll-focus-specimen="cue">
         <h4>{{ cue }}</h4>
@@ -76,12 +76,12 @@ function move(position: number) {
       </section>
     </div>
     <h4>Navigation directe vers les descendants — viewport hors Tab</h4>
-    <p>Depuis Entrer, Tab cible directement le premier contrôle, puis le dernier et Sortir. Shift+Tab revient sans étape de viewport ; le contrôle hors champ est révélé.</p>
+    <p>Rail avec opt-out false, edge-fade même avec viewportTabbable=true : Tab cible directement les contrôles puis Sortir. Shift+Tab revient sans étape de viewport ; le contrôle hors champ est révélé.</p>
     <div class="catalog-scroll-cues__pair">
       <section v-for="cue in focusCues" :key="cue" :data-scroll-tab-opt-out="cue">
         <h4>{{ cue }}</h4>
         <DcAction variant="text" data-scroll-tab-entry>Entrer</DcAction>
-        <DcScrollArea :visual-cue="cue" :viewport-tabbable="false" :label="`Parcours des descendants ${cue}`" class="catalog-scroll-cues__rich" data-scroll-tab-zone>
+        <DcScrollArea :visual-cue="cue" :viewport-tabbable="cue === 'edge-fade'" :label="`Parcours des descendants ${cue}`" class="catalog-scroll-cues__rich" data-scroll-tab-zone>
           <div class="catalog-scroll-cues__body">
             <DcColoredFrost as="button" type="button" pressable data-scroll-tab-first class="catalog-scroll-cues__focus-card" @click="clicks++">Premier contrôle</DcColoredFrost>
             <div class="catalog-scroll-cues__focus-card--oversized" aria-hidden="true" />

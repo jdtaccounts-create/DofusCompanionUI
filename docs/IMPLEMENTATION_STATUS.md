@@ -125,19 +125,17 @@ publie ni API, ni géométrie, ni recette.
 - scroll rail par défaut, gap 8/gap 14 et axes historiques ; variante stable
   `visualCue="edge-fade"` verticale, linéaire fixe 32 px, zéro inset de rail,
   aucun blur/fragment ; garde technique sans masque à hauteur ≤ 64 px ;
-- focus ScrollArea corrigé pour rail et edge-fade : viewport nommé/focusable
-  avec `viewportTabbable=true` par défaut ; opt-out public `false` → `tabindex=-1`
-  pour un parcours direct des descendants, sans changement du focus programmatique,
-  reveal, wheel/touch ni des touches du viewport réellement focalisé. Specimen
-  sombre/clair rail/edge-fade et runner `browser/scroll-tab-opt-out.runtime.js` ;
-  le contrat de focus historique est
-  conservé, ring canonique sur la racine uniquement pour le focus-visible
-  clavier de son viewport direct, jamais propagé depuis un descendant. Modalité
-  commune avec actions/champs, PageUp/PageDown inclus ; focus reveal inchangé.
+- focus ScrollArea : edge-fade impose `tabindex=-1` et aucun ring de zone,
+  même avec `viewportTabbable=true` ou focus programmatique. Descendants, reveal,
+  wheel/touch et commandes du viewport réellement focalisé inchangés.
+  Rail historique conservé : true par défaut, opt-out false et ring canonique
+  uniquement pour son viewport direct focus-visible au clavier. Specimens
+  sombre/clair default/opt-out et runner `browser/scroll-tab-opt-out.runtime.js` ;
+  le contenu passif ne reçoit aucun substitut clavier automatique : limite
+  explicite à traiter par le consommateur, pas une nouvelle action du package.
   Specimens interactifs sombre/clair et preuves dans
   `tests/browser/scroll-focus.runtime.js` et `SCROLL_AREA_EDGE_FADE_VALIDATION.md`.
-  Validation humaine du specimen « Ownership du focus » acquise au checkpoint :
-  ring de zone au clavier sur le viewport uniquement, bords correctement épousés.
+  La validation historique du ring de zone reste applicable au rail uniquement.
   Validation des consommateurs desktop distincte, après repin du package ;
 - contrats et fondations du catalogue.
 

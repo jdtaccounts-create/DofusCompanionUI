@@ -25,13 +25,13 @@
   min-height: 0;
   overflow: auto;
   scrollbar-width: none;
-  /* The unmasked root owns the replacement indicator below, for both cues. */
+  /* Rail draws its indicator on the root; edge-fade has no zone indicator. */
   outline: none;
 }
 
-/* Only this viewport's keyboard focus paints the zone. A focused descendant
+/* Only a rail viewport's keyboard focus paints the zone. A focused descendant
    (including a nested scroll area) owns its own indicator. */
-:root[data-dc-input-modality='keyboard'] .dc-scroll-area:has(> .dc-scroll-area__viewport:focus-visible) {
+:root[data-dc-input-modality='keyboard'] .dc-scroll-area[data-visual-cue='rail']:has(> .dc-scroll-area__viewport:focus-visible) {
   outline: var(--dc-material-border-width) solid var(--dc-gray-255-000);
   outline-offset: calc(-1 * var(--dc-material-border-width));
 }

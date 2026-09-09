@@ -234,7 +234,7 @@ watch(options, () => { stopDrag(); nextTick(refresh) }, { immediate: true })
     <div
       ref="viewport"
       :class="DC_SCROLL_AREA_VIEWPORT_CLASS"
-      :tabindex="viewportTabbable ? 0 : -1"
+      :tabindex="!edgeFade && viewportTabbable ? 0 : -1"
       role="region"
       :aria-label="label"
       @scroll="refresh"

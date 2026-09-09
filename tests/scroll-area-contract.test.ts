@@ -114,20 +114,21 @@ test('edge-fade has one canonical source, matching linear viewport masks and no 
 test('runtime certification targets the actual masked viewport and unmasked focus root', () => {
   const links = RUNTIME_CERTIFICATION_MATRIX.find(entry => entry.componentId === 'scroll-area')!.foundations
   assert.equal(links.find(link => link.foundationId === 'scroll-edge-fade-depth')?.selector, '.dc-scroll-area[data-visual-cue="edge-fade"] > .dc-scroll-area__viewport')
-  assert.equal(links.find(link => link.foundationId === 'focus')?.selector, '.dc-scroll-area')
+  assert.equal(links.find(link => link.foundationId === 'focus')?.selector, '.dc-scroll-area[data-visual-cue="rail"]')
 })
 
-test('both scroll cues draw one unmasked ring only for their own keyboard-focused viewport', () => {
+test('only rail draws one unmasked ring for its own keyboard-focused viewport', () => {
   const primitive = readRepositoryFile('src/primitives/DcScrollArea.vue')
   const css = readRepositoryFile('src/materials/scroll.css')
   assert.match(primitive, /import \{ ensureDcFocusModality \} from '\.\/focusModality'/)
   assert.match(primitive, /onMounted\(\(\) => \{\s*ensureDcFocusModality\(\)/)
-  assert.match(primitive, /:tabindex="viewportTabbable \? 0 : -1"\s+role="region"\s+:aria-label="label"/)
-  assert.match(css, /:root\[data-dc-input-modality='keyboard'\] \.dc-scroll-area:has\(> \.dc-scroll-area__viewport:focus-visible\) \{\s*outline: var\(--dc-material-border-width\) solid var\(--dc-gray-255-000\);\s*outline-offset: calc\(-1 \* var\(--dc-material-border-width\)\);/)
+  assert.match(primitive, /:tabindex="!edgeFade && viewportTabbable \? 0 : -1"\s+role="region"\s+:aria-label="label"/)
+  assert.match(css, /:root\[data-dc-input-modality='keyboard'\] \.dc-scroll-area\[data-visual-cue='rail'\]:has\(> \.dc-scroll-area__viewport:focus-visible\) \{\s*outline: var\(--dc-material-border-width\) solid var\(--dc-gray-255-000\);\s*outline-offset: calc\(-1 \* var\(--dc-material-border-width\)\);/)
   assert.equal([...css.matchAll(/outline:\s*var\(--dc-material-border-width\)/g)].length, 1)
   assert.doesNotMatch(css, /:focus-within/)
   const entry = UI_CATALOG_BY_ID.get('scroll-area')!
-  assert.ok(entry.states.includes('viewport-focus-visible'))
+  assert.ok(entry.states.includes('rail-viewport-focus-visible'))
+  assert.ok(entry.states.includes('edge-fade-no-viewport-tab-or-ring'))
   assert.ok(entry.states.includes('descendant-focus-reveal'))
   assert.deepEqual(entry.allowedProps, ['visualCue', 'axis', 'gap', 'label', 'viewportTabbable'])
   const specimen = readRepositoryFile('src/catalog/ScrollAreaSpecimens.vue')
@@ -135,12 +136,12 @@ test('both scroll cues draw one unmasked ring only for their own keyboard-focuse
   assert.match(specimen, /DcColoredFrost as="button"[\s\S]*data-scroll-focus-oversized/)
 })
 
-test('viewport Tab opt-out preserves named region, keyboard ownership and descendant reveal', () => {
+test('edge-fade takes precedence over the rail Tab opt-out, preserving named region and keyboard ownership', () => {
   const primitive = readRepositoryFile('src/primitives/DcScrollArea.vue')
   const contract = readRepositoryFile('src/primitives/scrollAreaContract.ts')
   assert.match(contract, /viewportTabbable\?: boolean/)
   assert.match(primitive, /const \{ viewportTabbable = true, \.\.\.props \} = defineProps<DcScrollAreaProps>\(\)/)
-  assert.match(primitive, /:tabindex="viewportTabbable \? 0 : -1"/)
+  assert.match(primitive, /:tabindex="!edgeFade && viewportTabbable \? 0 : -1"/)
   assert.match(primitive, /@focusin="onFocusin"/)
   assert.match(primitive, /@keydown="onKeydown"/)
   assert.match(primitive, /@scroll="refresh"/)

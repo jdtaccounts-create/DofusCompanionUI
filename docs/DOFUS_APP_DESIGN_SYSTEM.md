@@ -635,7 +635,7 @@ La source unique `--dc-scroll-edge-fade-depth: 32px` décrit une profondeur
 perceptuelle **spécifique à ce contrat**, jamais un spacing, un padding ou une
 prop libre du consommateur. Le masque alpha spatial est **linéaire**, sans
 blur, backdrop, fragment, copie de contenu ni animation temporelle. Seul le
-viewport est masqué ; la racine portant le focus ne l'est jamais.
+viewport est masqué ; la racine ne l'est jamais et ne porte aucun ring edge-fade.
 
 | Contenu / position | Masque |
 | --- | --- |
@@ -665,10 +665,10 @@ Les deux modes conservent la molette/trackpad et le scroll programmatique
 natifs ; les scrollbars natives sont cachées. Les commandes clavier ne sont
 traitées que si la cible est le viewport lui-même et que `defaultPrevented`
 est faux : les inputs, boutons, liens et contrôles descendants gardent leurs
-touches. La région reste nommée par `label` et accessible par Tab par défaut.
+touches. La région conserve `role=region` et le nom fourni par `label`.
 
-**Ownership du focus (rail et edge-fade).** Le viewport conserve par défaut `tabindex=0`,
-`role=region` et le nom fourni par `label`. Seul son propre focus-visible en
+**Ownership du focus rail.** Le viewport conserve par défaut `tabindex=0`.
+Seul son propre focus-visible en
 modalité clavier déclenche le ring de zone : pigment Focus canonique
 `--dc-gray-255-000`, épaisseur `--dc-material-border-width`, offset intérieur
 égal à cette épaisseur. La racine non masquée dessine cet unique ring ; le
@@ -683,15 +683,26 @@ selon son contrat : aucun ring n'est propagé au scroll parent. Un scroll
 imbriqué ne déclenche donc pas le ring de ses ancêtres. Aucune nouvelle fondation
 de focus n'est exposée.
 
-**Ordre Tab opt-in du consommateur.** `viewportTabbable: boolean` vaut `true`
-par défaut. `false` remplace uniquement `tabindex=0` par `tabindex=-1` : Tab et
+**Ordre Tab rail.** `viewportTabbable: boolean` vaut `true`
+par défaut en rail. `false` remplace uniquement `tabindex=0` par `tabindex=-1` : Tab et
 Shift+Tab accèdent directement aux descendants interactifs, sans étape de zone.
 La région et son nom restent présents ; aucun descendant n'est désactivé.
 La focalisation programmatique du viewport reste possible, avec les mêmes touches
 Arrow/Page/Home/End et le même indicateur si son propre focus est clavier.
 Le focus descendant ne peint jamais le parent. Reveal, wheel/touch natifs,
 scroll-padding, garde et géométrie restent identiques. Cette API ne choisit pas
-le parcours métier, ne masque pas globalement le focus et ne change pas le défaut.
+le parcours métier et ne change pas le défaut rail.
+
+**Edge-fade : aucun arrêt Tab ni ring de zone.** Le contrat du `visualCue`
+impose toujours `tabindex=-1`, même si `viewportTabbable=true` est fourni.
+Tab/Shift+Tab atteignent directement les descendants interactifs ; leurs
+indicateurs de focus restent normaux. Le viewport reste focalisable par
+programme et conserve Arrow/Page/Home/End, mais aucun contour de zone n'est
+dessiné, même en modalité clavier. Cette règle vaut avec/sans overflow et
+sous le garde technique. Aucune nouvelle représentation visuelle n'est ajoutée.
+Un contenu entièrement passif ne reçoit **aucun accès clavier de remplacement**
+par cette primitive : cette limitation doit être évaluée chez le consommateur.
+Le package n'ajoute ni action artificielle ni transfert des touches du dialogue.
 
 `scroll-padding-block` utilise la profondeur canonique sans réserver d'espace
 géométrique. Au focus d'un descendant, un ajustement de **ce seul viewport**

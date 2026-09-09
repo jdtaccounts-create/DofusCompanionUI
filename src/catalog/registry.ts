@@ -68,7 +68,7 @@ export const UI_CATALOG = [
     id: 'scroll-area', role: 'Zone de défilement neutre', material: 'composition', status: 'stable',
     variants: ['vertical-gap-8', 'vertical-gap-14', 'horizontal-gap-8', 'horizontal-gap-14', 'vertical-edge-fade'], allowedProps: ['visualCue', 'axis', 'gap', 'label', 'viewportTabbable'], tokenRefs: ['--dc-scroll-gap-8', '--dc-scroll-gap-14', '--dc-scroll-size-gap-8', '--dc-scroll-size-gap-14', '--dc-scroll-track', '--dc-gray-165-045', '--dc-scroll-edge-fade-depth', '--dc-gray-255-000', '--dc-material-border-width'],
     foundationRefs: ['space-content', 'space-panel', 'text-muted', 'scroll-geometry', 'integer-geometry', 'scroll-edge-fade-depth', 'focus', 'material-border-width'],
-    states: ['no-overflow', 'overflow', 'wheel', 'keyboard', 'drag', 'at-top', 'middle', 'at-bottom', 'small-viewport-guard', 'viewport-focus-visible', 'descendant-focus-reveal'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#8-scroll-marges-et-densité',
+    states: ['no-overflow', 'overflow', 'wheel', 'keyboard', 'drag', 'at-top', 'middle', 'at-bottom', 'small-viewport-guard', 'rail-viewport-focus-visible', 'edge-fade-no-viewport-tab-or-ring', 'descendant-focus-reveal'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#8-scroll-marges-et-densité',
     forbiddenCustomizations: ['scrollbar globale', 'largeur réservée au contenu', 'ombre ou halo', 'couleur métier', 'cursor light'],
   },
   {

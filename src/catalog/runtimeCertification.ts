@@ -93,7 +93,7 @@ const runtimeLinks = (componentId: keyof typeof CONTRACT_ID_BY_COMPONENT): Runti
       selector: componentId === 'scroll-area' && line.foundationId === 'scroll-edge-fade-depth'
         ? '.dc-scroll-area[data-visual-cue="edge-fade"] > .dc-scroll-area__viewport'
         : componentId === 'scroll-area' && ['focus', 'material-border-width'].includes(line.foundationId)
-          ? '.dc-scroll-area'
+          ? '.dc-scroll-area[data-visual-cue="rail"]'
           : target.selector,
       implementation: target.implementation,
     }))

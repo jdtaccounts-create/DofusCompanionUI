@@ -4,6 +4,44 @@ Validation du 2026-09-05. Contrat normatif : Design System § 8. Ce document
 décrit la vérification du package, pas une certification de consommateurs.
 Aucune baseline, fingerprint ou allowlist ajoutée.
 
+> La décision du 9 septembre ci-dessous remplace les parcours Tab/ring
+> historiques pour edge-fade seulement. Ces anciennes preuves restent datées ;
+> le rail conserve son contrat. Source normative : Design System §8.
+
+## Edge-fade sans arrêt Tab ni ring — 9 septembre 2026
+
+Décision humaine : priorité du visualCue sur viewportTabbable. Edge-fade impose
+tabindex=-1 même avec true ; aucun ring parent, y compris focus programmatique,
+overflow/no-overflow et garde ≤64. Région nommée, descendants, reveal,
+Arrow/Page/Home/End sur viewport programmatique et wheel/touch inchangés.
+Rail : Tab par défaut, opt-out false, ring clavier et drag historiques conservés.
+Le package n'invente aucun accès clavier pour le contenu passif ; cette limite
+est explicite au contrat et son traitement appartient au consommateur.
+
+QA du vrai catalogue Vue source, Edge headless Windows,1280×900,DPR1, sombre/clair,
+profil éphémère sans données applicatives. Hôte QA local5186 distinct du runtime
+consommateur ; aucune dépendance consommateur modifiée ni UI non poussée installée.
+
+- `scroll-focus.runtime.js` : **84/84**, Tab direct edge-fade/default, rail/default,
+  indicateur descendant, aucun ring edge-fade même après focus programmatique,
+  touches Arrow/Page/Home/End, reveal haut/bas et contrôle surdimensionné.
+- `scroll-tab-opt-out.runtime.js` : **62/62**, rail/false et edge-fade/true,
+  Tab/Shift+Tab Entrer→contrôles→Sortir, aucun piège, wheel et tactile CDP,
+  focus programmatique et no-overflow. true ne réactive jamais le viewport edge-fade.
+- `scroll-area.runtime.js` : **97/97**, masque32, garde80→64→48→64→80,
+  absence de Tab/ring sous le garde, mutations/reflow, saisie/activation,
+  rail vertical/horizontal et drag. Aucun défaut runtime/Vite détecté.
+- Tests ciblés Scroll/types **12/12**, suite **99/99**, build/typecheck,
+  validate/strict0/boundaries/diff PASS. Aucune baseline ou métrique nouvelle.
+- Captures du descendant focalisé inspectées en sombre/clair : indicateur de
+  carte conservé, aucune bordure de zone. Preuves locales
+  `D:/Temp/ui-edge-fade-no-tab-dark.png` et `D:/Temp/ui-edge-fade-no-tab-light.png`.
+  Runner `D:/Temp/ui-edge-fade-no-tab-qa.cjs`. Pas de revendication WebView2 ni
+  de certification tactile matérielle. Aucun contrôle du bureau utilisateur.
+
+Checkpoint séparé requis avant migration des consommateurs. Pas de commit/push
+dans cette passe ; aucune nouvelle représentation visuelle ou variante.
+
 ## Environnement et portée
 
 - Catalogue UI local, Chromium 152 headless Windows, DPR1, viewport 1280×720.
