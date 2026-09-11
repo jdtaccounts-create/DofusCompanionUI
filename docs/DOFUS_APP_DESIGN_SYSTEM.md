@@ -43,11 +43,11 @@ recopie.
 
 - rayon : `--dc-radius-liquid` = `18 px` ;
 - réserve d'arête : `--dc-liquid-edge-reserve` = `1 px` ;
-- inset structurel utile : `--dc-liquid-structural-inset` = `14 px` ;
+- inset structurel utile : `--dc-liquid-structural-inset` = `8 px` ;
 - distance extérieure vers le contenu :
-  `--dc-liquid-content-inset` = `1 + 14 = 15 px`.
+  `--dc-liquid-content-inset` = `1 + 8 = 9 px`.
 
-`15 px` est une conséquence mesurable, jamais un nouveau niveau de spacing.
+`9 px` est une conséquence mesurable, jamais un nouveau niveau de spacing.
 Une surface Liquid n'ajoute ni bordure CSS de secours, ni box-shadow, ni
 pseudo-arête.
 
@@ -143,7 +143,7 @@ lentille Liquid statique et ne reçoit aucune recette d'overlay applicative.
 
 Action icône standard :
 
-- coque `34 × 34 px` ;
+- coque `32 × 32 px` via `--dc-action-control-size` ;
 - rayon `14 px` ;
 - glyphe `20 × 20 px` ;
 - ombre `0 3px 8px` neutre ;
@@ -152,7 +152,7 @@ Action icône standard :
 
 Action icône dense :
 
-- coque `28 × 28 px` ;
+- coque `32 × 32 px` via la hauteur compacte ;
 - rayon `10 px` ;
 - même glyphe `20 × 20 px` ;
 - aucun scale spécifique.
@@ -169,9 +169,9 @@ générique ; ces deux sémantiques ne sont pas interchangeables.
 
 `DcField` stabilise :
 
-- `search` : hauteur `40 px`, rayon `14 px`, Contenu UI, halo de focus propre ;
-- `text` : hauteur `28 px`, rayon `10 px`, largeur fournie par l'hôte ;
-- `number-dense` capacité 3 : `48 × 28 px`, rayon `10 px`, padding inline
+- `search` : hauteur `32 px` via `--dc-field-search-height`, rayon `14 px`, Contenu UI, halo de focus propre ;
+- `text` : hauteur `32 px`, rayon `10 px`, largeur fournie par l'hôte ;
+- `number-dense` capacité 3 : `48 × 32 px`, rayon `10 px`, padding inline
   `8 px`, valeur centrée, Contenu UI et chiffres tabulaires.
 
 Le layout assure le centrage vertical ; un grand `line-height` n'est jamais un
@@ -198,13 +198,13 @@ foreground. Un sous-texte ou une fiche descriptive relève d'une autre famille.
 
 ### 3.6 Contrôles compacts
 
-`--dc-control-compact-height` = `28 px` décrit la hauteur extérieure commune
+`--dc-control-compact-height` = `32 px` décrit la hauteur extérieure commune
 des coques compactes. Il ne définit ni une ligne de contenu, ni une surface
 passive.
 
-- `DcCompactControl` : contrôle `28 px`, profondeur `base` ou `stacked`,
+- `DcCompactControl` : contrôle `32 px`, profondeur `base` ou `stacked`,
   sélection persistante via `aria-pressed` ;
-- `DcCompactRack` : coque `34 px`, bord `1 px`, padding `2 px`, donc inset
+- `DcCompactRack` : coque dérivée `38 px` (contrôle32 + 2×inset3), bord `1 px`, padding `2 px`, donc inset
   visuel dérivé `3 px` ;
 - `DcSegmentedChoice` : choix exclusif à N options égales, clavier roving,
   accent fourni par l'hôte ;
@@ -317,7 +317,7 @@ Aucune variante combinatoire dédiée n'est créée.
 | Rayon Liquid | `--dc-radius-liquid` | `18 px` |
 | Rayon Frost normal | `--dc-radius-action` | `14 px` |
 | Rayon compact | `--dc-radius-compact` | `10 px` |
-| Inset/séparation structurelle | `--dc-space-panel` | `14 px` |
+| Inset/séparation structurelle | `--dc-space-panel` | `8 px` |
 | Gap fonctionnel | `--dc-space-content` | `8 px` |
 | Bord Frost | `--dc-material-border-width` | `1 px` |
 | Inset visuel Rack | `--dc-space-compact-inset` | `3 px`, dérivé |
@@ -475,6 +475,19 @@ de nouveau rôle, token ou style global automatique.
 
 La hauteur d'une icône, d'une piste ou d'un conteneur n'est pas l'interligne
 typographique du texte qu'il contient.
+
+**Projection quantifiée — décision humaine du 11 septembre 2026.** Les ratios
+ci-dessus décrivent les métriques de référence : Label mono14/14, multiligne14/21,
+Contenu mono12/12, multiligne12/18. Un hôte qui projette sa géométrie résout
+chaque métrique physique de référence, puis la met à l'échelle et l'arrondit
+indépendamment. Il ne calcule jamais la line-box multiligne depuis une taille
+de police déjà arrondie. À un facteur4/3, Label multiligne devient19/28,
+pas19/28.5 ; à facteur2 il devient28/42. Le ratio intermédiaire28/19 est un
+résultat de projection, jamais un nouveau rôle ni une redéfinition du ratio1.5.
+Les boîtes mono-ligne suivent l'identité ratio1 (même métrique que la taille).
+La distinction wrap/nowrap reste applicable par contrat, pas par nombre de
+lignes observé. Les line-boxes multilignes physiques sont fournies par les
+tokens UI de référence ; le facteur et l'arrondi appartiennent à l'hôte.
 
 Cette décision ne migre pas rétroactivement les contrats et occurrences déjà
 certifiés. Toute contradiction existante doit être relevée explicitement avant
@@ -787,3 +800,29 @@ L'incubation historique dans BuildPlanner constitue une provenance, pas une
 frontière d'ownership. Les preuves `COVERED`, adaptateurs, baselines et dettes
 de chaque application restent dans son dépôt. Une évolution commune est
 formalisée ici et dans le registre avant sa généralisation.
+
+## Géométrie de référence et projection d’hôte
+
+Les valeurs ci-dessus sont les métriques de référence (facteur1). La migration
+humaine du 11 septembre 2026 fixe le rythme structurel8, le compact32, l’action
+icône32 et le Search32. Les rayons14/10/18, bords/réserve Liquid1, pigments,
+ombres, focus et signaux de scroll ne changent pas.
+
+`DcAction text`, neutre ou compact coloré, consomme la hauteur compacte32 ;
+le rack dérive sa hauteur du contrôle et de deux insets compacts3. Le template
+OverlayDialog dérive son header de la dimension d’action. Search natif et
+Quasar partagent un rôle unique ; prepend/append s’étirent dans la coque, sans
+hauteur40 résiduelle. Aucun consumer Search40 de sémantique distincte trouvé.
+
+Le canal de scroll14 est conservé **comme rôle distinct**, pas comme spacing
+structurel : API `gap=14`, rail6, centrage4/4. Le canal8 reste rail4, centrage2/2.
+Les tokens de canal sont désormais indépendants de panel/content. DcMenuAction
+conserve sa ligne34 spécifique ; les rayons14 ne sont jamais des gaps.
+
+Une projection géométrique hôte utilise la frontière publique décrite dans
+[GEOMETRY_METRICS.md](GEOMETRY_METRICS.md). Elle lit les références UI puis fournit
+les longueurs résolues : aucune taille générique n’est dupliquée dans le produit.
+Le package ne choisit ni viewport, ni facteur, ni arrondi, ni remainder. Les
+rôles typo restent identiques à la référence : wrap autorisé1.5, wrap interdit1.
+Leurs tailles et line-boxes physiques sont projetées indépendamment selon §7 ;
+aucune métrique ne se déduit d'une taille de police intermédiaire déjà arrondie.

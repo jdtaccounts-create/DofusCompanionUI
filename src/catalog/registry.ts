@@ -1,7 +1,8 @@
 import type { UiCatalogEntry } from './types'
 
 const commonTokens = [
-  '--dc-font-ui', '--dc-type-label', '--dc-type-content',
+  '--dc-font-ui', '--dc-type-label', '--dc-type-content', '--dc-type-label-size', '--dc-type-content-size',
+  '--dc-type-label-multiline-line-box', '--dc-type-content-multiline-line-box',
   '--dc-gray-245-005', '--dc-gray-165-045', '--dc-gray-024-243', '--dc-gray-030-240', '--dc-gray-050-230', '--dc-gray-040-235', '--dc-gray-255-000',
   '--dc-radius-liquid', '--dc-radius-action', '--dc-radius-compact',
   '--dc-space-panel', '--dc-space-content', '--dc-material-border-width',
@@ -14,7 +15,7 @@ export const UI_CATALOG = [
   {
     id: 'inline-action', role: 'Action texte inline', material: 'composition', status: 'stable',
     variants: ['content-multiline'], allowedProps: ['class'],
-    tokenRefs: ['--dc-type-content', '--dc-gray-245-005', '--dc-gray-255-000', '--dc-material-border-width'],
+    tokenRefs: ['--dc-type-content', '--dc-type-content-multiline-line-box', '--dc-gray-245-005', '--dc-gray-255-000', '--dc-material-border-width'],
     foundationRefs: ['type-content-ui-multiline', 'text-primary', 'numeric-tabular', 'focus', 'material-border-width'],
     states: ['idle', 'hover-visually-stable', 'focus-visible', 'active-visually-stable'],
     documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#62-action-texte-inline',
@@ -52,22 +53,22 @@ export const UI_CATALOG = [
   },
   {
     id: 'frost-action', role: 'Action standard', material: 'frost', status: 'stable',
-    variants: ['icon', 'icon-dense', 'icon-destructive', 'text-neutral', 'text-compact-colored-danger'], allowedProps: ['type', 'tone', 'variant', 'density', 'material', 'semanticState'], tokenRefs: [...stateTransitionTokens, '--dc-radius-action', '--dc-radius-compact', '--dc-control-compact-height', '--dc-gray-024-243', '--dc-frost-colored-base', '--dc-frost-action-pressed-bg', '--dc-gray-040-235', '--dc-gray-255-000', '--dc-frost-action-shadow', '--dc-action-icon-size', '--dc-type-label', '--dc-type-content', '--dc-action-text-icon-size', '--dc-action-text-padding-inline', '--dc-action-text-gap', '--dc-gray-245-005', '--dc-danger', '--dc-deemphasized-opacity'],
-    foundationRefs: [...stateTransitionFoundations, 'frost-base', 'frost-rim', 'radius-action', 'radius-compact', 'control-compact-height', 'material-border-width', 'focus', 'frost-selected-base', 'deemphasized-opacity', 'type-label-ui', 'type-content-ui', 'numeric-tabular', 'text-primary', 'danger', 'integer-geometry'],
+    variants: ['icon', 'icon-dense', 'icon-destructive', 'text-neutral', 'text-compact-colored-danger'], allowedProps: ['type', 'tone', 'variant', 'density', 'material', 'semanticState'], tokenRefs: [...stateTransitionTokens, '--dc-action-control-size', '--dc-radius-action', '--dc-radius-compact', '--dc-control-compact-height', '--dc-gray-024-243', '--dc-frost-colored-base', '--dc-frost-action-pressed-bg', '--dc-gray-040-235', '--dc-gray-255-000', '--dc-frost-action-shadow', '--dc-action-icon-size', '--dc-type-label', '--dc-type-content', '--dc-action-text-icon-size', '--dc-action-text-padding-inline', '--dc-action-text-gap', '--dc-gray-245-005', '--dc-danger', '--dc-deemphasized-opacity'],
+    foundationRefs: [...stateTransitionFoundations, 'action-control-size', 'frost-base', 'frost-rim', 'radius-action', 'radius-compact', 'control-compact-height', 'material-border-width', 'focus', 'frost-selected-base', 'deemphasized-opacity', 'type-label-ui', 'type-content-ui', 'numeric-tabular', 'text-primary', 'danger', 'integer-geometry'],
     states: ['idle', 'hover', 'focus-visible', 'pressed', 'disabled'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#34-frost-action',
     forbiddenCustomizations: ['hauteur hors contrat', 'rayon local', 'taille de glyph locale', 'foreground destructif local', 'lueur cursor locale', 'recette hover visuelle locale'],
   },
   {
     id: 'frost-field', role: 'Champ Frost', material: 'frost', status: 'stable',
-    variants: ['search', 'text', 'number-dense-capacity-3'], allowedProps: ['modelValue', 'type', 'variant'], tokenRefs: ['--dc-radius-action', '--dc-radius-compact', '--dc-control-compact-height', '--dc-gray-024-243', '--dc-gray-040-235', '--dc-gray-255-000', '--dc-frost-focus-halo', '--dc-type-content', '--dc-field-number-dense-capacity-3-width', '--dc-field-number-dense-padding-inline'],
-    foundationRefs: ['frost-base', 'frost-rim', 'radius-action', 'radius-compact', 'control-compact-height', 'material-border-width', 'focus', 'type-content-ui', 'numeric-tabular', 'integer-geometry'],
+    variants: ['search', 'text', 'number-dense-capacity-3'], allowedProps: ['modelValue', 'type', 'variant'], tokenRefs: ['--dc-field-search-height', '--dc-radius-action', '--dc-radius-compact', '--dc-control-compact-height', '--dc-gray-024-243', '--dc-gray-040-235', '--dc-gray-255-000', '--dc-frost-focus-halo', '--dc-type-content', '--dc-field-number-dense-capacity-3-width', '--dc-field-number-dense-padding-inline'],
+    foundationRefs: ['field-search-height', 'frost-base', 'frost-rim', 'radius-action', 'radius-compact', 'control-compact-height', 'material-border-width', 'focus', 'type-content-ui', 'numeric-tabular', 'integer-geometry'],
     states: ['idle', 'hover', 'focus-visible'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#35-frost-field',
     forbiddenCustomizations: ['fond focus opaque', 'double contour', 'halo interne'],
   },
   {
     id: 'scroll-area', role: 'Zone de défilement neutre', material: 'composition', status: 'stable',
     variants: ['vertical-gap-8', 'vertical-gap-14', 'horizontal-gap-8', 'horizontal-gap-14', 'vertical-edge-fade'], allowedProps: ['visualCue', 'axis', 'gap', 'label', 'viewportTabbable'], tokenRefs: ['--dc-scroll-gap-8', '--dc-scroll-gap-14', '--dc-scroll-size-gap-8', '--dc-scroll-size-gap-14', '--dc-scroll-track', '--dc-gray-165-045', '--dc-scroll-edge-fade-depth', '--dc-gray-255-000', '--dc-material-border-width'],
-    foundationRefs: ['space-content', 'space-panel', 'text-muted', 'scroll-geometry', 'integer-geometry', 'scroll-edge-fade-depth', 'focus', 'material-border-width'],
+    foundationRefs: ['text-muted', 'scroll-geometry', 'integer-geometry', 'scroll-edge-fade-depth', 'focus', 'material-border-width'],
     states: ['no-overflow', 'overflow', 'wheel', 'keyboard', 'drag', 'at-top', 'middle', 'at-bottom', 'small-viewport-guard', 'rail-viewport-focus-visible', 'edge-fade-no-viewport-tab-or-ring', 'descendant-focus-reveal'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#8-scroll-marges-et-densité',
     forbiddenCustomizations: ['scrollbar globale', 'largeur réservée au contenu', 'ombre ou halo', 'couleur métier', 'cursor light'],
   },
@@ -94,7 +95,7 @@ export const UI_CATALOG = [
   },
   {
     id: 'frost-compact-rack', role: 'Rack compact', material: 'frost', status: 'stable',
-    variants: ['class', 'tag'], allowedProps: [], tokenRefs: [...stateTransitionTokens, '--dc-radius-action', '--dc-space-compact-inset'], foundationRefs: [...stateTransitionFoundations, 'frost-base', 'frost-rim', 'radius-action', 'material-border-width', 'integer-geometry'],
+    variants: ['class', 'tag'], allowedProps: [], tokenRefs: [...stateTransitionTokens, '--dc-radius-action', '--dc-space-compact-inset', '--dc-control-compact-height', '--dc-compact-rack-height', '--dc-compact-rack-inset'], foundationRefs: [...stateTransitionFoundations, 'frost-base', 'frost-rim', 'radius-action', 'material-border-width', 'integer-geometry'],
     states: ['idle', 'selected'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#36-controles-compacts',
     forbiddenCustomizations: ['inset différent', 'frost supplémentaire entre les enfants'],
   },

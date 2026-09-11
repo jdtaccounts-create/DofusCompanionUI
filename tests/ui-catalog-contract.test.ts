@@ -140,11 +140,11 @@ test('registry entries expose only existing shared foundations', () => {
 test('canonical typography, shadow, overlay opacity and tooltip are explicit', () => {
   const tokens = readRepositoryFile('src/tokens/theme.css')
   const material = readRepositoryFile('src/materials/frost.css')
-  assert.match(tokens, /--dc-type-label: 800 14px\/1 var\(--dc-font-ui\)/)
-  assert.match(tokens, /--dc-type-content: 700 12px\/1 var\(--dc-font-ui\)/)
+  assert.match(tokens, /--dc-type-label: 800 var\(--dc-type-label-size\)\/1 var\(--dc-font-ui\)/)
+  assert.match(tokens, /--dc-type-content: 700 var\(--dc-type-content-size\)\/1 var\(--dc-font-ui\)/)
   assert.match(tokens, /--dc-frost-action-shadow: 0 3px 8px rgb\(0 0 0 \/ 6%\)/)
   assert.match(tokens, /--dc-frost-overlay-opacity: \.90/)
-  assert.match(material, /\.dc-frost-tooltip:not\(\.frost-tooltip\) \{[\s\S]*?font: var\(--dc-type-content\);[\s\S]*?line-height: 1\.5/)
+  assert.match(material, /\.dc-frost-tooltip:not\(\.frost-tooltip\) \{[\s\S]*?font: var\(--dc-type-content\);[\s\S]*?line-height: var\(--dc-type-content-multiline-line-box\)/)
 })
 
 test('Search is represented through the package Quasar adapter', () => {

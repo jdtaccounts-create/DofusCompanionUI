@@ -21,7 +21,7 @@ test('compact control material owns stacked depth and aria-pressed selection', (
   assert.match(material, /font: var\(--dc-type-content\)/)
 })
 
-test('compact rack owns its fixed 34 px border-box geometry', () => {
+test('compact rack derives its shell from compact height and two physical insets', () => {
   const material = readRepositoryFile('src/materials/frost.css')
-  assert.match(material, /\.dc-frost-compact-rack:not\(\.frost-compact-rack\)\s*\{[\s\S]*?box-sizing: border-box;[\s\S]*?height: 34px;[\s\S]*?min-height: 34px;[\s\S]*?padding: 2px;/)
+  assert.match(material, /\.dc-frost-compact-rack:not\(\.frost-compact-rack\)\s*\{[\s\S]*?box-sizing: border-box;[\s\S]*?height: var\(--dc-compact-rack-height\);[\s\S]*?min-height: var\(--dc-compact-rack-height\);[\s\S]*?padding: calc\(var\(--dc-compact-rack-inset\) - var\(--dc-material-border-width\)\);/)
 })

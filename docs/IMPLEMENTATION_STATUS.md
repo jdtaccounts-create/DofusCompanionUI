@@ -6,6 +6,29 @@
 
 ## État du dépôt
 
+### Fondations géométriques canoniques — checkpoint du 11 septembre 2026
+
+Fondations décidées implémentées : structure8, compact32, action icône32,
+Search32 et internes Quasar ; Rack dérivé38, header OverlayDialog dérivé.
+Les rôles distincts rail8/14 et ligne MenuAction34 restent séparés.
+Les références des rôles et la frontière publique `dc-geometry-context`
+évitent les copies numériques chez un hôte. La décision humaine de projection
+indépendante des tailles/line-boxes résout19×1.5=28.5 :14/21 donne19/28,
+puis28/42 au facteur2. Les ratios1/1.5 restent les contrats de référence.
+Les consommateurs multilignes partagent les deux sources physiques21/18.
+Voir [GEOMETRY_METRICS.md](GEOMETRY_METRICS.md).
+
+Tests package101/101, build/typecheck, validate/strict0 et boundaries PASS.
+Ces résultats ne valent pas recertification des compositions consommatrices.
+La validation humaine et l'autorisation de checkpoint sont acquises.
+Le contrat stable et la frontière de projection font partie de ce checkpoint
+Git ; la version package reste 0.1.1, sans publication npm ni release.
+La consommation temporaire utilisée pour la QA ne constitue pas un repin :
+chaque hôte doit ensuite verrouiller le vrai commit poussé et refaire ses
+validations. Aucun journal ou statut d'application n'est possédé ici.
+
+### Dernier état publié
+
 - package : `@dofus-companion/ui` ;
 - version : `0.1.1` ;
 - dépôt GitHub : privé ;

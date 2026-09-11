@@ -23,10 +23,13 @@
   --dc-text: var(--dc-gray-245-005);
   --dc-text-muted: var(--dc-gray-165-045);
   /* Les deux seuls rôles typographiques génériques validés à ce stade. */
-  --dc-type-label: 800 14px/1 var(--dc-font-ui);
-  /* Rôle de contenu mono-ligne. Les contenus réellement multi-lignes
-     conservent ce rôle et reçoivent seulement line-height: 1.5 par composition. */
-  --dc-type-content: 700 12px/1 var(--dc-font-ui);
+  --dc-type-label-size: 14px;
+  --dc-type-content-size: 12px;
+  /* Physical reference line boxes for the existing multiline compositions.
+     Hosts project these independently of font size, never size-rounded × 1.5.
+     The monoline box equals its size (ratio 1) at every projection. */
+  --dc-type-label-multiline-line-box: 21px;
+  --dc-type-content-multiline-line-box: 18px;
   /* Neutres de surface canoniques : x sombre pair, clair = 255 - x / 2.
      Texte, focus et danger gardent leurs contraintes propres et ne suivent
      pas cette dérivation. */
@@ -61,21 +64,22 @@
   --dc-frost-action-shadow: 0 3px 8px rgb(0 0 0 / 8%);
   --dc-frost-overlay-opacity: .90;
   /* Contrat canonique commun à tous les DcAction icon. */
+  --dc-action-control-size: 32px;
   --dc-action-icon-size: 20px;
   /* Hauteur extérieure commune des contrôles compacts. Elle décrit la coque
-     de 28 px, indépendamment de la primitive qui la consomme. */
-  --dc-control-compact-height: 28px;
+     de 32 px, indépendamment de la primitive qui la consomme. */
+  --dc-control-compact-height: 32px;
+  --dc-field-search-height: 32px;
+  /* Le rack contient un contrôle compact et deux insets extérieurs de 3 px.
+     Le bord physique est crédité dans le padding, jamais mis à l'échelle. */
   /* Alias de compatibilité DcField number dense : seule la capacité 3 est
      stabilisée aujourd'hui. Le padding appartient au champ, pas à l'échelle
      d'espacement générale. */
-  --dc-field-number-dense-height: var(--dc-control-compact-height);
   --dc-field-number-dense-capacity-3-width: 48px;
   --dc-field-number-dense-padding-inline: 8px;
   /* DcAction texte neutre : son padding intrinsèque est spécifique à cette
      composition et ne consomme pas l'inset structurel de panneau. */
-  --dc-action-text-icon-size: var(--dc-action-icon-size);
   --dc-action-text-padding-inline: 8px;
-  --dc-action-text-gap: var(--dc-space-content);
   /* Ligne d'action de menu : son inset horizontal est propre à cette
      composition dense ; son gap icône/libellé consomme le gap fonctionnel. */
   --dc-menu-action-padding-inline: 8px;
@@ -105,7 +109,6 @@
      ni groupes distincts, ni spacing structurel ; distinct du gap inline. */
   --dc-dense-row-gap: 4px;
   /* Alias déprécié de compatibilité ; aucune valeur physique indépendante. */
-  --dc-dense-stat-row-gap: var(--dc-dense-row-gap);
   /* Capacités de nombres purs, mesurées avec fr-FR, Roboto 12/700 et
      tabular-nums. Le chiffre décrit l'enveloppe positive en chiffres : les
      séparateurs du formatter participent à la mesure sans en changer le nom. */
@@ -122,18 +125,16 @@
   --dc-radius-liquid: 18px;
   --dc-radius-action: 14px;
   --dc-radius-compact: 10px;
-  --dc-space-panel: 14px;
+  --dc-space-panel: 8px;
   --dc-space-content: 8px;
   /* Liquid unique : la réserve d'arête, l'inset utile et la distance totale
      vers le contenu sont dérivés une seule fois, pour Structural et Overlay. */
   --dc-liquid-edge-reserve: 1px;
-  --dc-liquid-structural-inset: var(--dc-space-panel);
-  --dc-liquid-content-inset: calc(var(--dc-liquid-edge-reserve) + var(--dc-liquid-structural-inset));
-  /* Scroll stable — géométrie issue de la décision humaine. Les deux
-     couloirs réemploient les gaps communs ; rail et marges se déduisent sans
-     jamais réserver de largeur au contenu. */
-  --dc-scroll-gap-8: var(--dc-space-content);
-  --dc-scroll-gap-14: var(--dc-space-panel);
+  /* Couloirs de scroll physiques nommés par l'API gap=8/14 : ils ne sont
+     pas un second rythme de panneau. Leur rail/centrage restent inchangés,
+     indépendamment des espaces structurels et de leur mise à l'échelle. */
+  --dc-scroll-gap-8: 8px;
+  --dc-scroll-gap-14: 14px;
   --dc-scroll-size-gap-8: 4px;
   --dc-scroll-size-gap-14: 6px;
   /* La piste ne peint rien. Le pouce stable consomme directement le
@@ -144,6 +145,23 @@
   --dc-space-compact-inset: 3px;
   --dc-material-border-width: 1px;
   --dc-catalog-backdrop: rgb(8 9 11);
+}
+
+/* Recompute dependent expressions at an explicit host geometry boundary.
+   Only reference lengths may be projected there; material remains inherited.
+   Keeping these expressions here avoids frozen root aliases after projection. */
+:root,
+.dc-geometry-context {
+  --dc-type-label: 800 var(--dc-type-label-size)/1 var(--dc-font-ui);
+  --dc-type-content: 700 var(--dc-type-content-size)/1 var(--dc-font-ui);
+  --dc-compact-rack-inset: var(--dc-space-compact-inset);
+  --dc-compact-rack-height: calc(var(--dc-control-compact-height) + 2 * var(--dc-compact-rack-inset));
+  --dc-field-number-dense-height: var(--dc-control-compact-height);
+  --dc-action-text-icon-size: var(--dc-action-icon-size);
+  --dc-action-text-gap: var(--dc-space-content);
+  --dc-dense-stat-row-gap: var(--dc-dense-row-gap);
+  --dc-liquid-structural-inset: var(--dc-space-panel);
+  --dc-liquid-content-inset: calc(var(--dc-liquid-edge-reserve) + var(--dc-liquid-structural-inset));
 }
 
 /* Les shorthands `font` employés par les contrats réinitialisent la propriété

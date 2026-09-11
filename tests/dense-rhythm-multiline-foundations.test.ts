@@ -14,7 +14,7 @@ test('dense rhythm has one physical source and a deprecated compatibility alias'
   assert.doesNotMatch(tokens, /--dc-dense-stat-row-gap:\s*4px/)
   assert.match(tokens, /--dc-dense-inline-gap:\s*4px;/)
   assert.match(tokens, /--dc-space-content:\s*8px;/)
-  assert.match(tokens, /--dc-space-panel:\s*14px;/)
+  assert.match(tokens, /--dc-space-panel:\s*8px;/)
   const foundation = UI_FOUNDATION_BY_ID.get('dense-row-gap')!
   assert.equal(foundation.token, '--dc-dense-row-gap')
   assert.equal(foundation.status, 'stable')
@@ -41,9 +41,10 @@ test('internal CSS consumers use the canonical rhythm, not its compatibility nam
 
 test('multiline Label composes the existing role without changing either default typography', () => {
   const tokens = readRepositoryFile('src/tokens/theme.css')
-  assert.match(tokens, /--dc-type-label: 800 14px\/1 var\(--dc-font-ui\);/)
-  assert.match(tokens, /--dc-type-content: 700 12px\/1 var\(--dc-font-ui\);/)
-  assert.doesNotMatch(tokens, /--dc-type-[\w-]*multiline/)
+  assert.match(tokens, /--dc-type-label: 800 var\(--dc-type-label-size\)\/1 var\(--dc-font-ui\);/)
+  assert.match(tokens, /--dc-type-content: 700 var\(--dc-type-content-size\)\/1 var\(--dc-font-ui\);/)
+  assert.match(tokens, /--dc-type-label-multiline-line-box: 21px;/)
+  assert.match(tokens, /--dc-type-content-multiline-line-box: 18px;/)
   for (const [id, size, weight, height] of [
     ['type-label-ui', '14px', '800', '1'],
     ['type-label-ui-multiline', '14px', '800', '1.5'],

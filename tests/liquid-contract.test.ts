@@ -18,7 +18,7 @@ test('Liquid Overlay shell remains transparent and borderless', () => {
 
 test('Overlay dialog owns the canonical header and content rows', () => {
   const dialog = readRepositoryFile('src/templates/DcOverlayDialog.vue')
-  assert.match(dialog, /\.dc-liquid-overlay\.dc-overlay-dialog\s*\{[\s\S]*?grid-template-rows: calc\(34px \+ var\(--dc-space-panel\)\) minmax\(0, 1fr\);[\s\S]*?padding: var\(--dc-liquid-edge-reserve\)/)
+  assert.match(dialog, /\.dc-liquid-overlay\.dc-overlay-dialog\s*\{[\s\S]*?grid-template-rows: calc\(var\(--dc-action-control-size\) \+ var\(--dc-space-panel\)\) minmax\(0, 1fr\);[\s\S]*?padding: var\(--dc-liquid-edge-reserve\)/)
   assert.match(dialog, /\.dc-overlay-dialog__header\s*\{[\s\S]*?margin: var\(--dc-space-panel\) var\(--dc-space-panel\) 0/)
 })
 

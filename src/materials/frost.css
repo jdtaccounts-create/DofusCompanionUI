@@ -41,7 +41,7 @@
   color: var(--dc-gray-245-005);
   background: var(--dc-gray-024-243);
   font: var(--dc-type-content);
-  line-height: 1.5;
+  line-height: var(--dc-type-content-multiline-line-box);
   pointer-events: none;
 }
 
@@ -50,10 +50,10 @@
    propagation. */
 .dc-frost-action:not(.frost-action) {
   box-sizing: border-box;
-  width: 34px;
-  min-width: 34px;
-  height: 34px;
-  min-height: 34px;
+  width: var(--dc-action-control-size);
+  min-width: var(--dc-action-control-size);
+  height: var(--dc-action-control-size);
+  min-height: var(--dc-action-control-size);
   padding: 0;
   border: var(--dc-material-border-width) solid var(--dc-gray-040-235);
   border-radius: var(--dc-radius-action);
@@ -122,6 +122,8 @@
 /* DcAction texte neutre : même shell et mêmes états que l'icône. Seules sa
    largeur au contenu et sa composition interne sont propres à la variante. */
 .dc-frost-action--text:not(.frost-action) {
+  height: var(--dc-control-compact-height);
+  min-height: var(--dc-control-compact-height);
   width: fit-content;
   min-width: 0;
   display: inline-flex;
@@ -263,7 +265,6 @@
    celui-ci ne fait que la projeter sur le nœud .q-field__control sans
    redéfinir la recette. */
 .dc-frost-field--search {
-  --dc-field-search-height: 40px;
   --dc-field-search-radius: var(--dc-radius-action);
   --dc-field-search-rest-background: var(--dc-gray-024-243);
   --dc-field-search-focus-background: var(--dc-gray-024-243);
@@ -478,8 +479,15 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
   box-shadow: var(--dc-field-search-rest-shadow) !important;
 }
 
-/* Le centrage du Search appartient à la géométrie Quasar : la ligne de texte
-   ne dépend jamais de la hauteur de 40 px du contrôle. */
+/* Prepend/append Quasar ne conservent pas leur hauteur implicite de 40 px
+   à l'intérieur d'une coque compacte. Le bord reste propriété du contrôle. */
+.dc-quasar-field-adapter.dc-frost-field--search .q-field__marginal {
+  height: auto;
+  min-height: 0;
+  align-self: stretch;
+}
+
+/* Le centrage du Search appartient au layout, jamais au line-height. */
 .dc-quasar-field-adapter.dc-frost-field--search .q-field__control-container {
   align-items: center;
 }
@@ -583,9 +591,9 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
 
 .dc-frost-compact-rack:not(.frost-compact-rack) {
   box-sizing: border-box;
-  height: 34px;
-  min-height: 34px;
-  padding: 2px;
+  height: var(--dc-compact-rack-height);
+  min-height: var(--dc-compact-rack-height);
+  padding: calc(var(--dc-compact-rack-inset) - var(--dc-material-border-width));
   border-radius: var(--dc-radius-action);
 }
 

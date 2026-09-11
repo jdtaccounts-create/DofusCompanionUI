@@ -12,10 +12,10 @@ test('DcField exposes search, text and dense numeric capacity 3', () => {
   assert.ok(field.foundationRefs.includes('numeric-tabular'))
 })
 
-test('number dense capacity 3 owns a 48 by 28 single shell', () => {
+test('number dense capacity 3 owns a 48 by 32 single shell', () => {
   const tokens = readRepositoryFile('src/tokens/theme.css')
   const material = readRepositoryFile('src/materials/frost.css')
-  assert.match(tokens, /--dc-control-compact-height: 28px/)
+  assert.match(tokens, /--dc-control-compact-height: 32px/)
   assert.match(tokens, /--dc-field-number-dense-capacity-3-width: 48px/)
   assert.match(tokens, /--dc-field-number-dense-padding-inline: 8px/)
   assert.match(material, /input\.dc-frost-field--number-dense \{[\s\S]*?width: var\(--dc-field-number-dense-capacity-3-width\);[\s\S]*?height: var\(--dc-control-compact-height\);[\s\S]*?box-shadow: none;[\s\S]*?text-align: center;/)
@@ -33,7 +33,8 @@ test('compact labelled number owns one shell and one numeric track', () => {
 test('search field and Quasar adapter share the stable contract', () => {
   const material = readRepositoryFile('src/materials/frost.css')
   const adapter = readRepositoryFile('src/adapters/DcQuasarFieldAdapter.vue')
-  assert.match(material, /--dc-field-search-height: 40px/)
+  assert.match(readRepositoryFile('src/tokens/theme.css'), /--dc-field-search-height: 32px/)
+  assert.match(material, /\.q-field__marginal \{\s*height: auto;\s*min-height: 0;\s*align-self: stretch;/)
   assert.match(material, /--dc-field-search-radius: var\(--dc-radius-action\)/)
   assert.match(material, /\.dc-quasar-field-adapter\.dc-frost-field--search \.q-field__control/)
   assert.match(adapter, /QInput/)

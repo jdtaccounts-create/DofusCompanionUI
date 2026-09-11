@@ -26,6 +26,14 @@ décision. Une valeur déjà rendue n'est pas canonique par sa seule existence.
 
 ## C. Règle de conformité complète
 
+La projection de métriques par un hôte doit distinguer référence du package
+et géométrie projetée. La migration locale décrite dans
+[GEOMETRY_METRICS.md](GEOMETRY_METRICS.md) projette indépendamment taille et
+line-box depuis leurs références physiques. Ne pas multiplier une taille
+déjà arrondie par le ratio de référence pour calculer la ligne.
+Une fraction typographique ne doit pas être classée « interne » sans vérifier
+sa propagation aux boîtes, pistes et positions possédées par la composition.
+
 Un audit porte sur l'arbre utile complet : coque, descendants, états,
 géométrie, typographie, pigments, interaction, accessibilité, responsive et
 câblage aux sources.

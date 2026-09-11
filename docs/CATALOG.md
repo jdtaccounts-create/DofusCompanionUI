@@ -40,7 +40,7 @@ catalogue ne suffit pas à lui seul.
 | `segmented-choice` | Frost coloré | stable | Choix exclusif générique à N options. |
 | `compact-labeled-number` | Frost | stable | Coque unique label + valeur numérique compacte. |
 | `frost-compact-control` | Frost | stable | Contrôle compact base/stacked et sélection neutre. |
-| `frost-compact-rack` | Frost | stable | Rack passif 34 px pour contrôles 28 px compatibles. |
+| `frost-compact-rack` | Frost | stable | Rack passif dérivé 38 px pour contrôles compacts32 et deux insets3. |
 | `frost-tooltip` | Frost | stable | Infobulle simple, mono ou multiligne. |
 | `dense-data` | Composition | stable | Hiérarchie typographique de données répétitives. |
 | `dense-stat-line` | Composition | stable | Ligne icon-first à capacités et densités bornées. |
@@ -128,10 +128,10 @@ sombre/clair du catalogue permettent de vérifier les pigments inchangés.
 - `--dc-radius-liquid` = `18 px` ;
 - `--dc-radius-action` = `14 px` ;
 - `--dc-radius-compact` = `10 px` ;
-- `--dc-space-panel` = `14 px` ;
+- `--dc-space-panel` = `8 px` ;
 - `--dc-space-content` = `8 px` ;
 - `--dc-material-border-width` = `1 px` ;
-- `--dc-control-compact-height` = `28 px` ;
+- `--dc-control-compact-height` = `32 px` ;
 - géométrie finale entière à DPR 1.
 
 ### Pigments
@@ -192,8 +192,8 @@ pour la limite de composition navigateur connue.
 
 ### Frost Action
 
-- icon standard : `34 × 34 px`, rayon `14 px`, glyph `20 px` ;
-- icon dense : `28 × 28 px`, rayon `10 px`, glyph `20 px` ;
+- icon standard : `32 × 32 px` (`--dc-action-control-size`), rayon `14 px`, glyph `20 px` ;
+- icon dense : `32 × 32 px`, rayon `10 px`, glyph `20 px` ;
 - texte neutre : Label UI, padding/gap `8 px`, largeur intrinsèque ;
 - texte compact coloré : Contenu UI, matière déléguée à `DcColoredFrost` ;
 - hover fonctionnel sans recette locale ;
@@ -202,9 +202,9 @@ pour la limite de composition navigateur connue.
 
 ### Frost Field
 
-- Search : `40 px`, rayon `14 px` ;
-- texte : `28 px`, rayon `10 px`, largeur hôte ;
-- nombre dense capacité 3 : `48 × 28 px`, rayon `10 px`, padding inline
+- Search : `32 px`, rayon `14 px` ;
+- texte : `32 px`, rayon `10 px`, largeur hôte ;
+- nombre dense capacité 3 : `48 × 32 px`, rayon `10 px`, padding inline
   `8 px`, valeur centrée et tabulaire.
 
 Les formats décimaux, capacités supplémentaires et bornes métier ne sont pas
@@ -274,3 +274,7 @@ ombre, interactions, mouvement, comportement et référence documentaire.
 Un lien vers une fondation exige la même sémantique, pas seulement la même
 valeur. Les propriétés stables propres à une primitive restent dans son contrat
 et ne deviennent pas automatiquement des fondations.
+
+Les valeurs géométriques sont données à la référence1. La projection d’hôte
+est décrite dans [GEOMETRY_METRICS.md](GEOMETRY_METRICS.md) ; aucune politique
+responsive ou dimension produit n’appartient au catalogue.

@@ -10,7 +10,7 @@
   box-shadow: none;
   color: var(--dc-gray-245-005);
   font: var(--dc-type-content);
-  line-height: 1.5;
+  line-height: var(--dc-type-content-multiline-line-box);
   font-variant-numeric: tabular-nums;
   letter-spacing: normal;
   text-align: inherit;
