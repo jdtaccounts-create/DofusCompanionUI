@@ -62,8 +62,8 @@ function traceLabel(trace: CatalogContractLine['trace']) {
 .catalog-contract { display: grid; gap: var(--dc-space-content); margin: var(--dc-space-content) 0 0; }
 .catalog-contract-group { display: grid; gap: 4px; }
 .catalog-contract-group > dd { margin: 0; }.catalog-contract-group > dd > dl { display: grid; gap: 4px; margin: 0; }
-.catalog-contract-group > dd > dl > div { display: grid; gap: 2px; }.catalog-contract-group-title { color: var(--dc-text); font: var(--dc-type-content); }
-.catalog-contract dt { color: var(--dc-text-muted); font: var(--dc-type-content); }.catalog-contract dd { margin: 0; font: var(--dc-type-content); line-height: 1.5; }
+.catalog-contract-group > dd > dl > div { display: grid; gap: 2px; }.catalog-contract-group-title { color: var(--dc-text); font: var(--dc-type-heading); }
+.catalog-contract dt { color: var(--dc-text-muted); font: var(--dc-type-body); }.catalog-contract dd { margin: 0; font: var(--dc-type-body); }
 .catalog-contract a { color: var(--dc-text); text-decoration: none; }.catalog-contract a:focus-visible { color: var(--dc-focus); outline: none; }
-.catalog-contract-trace { display: block; color: var(--dc-text-muted); font: var(--dc-type-content); }
+.catalog-contract-trace { display: block; color: var(--dc-text-muted); font: var(--dc-type-body); }
 </style>

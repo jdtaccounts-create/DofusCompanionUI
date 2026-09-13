@@ -1,16 +1,16 @@
 /* Generic certification fixtures, not consumer geometry or additional tokens. */
-.catalog-scroll-cues { display: grid; gap: var(--dc-space-panel); min-width: 0; font: var(--dc-type-content); color: var(--dc-gray-245-005); }
-.catalog-scroll-cues p { margin: 0; line-height: 1.5; }
-.catalog-scroll-cues h4 { margin: 0 0 var(--dc-space-content); font: var(--dc-type-label); }
+.catalog-scroll-cues { display: grid; gap: var(--dc-space-panel); min-width: 0; font: var(--dc-type-body); color: var(--dc-gray-245-005); }
+.catalog-scroll-cues p { margin: 0; font: var(--dc-type-body); }
+.catalog-scroll-cues h4 { margin: 0 0 var(--dc-space-content); font: var(--dc-type-heading); }
 .catalog-scroll-cues__toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--dc-space-content); }
 .catalog-scroll-cues__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--dc-space-panel); }
 .catalog-scroll-cues__pair > section { min-width: 0; }
 .catalog-scroll-cues__rich { height: 248px; width: 100%; }
 .catalog-scroll-cues__body { display: grid; gap: var(--dc-space-content); }
-.catalog-scroll-cues__large { min-height: 224px; padding: var(--dc-space-content); line-height: 1.5; }
+.catalog-scroll-cues__large { min-height: 224px; padding: var(--dc-space-content); font: var(--dc-type-body); }
 .catalog-scroll-cues__short { height: 96px; }
 .catalog-scroll-cues__guard { width: 100%; }
 /* Test envelopes only: ordinary and oversized focus targets, not API sizes. */
-.catalog-scroll-cues__focus-card { min-height: 52px; padding: var(--dc-space-content); font: var(--dc-type-content); line-height: 1.5; color: var(--dc-gray-245-005); }
+.catalog-scroll-cues__focus-card { min-height: 52px; padding: var(--dc-space-content); font: var(--dc-type-body); color: var(--dc-gray-245-005); }
 .catalog-scroll-cues__focus-card--oversized { height: 240px; }
 .catalog-scroll-cues__focus-space { height: 120px; }

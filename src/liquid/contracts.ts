@@ -38,6 +38,8 @@ export interface LiquidRect {
 
 export interface LiquidSurface {
   id: string
+  /** Opaque host identity. A primary surface uses the Element returned by getTraceTarget(). */
+  key?: unknown
   /** Mode de composition ; le verre reste celui de LIQUID_MATERIAL. */
   composition: LiquidCompositionMode
   rect: LiquidRect
@@ -105,5 +107,10 @@ export interface LiquidSceneAdapter {
   measureOverlaySurfaces: () => LiquidSurface[]
   getTheme: () => LiquidTheme
   observe: (callbacks: { invalidate: () => void; render: () => void }) => () => void
+  /**
+   * Dynamic primary identity, or null (normal state: no primary trace).
+   * It must match exactly one structural surface's key. Invalidate the scene
+   * when this target is removed/replaced; no selector or last-surface fallback.
+   */
   getTraceTarget: () => Element | null
 }

@@ -4,23 +4,24 @@
    déjà certifiées. */
 .dc-dense-data-heading {
   color: var(--dc-gray-245-005);
-  font: var(--dc-type-label);
-  line-height: 1;
+  font: var(--dc-type-heading);
   text-transform: none;
   letter-spacing: normal;
 }
 
-.dc-dense-data-label,
+.dc-dense-data-label {
+  color: var(--dc-gray-165-045);
+  font: var(--dc-type-data);
+}
+
 .dc-dense-data-footer-label {
   color: var(--dc-gray-165-045);
-  font: var(--dc-type-content);
-  line-height: 1;
+  font: var(--dc-type-body);
 }
 
 .dc-dense-data-value,
 .dc-dense-data-budget {
   color: var(--dc-gray-245-005);
-  font: var(--dc-type-content);
-  line-height: 1;
+  font: var(--dc-type-data);
   font-variant-numeric: tabular-nums;
 }

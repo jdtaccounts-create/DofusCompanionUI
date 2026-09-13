@@ -9,7 +9,7 @@ test('DcCompactControl exposes only depth and selected contracts', () => {
   assert.deepEqual(entry.allowedProps, ['type', 'depth'])
   assert.ok(entry.states.includes('selected'))
   assert.ok(entry.foundationRefs.includes('control-compact-height'))
-  assert.ok(entry.foundationRefs.includes('type-content-ui'))
+  assert.ok(entry.foundationRefs.includes('type-compact'))
 })
 
 test('compact control material owns stacked depth and aria-pressed selection', () => {
@@ -18,7 +18,7 @@ test('compact control material owns stacked depth and aria-pressed selection', (
   assert.match(material, /\[aria-pressed='true'\]/)
   assert.match(material, /background: var\(--dc-gray-050-230\)/)
   assert.match(material, /height: var\(--dc-control-compact-height\)/)
-  assert.match(material, /font: var\(--dc-type-content\)/)
+  assert.match(material, /font: var\(--dc-type-compact\)/)
 })
 
 test('compact rack derives its shell from compact height and two physical insets', () => {

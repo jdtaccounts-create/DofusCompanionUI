@@ -82,8 +82,9 @@ test('dense data composition exposes only its real foundations', () => {
   const composition = readRepositoryFile('src/compositions/denseData.css')
   assert.match(catalog, /Données denses et compteurs/)
   assert.match(catalog, /COMPOSITION STABLE/)
-  assert.match(composition, /\.dc-dense-data-heading[\s\S]*?var\(--dc-type-label\)/)
-  assert.match(composition, /\.dc-dense-data-label,[\s\S]*?var\(--dc-type-content\)/)
+  assert.match(composition, /\.dc-dense-data-heading[\s\S]*?var\(--dc-type-heading\)/)
+  assert.match(composition, /\.dc-dense-data-label[\s\S]*?var\(--dc-type-data\)/)
+  assert.match(composition, /\.dc-dense-data-footer-label[\s\S]*?var\(--dc-type-body\)/)
   assert.match(composition, /font-variant-numeric: tabular-nums/)
 })
 
@@ -140,11 +141,10 @@ test('registry entries expose only existing shared foundations', () => {
 test('canonical typography, shadow, overlay opacity and tooltip are explicit', () => {
   const tokens = readRepositoryFile('src/tokens/theme.css')
   const material = readRepositoryFile('src/materials/frost.css')
-  assert.match(tokens, /--dc-type-label: 800 var\(--dc-type-label-size\)\/1 var\(--dc-font-ui\)/)
-  assert.match(tokens, /--dc-type-content: 700 var\(--dc-type-content-size\)\/1 var\(--dc-font-ui\)/)
+  assert.match(tokens, /--dc-type-body: 500 var\(--dc-type-body-size\)\/var\(--dc-type-body-line-box\) var\(--dc-font-ui\)/)
   assert.match(tokens, /--dc-frost-action-shadow: 0 3px 8px rgb\(0 0 0 \/ 6%\)/)
   assert.match(tokens, /--dc-frost-overlay-opacity: \.90/)
-  assert.match(material, /\.dc-frost-tooltip:not\(\.frost-tooltip\) \{[\s\S]*?font: var\(--dc-type-content\);[\s\S]*?line-height: var\(--dc-type-content-multiline-line-box\)/)
+  assert.match(material, /\.dc-frost-tooltip:not\(\.frost-tooltip\) \{[\s\S]*?font: var\(--dc-type-body\);/)
 })
 
 test('Search is represented through the package Quasar adapter', () => {

@@ -55,6 +55,13 @@ C : deuxième bordure, mauvais rayon, interaction perdue, variante non déclaré
 
 ## D. Classer le rôle avant l'apparence
 
+Typographie B5 : choisir Heading / Data / Body / Compact par rôle, avant
+l'apparence. Une valeur interactive est Compact ; une donnée en lecture est
+Data. La line-box appartient au rôle, sans séparation mono/multiligne.
+Comparer le contrat complet : DOM, rôle, fonte réelle, line-box, pigment,
+états, spacing, unités et enveloppe. Préserver les coques et distinguer leurs
+hauteurs des line-boxes. Une recette legacy n'est pas migrée à l'aveugle.
+
 Avant toute migration, répondre :
 
 1. quel est le rôle fonctionnel ?

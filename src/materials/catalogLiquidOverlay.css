@@ -1,6 +1,6 @@
 /* Generic witness scene, not dimensions or styling for any consumer. */
-.catalog-liquid-scene { position: fixed; inset: 0; z-index: 20000; color: var(--dc-gray-245-005); font: var(--dc-type-content); }
-.catalog-liquid-scene p { line-height: 1.5; }
+.catalog-liquid-scene { position: fixed; inset: 0; z-index: 20000; color: var(--dc-gray-245-005); font: var(--dc-type-body); }
+.catalog-liquid-scene p { font: var(--dc-type-body); }
 .catalog-liquid-canvas { position: fixed; inset: 0; pointer-events: none; }
 .catalog-liquid-canvas--structural { z-index: 0; }
 .catalog-liquid-canvas--base { z-index: 4; }

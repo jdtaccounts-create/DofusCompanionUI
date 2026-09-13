@@ -22,7 +22,18 @@
      désormais les pigments numériques ci-dessus. */
   --dc-text: var(--dc-gray-245-005);
   --dc-text-muted: var(--dc-gray-165-045);
-  /* Les deux seuls rôles typographiques génériques validés à ce stade. */
+  /* Typography B5: physical reference metrics, projected independently.
+     The line box belongs to the role, never to its current line count. */
+  --dc-type-heading-size: 14px;
+  --dc-type-heading-line-box: 20px;
+  --dc-type-data-size: 14px;
+  --dc-type-data-line-box: 18px;
+  --dc-type-body-size: 12px;
+  --dc-type-body-line-box: 18px;
+  --dc-type-compact-size: 12px;
+  --dc-type-compact-line-box: 16px;
+  /* Deprecated pre-B5 compatibility only: unmigrated consumers and the
+     deliberately frozen inline-action contract. Never use for a new role. */
   --dc-type-label-size: 14px;
   --dc-type-content-size: 12px;
   /* Physical reference line boxes for the existing multiline compositions.
@@ -109,11 +120,11 @@
      ni groupes distincts, ni spacing structurel ; distinct du gap inline. */
   --dc-dense-row-gap: 4px;
   /* Alias déprécié de compatibilité ; aucune valeur physique indépendante. */
-  /* Capacités de nombres purs, mesurées avec fr-FR, Roboto 12/700 et
+  /* Capacités de nombres purs, mesurées avec fr-FR, Data Roboto 14/700 et
      tabular-nums. Le chiffre décrit l'enveloppe positive en chiffres : les
      séparateurs du formatter participent à la mesure sans en changer le nom. */
-  --dc-data-value-track-capacity-4: 30px;
-  --dc-data-value-track-capacity-5: 36px;
+  --dc-data-value-track-capacity-4: 36px;
+  --dc-data-value-track-capacity-5: 44px;
   /* Pistes de représentation des lignes de données. Elles ne constituent pas
      un preset de gap, de hauteur ou de padding. */
   --dc-data-icon-track-size-dense: 18px;
@@ -152,6 +163,10 @@
    Keeping these expressions here avoids frozen root aliases after projection. */
 :root,
 .dc-geometry-context {
+  --dc-type-heading: 900 var(--dc-type-heading-size)/var(--dc-type-heading-line-box) var(--dc-font-ui);
+  --dc-type-data: 700 var(--dc-type-data-size)/var(--dc-type-data-line-box) var(--dc-font-ui);
+  --dc-type-body: 500 var(--dc-type-body-size)/var(--dc-type-body-line-box) var(--dc-font-ui);
+  --dc-type-compact: 500 var(--dc-type-compact-size)/var(--dc-type-compact-line-box) var(--dc-font-ui);
   --dc-type-label: 800 var(--dc-type-label-size)/1 var(--dc-font-ui);
   --dc-type-content: 700 var(--dc-type-content-size)/1 var(--dc-font-ui);
   --dc-compact-rack-inset: var(--dc-space-compact-inset);

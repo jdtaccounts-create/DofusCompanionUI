@@ -18,28 +18,24 @@ template restent des sommes des métriques reçues.
 
 ## Typographie : référence et projection physique
 
-Décision humaine du 11 septembre 2026 : projeter **indépendamment** chaque
-métrique physique depuis la référence non arrondie. Les tailles et line-boxes
-multilignes ont une seule déclaration dans `theme.css` ; la liste publique
-ne contient que leurs noms. Le composant n'impose aucun facteur viewport.
+Décision humaine B5 du 12 septembre 2026 : chaque rôle possède sa taille et
+sa line-box physiques, identiques en mono/multiligne. Chaque métrique est
+projetée **indépendamment** depuis sa référence, jamais depuis une taille
+déjà arrondie. Les valeurs vivent dans theme.css, les noms dans la liste publique.
 
-| Rôle | Référence taille / ligne | Exemple facteur 4/3 arrondi | Facteur 2 |
+| Rôle | Référence | Exemple facteur4/3 arrondi | Facteur2 |
 |---|---|---|---|
-| Label sans wrap |14 / 14|19 / 19|28 / 28|
-| Label multiligne |14 / 21|19 / 28|28 / 42|
-| Contenu sans wrap |12 / 12|16 / 16|24 / 24|
-| Contenu multiligne |12 / 18|16 / 24|24 / 36|
+| Heading900 |14/20|19/27|28/40|
+| Data700 |14/18|19/24|28/36|
+| Body500 |12/18|16/24|24/36|
+| Compact500 |12/16|16/21|24/32|
 
-Wrap autorisé signifie toujours référence1.5, sans wrap référence1. Le ratio
-intermédiaire28/19 n'est pas un nouveau rôle : c'est la projection quantifiée
-de14/21. Ne jamais produire la ligne à partir de19×1.5. Pour les rôles mono,
-la référence de ligne égale la taille ; `/1` donne la même projection exacte.
-Graisses, famille, tabular-nums, pigments et états restent inchangés.
-
-Le contexte fournit `--dc-type-label-multiline-line-box` et
-`--dc-type-content-multiline-line-box`. Les compositions multilignes, dont
-inline-action et Tooltip simple, les consomment après le shorthand du rôle.
-Une occurrence sans contexte reste strictement à sa référence.
+Les huit longueurs `--dc-type-{role}-size/line-box` composent les shorthands
+au contexte. Aucune relation au nombre de lignes, aucun couplage entre
+line-box Data et piste icône. Sans contexte, le consommateur reste à la référence.
+Les quatre métriques pré-B5 restent uniquement pour la compatibilité dépréciée
+et inline-action gelée ; leur présence n'autorise pas une nouvelle consommation.
+Les capacités Data36/44 se projettent indépendamment des pistes Compact.
 
 Sont exclus : bord/rim/réserve1, rayons, shaders, ombres, blur, pigments,
 focus, animations, opacité, désaturation, couloirs/rails et profondeur edge-fade.

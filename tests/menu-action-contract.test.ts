@@ -13,7 +13,7 @@ test('DcMenuAction is the stable compact non-descriptive action line', () => {
   assert.match(primitive, /label: string/)
   assert.match(primitive, /destructive\?: boolean/)
   assert.doesNotMatch(primitive, /description|small|tooltip/i)
-  assert.match(material, /\.dc-menu-action \{[\s\S]*?height: 34px;[\s\S]*?border-radius: var\(--dc-radius-action\);[\s\S]*?box-shadow: none;[\s\S]*?font: var\(--dc-type-content\)/)
+  assert.match(material, /\.dc-menu-action \{[\s\S]*?height: 34px;[\s\S]*?border-radius: var\(--dc-radius-action\);[\s\S]*?box-shadow: none;[\s\S]*?font: var\(--dc-type-compact\)/)
   assert.match(material, /\.dc-menu-action--destructive \{\s+color: var\(--dc-danger\)/)
   assert.match(tokens, /--dc-menu-action-padding-inline: 8px/)
 })

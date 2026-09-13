@@ -6,6 +6,23 @@
 
 ## État du dépôt
 
+### Typography B5 — checkpoint canonique validé, 13 septembre 2026
+
+Décision humaine : Heading14/900/20, Data14/700/18, Body12/500/18 et
+Compact12/500/16 ; fontes réelles900/700/500. Huit longueurs projetées
+indépendamment, sans split mono/multiligne. Capacités Data36/44, coques et
+icônes inchangées. Primitives compactes, champs et actions → Compact ;
+relevés → Data ; headings → Heading ; aide → Body.
+
+Les fondations et fiches B5 sont canoniques. Les anciens Label/Contenu
+restent dépréciés pour la compatibilité non migrée ; inline-action gelée hors
+B5, sans nouvelle règle de focus. Aucun journal produit ni promotion hôte.
+Validation de checkpoint : 111/111 tests, build/typecheck, validate, strict zéro
+erreur, boundaries et diff PASS. Autorisation humaine de commit/push acquise ;
+aucune publication npm ni version nouvelle.
+Le checkpoint géométrique ci-dessous est historique pour ses anciennes fontes.
+
+
 ### Fondations géométriques canoniques — checkpoint du 11 septembre 2026
 
 Fondations décidées implémentées : structure8, compact32, action icône32,
@@ -136,11 +153,11 @@ publie ni API, ni géométrie, ni recette.
   même bloc dense (stats, métadonnées, identité). Ni sections, ni heading →
   contenu, ni groupes distincts, ni spacing structurel. `dense-stat-readout`
   migré ; `--dc-dense-stat-row-gap` conservé comme alias déprécié ;
-- Label UI multiligne stable `type-label-ui-multiline` : composition opt-in
-  Label UI + line-height 1.5, soit 14/800/1.5. Le défaut 14/800/1 et Contenu UI
-  multiligne 12/700/1.5 sont inchangés. Aucun nouveau rôle de base, prop ou
-  style automatique ; specimens dans les fondations du catalogue et tests
-  `dense-rhythm-multiline-foundations.test.ts` / `browser/dense-rhythm-multiline.runtime.js` ;
+- Typography B5 : Heading 14/900/20, Data 14/700/18, Body 12/500/18,
+  Compact 12/500/16. Taille et linebox indépendamment projetées ; les anciens
+  rôles mono/multiligne restent uniquement en compatibilité legacy, notamment
+  pour inline-action C5 gelé dans cette passe. Specimens des quatre rôles dans
+  les fondations ; tests `typography-b5-contract.test.ts` ;
 
 - `dense-data` ;
 - `dense-stat-line` ;
@@ -163,6 +180,38 @@ publie ni API, ni géométrie, ni recette.
 - contrats et fondations du catalogue.
 
 ### Renderer Liquid
+
+Correction locale du 13 septembre 2026 : **LIQUID PRIMARY TARGET MAY BE NULL**.
+Le renderer relie `getTraceTarget()` à `LiquidSurface.key` par identité réelle,
+jamais par ordre ou coordonnées ; absence = aucun tracé, autres surfaces peintes.
+Observation dynamique : cleanup, remplacement DOM, rejet des notifications
+obsolètes et destruction idempotente. Constantes optiques conservées.
+Preuves : `tests/liquid-primary-target.test.ts` et
+`tests/browser/liquid-primary.runtime.js` (DOM/IntersectionObserver/WebGL réels).
+Validation locale : 19/19 tests Liquid, 111/111 tests UI ; 55 assertions runtime
+dont cinq cycles suppression/recréation, montage répété, notification obsolète,
+destruction et scène vide. Parité framebuffer exacte sur 18 témoins sombre/clair
+(primaire présente, absence, Overlay), à trois instants, sous Edge/GaneshGL.
+Typecheck/build, validate/strict (0 erreur), boundaries et diff-check passent.
+Validation humaine du runtime consommateur acquise le 13 septembre ;
+checkpoint commun autorisé, sans promotion de composition hôte.
+
+Round 2, 13 septembre : échec humain initial en WebView2, puis preuve par CDP
+que le runtime exécutait encore un ancien prebundle Vite mis en cache, sans
+`syncPrimaryTarget` ni `u_hasPrimary`, malgré le dist corrigé sur disque.
+À URL/version identiques, l'entrée HTTP `immutable` pouvait encore importer
+l'ancien chunk. Un rechargement de la page ignorant le cache HTTP, sans purge
+de données, a rétabli l'égalité du code chargé/servi. Aucun second correctif
+de shader ou de renderer : le correctif nullable/rebind reste inchangé.
+Mesure WebView2 152/GaneshGL : cinq cycles réels ; draw sans primaire à chaque
+disparition, puis RAF, draws et uniform `u_time` en progression après recréation.
+Le test runtime contrôle désormais les draws effectifs et le temps soumis au
+shader, ainsi que la présence du contrat dans le code réellement chargé.
+Une copie de dist ou une QA sur profil navigateur vierge ne vaut pas preuve
+de consommation dans une WebView persistante. Validation humaine finale obtenue
+après ces mesures : animation correcte avant/après les cycles. Le checkpoint
+rejoue aussi les 55 assertions du renderer construit (Edge153/GaneshGL), sans
+erreur runtime ; les tests catalogue/registre font partie de la suite111/111.
 
 - contrats de scène sans domaine applicatif ;
 - plans Structural, Overlay bas et Overlay contextuel ;

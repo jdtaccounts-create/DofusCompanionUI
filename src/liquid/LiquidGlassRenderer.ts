@@ -28,6 +28,14 @@ export function packLiquidSurfaces(surfaces: LiquidSurface[], ratio: number, vie
   }
 }
 
+/** Resolve an explicit identity only, within the surfaces actually sent to WebGL. */
+export function resolveLiquidPrimarySurface(surfaces: LiquidSurface[], target: Element | null): LiquidSurface | null {
+  if (!target?.isConnected) return null
+  const matches = surfaces.slice(0, MAX_LIQUID_LENSES).filter((surface) => surface.key === target
+    && surface.composition === 'structural' && surface.rect.width > 0 && surface.rect.height > 0)
+  return matches.length === 1 ? matches[0] : null
+}
+
 export function packLiquidEmitters(emitters: LiquidLightEmitter[], ratio: number, viewportHeight: number) {
   const visible = emitters.slice(0, MAX_LIGHT_EMITTERS)
   const params = new Float32Array(MAX_LIGHT_EMITTERS * 4)
@@ -99,7 +107,7 @@ export function compileLiquidProgram(context: WebGL2RenderingContext, source: st
 
   const nextUniforms: Record<string, WebGLUniformLocation> = {}
   ;[
-    'u_resolution', 'u_cursor', 'u_cursorActive', 'u_lightTheme', 'u_time',
+    'u_resolution', 'u_cursor', 'u_cursorActive', 'u_lightTheme',
     'u_lenses[0]', 'u_lensRadii[0]', 'u_lensCount', 'u_lensExteriorRims[0]',
     'u_emitters[0]', 'u_emitterBounds[0]', 'u_emitterColors[0]', 'u_emitterCount',
     'u_occluders[0]', 'u_occluderBounds[0]', 'u_occluderCount', 'u_receiverDepth',
@@ -108,6 +116,12 @@ export function compileLiquidProgram(context: WebGL2RenderingContext, source: st
     if (!location) throw new Error(`Uniforme WebGL introuvable : ${name}`)
     nextUniforms[name] = location
   })
+
+  // Overlay compiles out primary ownership; these uniforms are Structural-only.
+  for (const name of ['u_time', 'u_hasPrimary', 'u_primaryIndex']) {
+    const location = context.getUniformLocation(nextProgram, name)
+    if (location) nextUniforms[name] = location
+  }
 
   const buffer = context.createBuffer()!
   context.bindBuffer(context.ARRAY_BUFFER, buffer)
@@ -149,7 +163,10 @@ export class LiquidGlassRenderer {
   private traceFrame = 0
   private traceTimeSeconds = 0
   private traceLastTimestamp = 0
-  private traceInViewport = true
+  private traceInViewport = false
+  private traceTarget: Element | null = null
+  private primarySurface: LiquidSurface | null = null
+  private mounted = false
   private unsubscribeAdapter: (() => void) | null = null
   private traceObserver: IntersectionObserver | null = null
   private gl: WebGL2RenderingContext | null = null
@@ -173,6 +190,7 @@ export class LiquidGlassRenderer {
   }
 
   mount() {
+    if (this.mounted) return true
     this.gl = this.canvas.getContext('webgl2', { antialias: true, alpha: false }) || null
     // Compatibilité historique : sans WebGL2, ni curseur ni coordination Frost
     // ne sont initialisés.
@@ -186,16 +204,18 @@ export class LiquidGlassRenderer {
       ? this.createOverlayPass(this.contextualOverlayCanvas)
       : null
 
+    this.mounted = true
     this.unsubscribeAdapter = this.adapter.observe({
       invalidate: this.invalidateSurfaceMetrics,
       render: this.scheduleRender,
     })
-    this.traceObserver = new IntersectionObserver(([entry]) => {
-      this.traceInViewport = entry?.isIntersecting ?? false
+    this.traceObserver = new IntersectionObserver((entries) => {
+      // A queued record from an unobserved/detached node cannot pause its replacement.
+      const entry = entries.slice().reverse().find((candidate) => candidate.target === this.traceTarget)
+      if (!this.mounted || !entry) return
+      this.traceInViewport = entry.isIntersecting
       this.syncTraceAnimation()
     })
-    const primaryTracePanel = this.adapter.getTraceTarget()
-    if (primaryTracePanel) this.traceObserver.observe(primaryTracePanel)
     addEventListener('resize', this.invalidateSurfaceMetrics, { passive: true })
     addEventListener('scroll', this.invalidateSurfaceMetrics, { passive: true, capture: true })
     addEventListener('pointermove', this.handlePointer, { passive: true })
@@ -206,11 +226,23 @@ export class LiquidGlassRenderer {
   }
 
   dispose() {
+    this.mounted = false
     cancelAnimationFrame(this.frame)
     cancelAnimationFrame(this.frostFrame)
     cancelAnimationFrame(this.traceFrame)
     this.unsubscribeAdapter?.()
     this.traceObserver?.disconnect()
+    this.traceObserver?.takeRecords()
+    this.unsubscribeAdapter = null
+    this.traceObserver = null
+    this.traceTarget = null
+    this.primarySurface = null
+    this.scene = null
+    this.traceInViewport = false
+    this.frame = this.frostFrame = this.traceFrame = this.traceLastTimestamp = 0
+    this.pendingFrostPointer = null
+    this.illuminatedFrostSurfaces.clear()
+    this.surfaceMetricsDirty = true
     this.overlayPass?.depthVeils.dispose()
     this.contextualOverlayPass?.depthVeils.dispose()
     removeEventListener('resize', this.invalidateSurfaceMetrics)
@@ -221,17 +253,32 @@ export class LiquidGlassRenderer {
 
   private measureScene() {
     this.scene = this.adapter.measureScene()
+    this.syncPrimaryTarget()
     this.surfaceMetricsDirty = false
   }
 
+  private syncPrimaryTarget() {
+    const target = this.adapter.getTraceTarget()
+    this.primarySurface = resolveLiquidPrimarySurface(this.scene?.structuralSurfaces || [], target)
+    const nextTarget = this.primarySurface ? target : null
+    if (nextTarget === this.traceTarget) return
+    if (this.traceTarget) this.traceObserver?.unobserve(this.traceTarget)
+    this.traceObserver?.takeRecords()
+    this.traceTarget = nextTarget
+    this.traceInViewport = false
+    this.syncTraceAnimation()
+    if (nextTarget) this.traceObserver?.observe(nextTarget)
+  }
+
   private invalidateSurfaceMetrics = () => {
+    if (!this.mounted) return
     this.surfaceMetricsDirty = true
     this.scheduleRender()
   }
 
   private updateFrostSurfaces = () => {
     this.frostFrame = 0
-    if (!this.pendingFrostPointer) return
+    if (!this.mounted || !this.pendingFrostPointer) return
     if (this.surfaceMetricsDirty) this.measureScene()
     const scene = this.scene
     if (!scene) return
@@ -264,7 +311,7 @@ export class LiquidGlassRenderer {
   }
 
   private render = () => {
-    if (!this.gl || !this.program) return
+    if (!this.mounted || !this.gl || !this.program) return
     const ratio = liquidDevicePixelRatio()
     const width = Math.round(innerWidth * ratio)
     const height = Math.round(innerHeight * ratio)
@@ -288,6 +335,9 @@ export class LiquidGlassRenderer {
     this.gl.uniform1f(this.uniforms.u_cursorActive, this.cursorActive)
     this.gl.uniform1f(this.uniforms.u_lightTheme, this.adapter.getTheme() === 'light' ? 1 : 0)
     this.gl.uniform1f(this.uniforms.u_time, this.traceTimeSeconds)
+    this.gl.uniform1f(this.uniforms.u_hasPrimary, this.primarySurface ? 1 : 0)
+    // Index 0 is ignored when u_hasPrimary is false, never a fallback identity.
+    this.gl.uniform1i(this.uniforms.u_primaryIndex, this.primarySurface ? structural.visible.indexOf(this.primarySurface) : 0)
     const packed = new Float32Array(24)
     packed.set(structural.bounds.slice(0, 24))
     this.gl.uniform4fv(this.uniforms['u_lenses[0]'], packed)
@@ -375,7 +425,7 @@ export class LiquidGlassRenderer {
     gl.uniform2f(uniforms.u_cursor, this.cursor[0] * ratio, (innerHeight - this.cursor[1]) * ratio)
     gl.uniform1f(uniforms.u_cursorActive, this.cursorActive)
     gl.uniform1f(uniforms.u_lightTheme, this.adapter.getTheme() === 'light' ? 1 : 0)
-    gl.uniform1f(uniforms.u_time, this.traceTimeSeconds)
+    gl.uniform1f(uniforms.u_time ?? null, this.traceTimeSeconds)
     const packed = new Float32Array(24)
     packed.set(overlays.bounds.slice(0, 24))
     gl.uniform4fv(uniforms['u_lenses[0]'], packed)
@@ -396,7 +446,8 @@ export class LiquidGlassRenderer {
   }
 
   private shouldAnimateTrace() {
-    return this.traceInViewport && document.visibilityState === 'visible' && !matchMedia('(prefers-reduced-motion: reduce)').matches
+    return this.mounted && this.traceTarget?.isConnected && this.primarySurface !== null
+      && this.traceInViewport && document.visibilityState === 'visible' && !matchMedia('(prefers-reduced-motion: reduce)').matches
   }
 
   private syncTraceAnimation = () => {
@@ -430,7 +481,7 @@ export class LiquidGlassRenderer {
   }
 
   private scheduleRender = () => {
-    if (this.frame) return
+    if (!this.mounted || this.frame) return
     this.frame = requestAnimationFrame(() => {
       this.frame = 0
       this.render()

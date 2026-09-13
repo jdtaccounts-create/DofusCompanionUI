@@ -1,5 +1,6 @@
 @import './tokens/theme.css';
 @import './tokens/compatibility.css';
+@import './compositions/typography.css';
 @import './materials/liquid.css';
 @import './materials/catalogLiquidOverlay.css';
 @import './materials/frost.css';

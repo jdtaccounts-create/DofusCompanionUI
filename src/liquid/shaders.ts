@@ -1,9 +1,9 @@
 import { LIQUID_MATERIAL } from './contracts'
 
 /**
- * Sources de référence déplacées sans altération fonctionnelle depuis le
- * renderer historique. Les hash SHA-256 sont contrôlés par les tests de
- * neutralisation.
+ * Sources de référence du matériau. Le ciblage primaire nullable est explicite ;
+ * les équations optiques historiques restent inchangées. Les hash SHA-256
+ * vérifient l'intégrité des sources, pas une baseline de rendu.
  */
 export const VERTEX_SHADER_SOURCE = `#version 300 es
 in vec2 a_position;
@@ -19,6 +19,8 @@ uniform vec2 u_resolution;
 uniform vec4 u_lenses[6];
 uniform float u_lensRadii[6];
 uniform int u_lensCount;
+uniform float u_hasPrimary;
+uniform int u_primaryIndex;
 uniform float u_lensExteriorRims[6];
 uniform vec2 u_cursor;
 uniform float u_cursorActive;
@@ -213,6 +215,7 @@ void main() {
   vec2 p = gl_FragCoord.xy;
   vec2 uv = p / u_resolution;
   vec3 base = sourceColor(uv);
+  if (u_lensCount == 0) { outColor = vec4(base, 1.0); return; }
   vec4 lens = vec4(0.0);
   float nearestLensDistance = 1e6;
   float selectedLensArea = 1e20;
@@ -235,10 +238,8 @@ void main() {
       selectedLensArea = candidateArea;
       lens = u_lenses[i];
       lensRadius = u_lensRadii[i];
-      // L'action primaire est toujours rangée à la fin des lentilles visibles.
-      // Ne pas figer son index : la recherche est volontairement Frost et ne
-      // doit pas pouvoir faire disparaître l'animation en décalant la liste.
-      primaryLens = i == (u_lensCount - 1) ? 1.0 : 0.0;
+      // Explicit ownership supplied by the scene; null never promotes a lens.
+      primaryLens = u_hasPrimary > .5 && i == u_primaryIndex ? 1.0 : 0.0;
       exteriorRimOnly = u_lensExteriorRims[i];
       selectedInside = candidateInside;
     }
@@ -289,13 +290,17 @@ void main() {
   // Le bouton « dégâts » est une source dynamique à part entière : son curseur
   // virtuel se déplace 14 px hors de son périmètre et sa lumière peut donc
   // atteindre les autres lentilles Liquid Glass proches.
-  vec4 traceLens = u_lenses[0];
-  float traceLensRadius = u_lensRadii[0];
-  for (int i = 0; i < 6; i++) {
-    if (i >= u_lensCount) break;
-    traceLens = u_lenses[i];
-    traceLensRadius = u_lensRadii[i];
-  }
+  float virtualDistance = 0.0;
+  float virtualField = 0.0;
+  float virtualEmitterDiffuse = 0.0;
+  float virtualEmitterFocused = 0.0;
+  vec2 virtualDirection = vec2(0.0);
+  vec3 virtualTint = vec3(0.0);
+  float traceEnabled = u_hasPrimary;
+  // Do not evaluate a path at all when absent: zero * NaN is not zero in GLSL.
+  if (traceEnabled > .5) {
+  vec4 traceLens = u_lenses[u_primaryIndex];
+  float traceLensRadius = u_lensRadii[u_primaryIndex];
   vec2 traceCenter = traceLens.xy + .5 * traceLens.zw;
   vec2 traceHalfSize = .5 * traceLens.zw;
   float traceRadius = min(traceHalfSize.y, traceLensRadius);
@@ -310,28 +315,28 @@ void main() {
   vec2 traceNormal = traceGradient / max(length(traceGradient), .0001);
   vec2 virtualCursorPoint = traceCenter + tracePoint + traceNormal * 14.0;
   vec2 virtualCursorDelta = virtualCursorPoint - p;
-  float virtualDistance = length(virtualCursorDelta);
+  virtualDistance = length(virtualCursorDelta);
   // Même intensité reçue au bord (le curseur est à 14 px), mais une portée
   // raccourcie : la couleur reste une apparition qui voyage, pas une teinte
   // qui s'installe sur toute la capsule.
   float virtualDiffuse = .79 * exp(-(virtualDistance * virtualDistance) / (2.0 * 85.0 * 85.0));
   float virtualFocused = 1.42 * exp(-(virtualDistance * virtualDistance) / (2.0 * 30.0 * 30.0));
-  float traceEnabled = 1.0;
   // Dans le bouton, le tracé garde son halo court, calibré pour une capsule.
-  float virtualField = traceEnabled * primaryLens * (virtualDiffuse + virtualFocused);
+  virtualField = traceEnabled * primaryLens * (virtualDiffuse + virtualFocused);
   // Hors du bouton, ce même point animé devient un émetteur Frost canonique :
   // même présence diffuse et même foyer que les slots colorés fixes.
-  float virtualEmitterDiffuse = traceEnabled * ${LIQUID_MATERIAL.emitter.strength} * exp(-(virtualDistance * virtualDistance) / (2.0 * ${LIQUID_MATERIAL.emitter.diffuseRadius}.0 * ${LIQUID_MATERIAL.emitter.diffuseRadius}.0));
-  float virtualEmitterFocused = traceEnabled * 1.32 * exp(-(virtualDistance * virtualDistance) / (2.0 * ${LIQUID_MATERIAL.cursor.focusedRadius}.0 * ${LIQUID_MATERIAL.cursor.focusedRadius}.0));
+  virtualEmitterDiffuse = traceEnabled * ${LIQUID_MATERIAL.emitter.strength} * exp(-(virtualDistance * virtualDistance) / (2.0 * ${LIQUID_MATERIAL.emitter.diffuseRadius}.0 * ${LIQUID_MATERIAL.emitter.diffuseRadius}.0));
+  virtualEmitterFocused = traceEnabled * 1.32 * exp(-(virtualDistance * virtualDistance) / (2.0 * ${LIQUID_MATERIAL.cursor.focusedRadius}.0 * ${LIQUID_MATERIAL.cursor.focusedRadius}.0));
   float virtualEmitterEnergy = (virtualEmitterDiffuse + virtualEmitterFocused) * (1.0 - primaryLens);
-  vec2 virtualDirection = virtualCursorDelta / max(virtualDistance, .001);
+  virtualDirection = virtualCursorDelta / max(virtualDistance, .001);
   // Les couleurs suivent le sens du trajet, et non l'axe de l'écran. Ainsi
   // le bleu reste derrière la source et le rose devant elle, même en bas ou
   // dans les arrondis où le sens s'inverse naturellement.
   float traceAlong = dot(p - traceCenter - tracePoint, traceTangent);
   vec3 virtualCursorColor = mix(vec3(.10, .72, 1.0), vec3(1.0, .24, .73), smoothstep(-36.0, 36.0, traceAlong));
   float virtualWhiteCore = exp(-dot(local - tracePoint, local - tracePoint) / (2.0 * 7.0 * 7.0));
-  vec3 virtualTint = mix(virtualCursorColor, vec3(1.0), virtualWhiteCore * .20);
+  virtualTint = mix(virtualCursorColor, vec3(1.0), virtualWhiteCore * .20);
+  }
 
   vec2 cursorDelta = u_cursor - p;
   // Un seul champ lumineux pour toute la scène : chaque fragment regarde sa
@@ -419,16 +424,19 @@ export const OVERLAY_FRAGMENT_SHADER_SOURCE = FRAGMENT_SHADER_SOURCE.replace(
   // laisserait du RGB résiduel dans les passes LOW/HIGH.
   outColor = overlayAlpha == 0.0 ? vec4(0.0) : vec4(glass, overlayAlpha);`,
 ).replace(
-  'primaryLens = i == (u_lensCount - 1) ? 1.0 : 0.0;',
+  'if (u_lensCount == 0) { outColor = vec4(base, 1.0); return; }',
+  'if (u_lensCount == 0) { outColor = vec4(0.0); return; }',
+).replace(
+  'primaryLens = u_hasPrimary > .5 && i == u_primaryIndex ? 1.0 : 0.0;',
   'primaryLens = 0.0;',
 ).replace(
-  'float traceEnabled = 1.0;',
+  'float traceEnabled = u_hasPrimary;',
   'float traceEnabled = 0.0;',
 )
 
 export const LIQUID_SHADER_REFERENCE_HASHES = {
   vertex: '20eda84792fbcb420148252b3b609ef6f1df84e20311769843f5af616906c302',
-  fragment: '59c9377390858936a02063cfc58df8fec2ad15cb990f938cfab4a1e0cca6891c',
+  fragment: 'e9633204006d963b1db40be2c978d327212e0e1663e7cda1a185b9e0888ac8ef',
   // Sortie strictement transparente hors lentille.
-  overlay: 'e84303b6b46ca1b9abaf5ab7be154800c63e9f3fd7d286392354dde28ea2fb32',
+  overlay: '0e7061d9517518d564425cd0ace2541be1f232b41358155470efef0d4f1f08d0',
 } as const

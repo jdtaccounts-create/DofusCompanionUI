@@ -1,0 +1,6 @@
+/* B5 semantic typography only. Wrap, pigment and layout belong to the
+   consuming contract; the role keeps its line box for every rendered line. */
+.dc-type-heading { font: var(--dc-type-heading); }
+.dc-type-data { font: var(--dc-type-data); }
+.dc-type-body { font: var(--dc-type-body); }
+.dc-type-compact { font: var(--dc-type-compact); }

@@ -16,7 +16,7 @@ export type DcDenseStatLineValueCapacity = typeof DC_DENSE_STAT_LINE_VALUE_CAPAC
 
 /**
  * Enveloppes de nombres purs, sans signe plus ni unité. Le formatter fr-FR
- * et la typographie Contenu UI 12/700 tabulaire font partie de la mesure.
+ * et la typographie Data 14/700/18 tabulaire font partie de la mesure.
  */
 export const DC_DENSE_STAT_LINE_VALUE_ENVELOPES = {
   'capacity-4': { positiveMaximum: 9_999, negativeMinimum: -999 },

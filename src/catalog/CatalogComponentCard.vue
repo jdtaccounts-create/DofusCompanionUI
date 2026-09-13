@@ -51,12 +51,12 @@ const statusLabel = (value: string) => ({
 <style scoped>
 .catalog-component-heading { display: flex; justify-content: space-between; align-items: start; gap: var(--dc-space-content); }
 .catalog-component-heading h4, .catalog-component-heading p { margin: 0; }
-.catalog-component-heading h4 { font: var(--dc-type-label); }
-.catalog-component-heading > p, .catalog-component-role, .catalog-component-states p { color: var(--dc-text-muted); font: var(--dc-type-content); line-height: 1.5; }
+.catalog-component-heading h4 { font: var(--dc-type-heading); }
+.catalog-component-heading > p, .catalog-component-role, .catalog-component-states p { color: var(--dc-text-muted); font: var(--dc-type-body); }
 .catalog-component-role { margin-top: 4px !important; }
 .catalog-component-states { margin-top: var(--dc-space-content); }
-.catalog-component-states h5 { margin: 0 0 4px; font: var(--dc-type-content); }
-.catalog-status { display: inline-block; color: var(--dc-text-muted); font: var(--dc-type-content); }
+.catalog-component-states h5 { margin: 0 0 4px; font: var(--dc-type-heading); }
+.catalog-status { display: inline-block; color: var(--dc-text-muted); font: var(--dc-type-body); }
 .catalog-status[data-status='stable'] { color: var(--dc-text); }
 .catalog-status[data-status='legacy'] { color: var(--dc-danger); }
 </style>

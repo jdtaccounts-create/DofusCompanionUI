@@ -39,7 +39,7 @@ test('internal CSS consumers use the canonical rhythm, not its compatibility nam
   assert.ok(UI_CATALOG_CONTRACTS.denseStatReadout!.some(line => line.foundationId === 'dense-row-gap'))
 })
 
-test('multiline Label composes the existing role without changing either default typography', () => {
+test('deprecated multiline Label compatibility remains frozen outside B5 roles', () => {
   const tokens = readRepositoryFile('src/tokens/theme.css')
   assert.match(tokens, /--dc-type-label: 800 var\(--dc-type-label-size\)\/1 var\(--dc-font-ui\);/)
   assert.match(tokens, /--dc-type-content: 700 var\(--dc-type-content-size\)\/1 var\(--dc-font-ui\);/)
@@ -51,7 +51,7 @@ test('multiline Label composes the existing role without changing either default
     ['type-content-ui-multiline', '12px', '700', '1.5'],
   ]) {
     const foundation = UI_FOUNDATION_BY_ID.get(id!)!
-    assert.equal(foundation.status, 'stable')
+    assert.equal(foundation.status, 'legacy')
     assert.deepEqual([foundation.specimen!.fontSize, foundation.specimen!.fontWeight, foundation.specimen!.lineHeight], [size, weight, height])
   }
   const multiline = UI_FOUNDATION_BY_ID.get('type-label-ui-multiline')!

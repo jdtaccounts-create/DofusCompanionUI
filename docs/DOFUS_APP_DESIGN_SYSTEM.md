@@ -92,6 +92,23 @@ La compatibilité des surfaces transparentes avec Skia est documentée dans
 [`compatibility/LIQUID_GRAPHITE_GANESH.md`](./compatibility/LIQUID_GRAPHITE_GANESH.md).
 Un écart de compositeur navigateur ne crée jamais une variante Liquid.
 
+### Cycle de vie de la cible primaire
+
+**LIQUID PRIMARY TARGET MAY BE NULL.** `LiquidSceneAdapter.getTraceTarget()`
+retourne la référence `Element` courante ou `null`. Une surface structurelle
+destinataire transmet cette même identité via sa `LiquidSurface.key` opaque.
+La cible doit correspondre à une seule surface réellement envoyée au renderer ;
+une cible détachée, absente, ambiguë ou hors capacité ne produit aucun tracé.
+L'ordre des surfaces ne choisit jamais une primaire par défaut.
+
+L'hôte invalide la scène lorsque la cible disparaît ou change. Le renderer
+désobserve l'ancienne référence, ignore ses notifications tardives et observe
+la nouvelle instance DOM, même si son identifiant textuel est identique.
+`null` arrête uniquement le tracé primaire ; les autres surfaces, émetteurs,
+éclairage curseur et passes Overlay restent rendus normalement. La destruction
+nettoie observation, références, souscription hôte, listeners et boucles actives.
+Ce contrat de cycle de vie n'ajoute aucune constante optique ni variante métier.
+
 ## 3. Frost
 
 Frost est le matériau de contenu opaque. Il ne transmet pas le décor et ne
@@ -157,7 +174,7 @@ Action icône dense :
 - même glyphe `20 × 20 px` ;
 - aucun scale spécifique.
 
-Action texte neutre : Label UI, glyphe optionnel `20 px`, padding inline
+Action texte neutre : Compact, glyphe optionnel `20 px`, padding inline
 `8 px`, gap `8 px` et largeur intrinsèque. La variante texte compacte colorée
 compose `DcColoredFrost`; elle ne recopie aucune matière.
 
@@ -169,10 +186,10 @@ générique ; ces deux sémantiques ne sont pas interchangeables.
 
 `DcField` stabilise :
 
-- `search` : hauteur `32 px` via `--dc-field-search-height`, rayon `14 px`, Contenu UI, halo de focus propre ;
+- `search` : hauteur `32 px` via `--dc-field-search-height`, rayon `14 px`, Compact, halo de focus propre ;
 - `text` : hauteur `32 px`, rayon `10 px`, largeur fournie par l'hôte ;
 - `number-dense` capacité 3 : `48 × 32 px`, rayon `10 px`, padding inline
-  `8 px`, valeur centrée, Contenu UI et chiffres tabulaires.
+  `8 px`, valeur centrée, Compact et chiffres tabulaires.
 
 Le layout assure le centrage vertical ; un grand `line-height` n'est jamais un
 outil de positionnement. Le package n'impose ni clamp métier, ni stepper, ni
@@ -189,7 +206,7 @@ Les templates assemblent les primitives sans créer de matériau :
 - `DcOverlayDialog` : header et contenu à inset structurel ;
 - `DcWorkspaceOverlay` : surface de travail Overlay.
 
-`DcMenuAction` mesure `34 px` de haut, emploie Contenu UI, un glyphe optionnel
+`DcMenuAction` mesure `34 px` de haut, emploie Compact, un glyphe optionnel
 de `20 px`, padding inline `8 px`, gap `8 px`, rayon `14 px` et les états
 idle/hover/focus-visible/pressed/disabled. Le mode destructif ne modifie que le
 foreground. Un sous-texte ou une fiche descriptive relève d'une autre famille.
@@ -216,9 +233,8 @@ géométrie correspond exactement au contrat peuvent y être placés.
 
 ### 3.8 Infobulles
 
-`DcTooltip` couvre l'aide simple. Elle emploie Frost, Contenu UI, un seul
-liseré et le rayon normal. Une aide réellement multiligne conserve Contenu UI
-et reçoit seulement `line-height: 1.5`.
+`DcTooltip` couvre l'aide simple. Elle emploie Frost, Body12/500/18, un seul
+liseré et le rayon normal. Le rôle Body garde sa line-box sur chaque ligne.
 
 Les fiches riches, tableaux, cartes ou contenus interactifs ne sont pas des
 variantes de `DcTooltip` et restent hors de ce contrat.
@@ -425,74 +441,65 @@ Le reset CSS retire seulement les styles UA de bouton, pas ses comportements.
 Disabled, toggle, variantes de taille/ton et couleur visited distincte sont hors
 contrat v1 ; un besoin futur exige une décision dédiée, pas un style local.
 
-## 7. Typographie et alignement de données
+## 7. Typographie B5 — rôles sémantiques
 
-La police commune est Roboto avec fallback système.
+Décision humaine canonique du 12 septembre 2026. Roboto, avec ses faces
+réelles Black900, Bold700 et Medium500 ; aucun poids intermédiaire simulé.
 
-| Rôle | Token | Contrat |
-| --- | --- | --- |
-| Label UI | `--dc-type-label` | `14 px / 800 / 1` |
-| Contenu UI | `--dc-type-content` | `12 px / 700 / 1` |
+| Rôle | Token public | Taille / graisse / line-box de référence | Sémantique |
+|---|---|---|---|
+| Heading | `--dc-type-heading` | 14 / 900 / 20 px | Titres, noms structurants, en-têtes de sections |
+| Data | `--dc-type-data` | 14 / 700 / 18 px | Valeurs et libellés de données en lecture |
+| Body | `--dc-type-body` | 12 / 500 / 18 px | Descriptions, métadonnées descriptives, paragraphes, aide |
+| Compact | `--dc-type-compact` | 12 / 500 / 16 px | Contrôles courts, saisie et valeurs interactives |
 
-Deux compositions multiligne explicites sont autorisées, sans troisième
-famille typographique :
+Un nombre interactif est Compact, pas automatiquement Data. Les couleurs
+restent celles du rôle de contenu : les quatre fontes ne choisissent aucun
+pigment, état, matériau, espacement, alignement ou permission de wrap.
+Les classes publiques `dc-type-heading/data/body/compact` fournissent seulement
+le shorthand de leur rôle via `./styles.css` ; les compositions peuvent
+consommer directement le même token. Aucun composant nouveau n'est nécessaire.
 
-- **Contenu UI multiligne** (`type-content-ui-multiline`) : Contenu UI +
-  `line-height: 1.5`, soit `12 px / 700 / 1.5`, pour description, aide et tooltip.
-- **Label UI multiligne** (`type-label-ui-multiline`) : Label UI +
-  `line-height: 1.5`, soit `14 px / 800 / 1.5`, pour titre/label principal
-  réellement destiné au wrap ou texte court structuré sur plusieurs lignes.
+La **même line-box s'applique à chaque ligne**, mono ou multiligne. Heading
+sur deux lignes mesure40px, Body36px à la référence. La règle historique
+wrap→1.5 / nowrap→1 est remplacée dans le périmètre B5 : la permission de wrap
+reste propriété du consommateur, mais ne détermine plus une seconde fonte.
+Le line-height n'est jamais un moyen de centrer un contrôle ; grid/flex
+conservent la responsabilité de la coque et de l'alignement.
+Toute valeur visible conserve `font-variant-numeric:tabular-nums` ; les signes,
+unités et séparateurs ne deviennent pas monospace.
 
-La composition Label multiligne s'écrit explicitement
-`font: var(--dc-type-label); line-height: 1.5`. Elle conserve le pigment du
-rôle et le texte complet en wrap naturel. Elle ne s'applique pas automatiquement
-aux labels : boutons/labels mono-ligne, valeurs denses et lignes de stats
-gardent leur contrat. Le texte courant relève de Contenu UI multiligne.
-Le Label UI par défaut reste `14 px / 800 / 1`, même si un autre titre utilise
-la composition multiligne ; aucun token ni sélecteur global ne change ce défaut.
+### Projection physique indépendante
 
-Toute valeur numérique visible hérite de
-`font-variant-numeric: tabular-nums`. Cette règle concerne les chiffres `0–9`
-et ne rend ni les lettres ni la ponctuation monospace. Elle est appliquée au
-point d'héritage commun ; les ligatures Material Icons ne sont pas des valeurs
-numériques.
+Les huit métriques `--dc-type-{role}-size` et
+`--dc-type-{role}-line-box` ont leur source unique dans theme.css.
+L'hôte projette chaque longueur depuis sa référence non arrondie, jamais
+la line-box depuis un font-size déjà projeté. La frontière publique
+`DC_GEOMETRY_METRIC_PROPERTIES` expose les noms, pas une copie des valeurs.
 
-Le `line-height` sert à la lecture, jamais au centrage géométrique. Les
-alignements de contrôle utilisent flex ou grid.
+| Rôle | Référence | Facteur4/3 arrondi | Facteur2 |
+|---|---|---|---|
+| Heading900 |14/20|19/27|28/40|
+| Data700 |14/18|19/24|28/36|
+| Body500 |12/18|16/24|24/36|
+| Compact500 |12/16|16/21|24/32|
 
-### Règle de choix : wrap autorisé ou interdit
+Ni zoom, ni transform scale, ni line-height normal, ni compensation optique.
+La ligne Data18 reste distincte de la piste icône18 ; les deux valeurs sont
+égales à la référence mais ne se définissent pas mutuellement. Les contrôles
+compacts32, pistes iconographiques, gaps et surfaces ne changent pas.
 
-Pour les rôles typographiques UI, le contrat de wrap détermine l'interligne :
+### Compatibilité pré-B5 bornée
 
-- **Wrap autorisé → `line-height: 1.5`.**
-- **Wrap interdit → `line-height: 1`.**
-
-Le choix porte sur le rôle et son contrat, jamais sur le nombre de lignes
-effectivement rendu : un texte autorisé à wrapper reste à `1.5` lorsqu'il tient
-sur une ligne ; un texte interdit de wrap reste à `1` même s'il déborde.
-Les compositions multiligne existantes portent le cas avec wrap, sans créer
-de nouveau rôle, token ou style global automatique.
-
-La hauteur d'une icône, d'une piste ou d'un conteneur n'est pas l'interligne
-typographique du texte qu'il contient.
-
-**Projection quantifiée — décision humaine du 11 septembre 2026.** Les ratios
-ci-dessus décrivent les métriques de référence : Label mono14/14, multiligne14/21,
-Contenu mono12/12, multiligne12/18. Un hôte qui projette sa géométrie résout
-chaque métrique physique de référence, puis la met à l'échelle et l'arrondit
-indépendamment. Il ne calcule jamais la line-box multiligne depuis une taille
-de police déjà arrondie. À un facteur4/3, Label multiligne devient19/28,
-pas19/28.5 ; à facteur2 il devient28/42. Le ratio intermédiaire28/19 est un
-résultat de projection, jamais un nouveau rôle ni une redéfinition du ratio1.5.
-Les boîtes mono-ligne suivent l'identité ratio1 (même métrique que la taille).
-La distinction wrap/nowrap reste applicable par contrat, pas par nombre de
-lignes observé. Les line-boxes multilignes physiques sont fournies par les
-tokens UI de référence ; le facteur et l'arrondi appartiennent à l'hôte.
-
-Cette décision ne migre pas rétroactivement les contrats et occurrences déjà
-certifiés. Toute contradiction existante doit être relevée explicitement avant
-une correction dédiée ; elle ne doit être ni réécrite silencieusement ni
-présentée comme une exception implicite à cette règle.
+Les anciens tokens Label/Contenu et leurs line-boxes mono/multiligne restent
+**dépréciés, hors des quatre rôles B5**, pour les consommateurs non migrés.
+Ils ne sont pas des alias de B5 : rediriger Contenu vers Data ou Compact sans
+classification changerait silencieusement son sens. Aucun nouveau consumer
+ne doit les choisir. Les fiches correspondantes du catalogue sont LEGACY.
+Le contrat inline-action §6.2 reste explicitement gelé (12/700/18), y compris
+son focus : sa normalisation n'est pas incluse dans cette promotion.
+Les recettes historiques non migrées demandent une passe propre ; aucune
+certification d'occurrence hôte n'est implicite dans ce changement de fondation.
 
 ### 7.1 Capacité d'une piste numérique répétée
 
@@ -523,9 +530,10 @@ de la piste.
 
 `dense-data` est une composition sémantique sans surface ni grille métier :
 
-- heading de colonne : Label UI + texte principal ;
-- libellé et footer : Contenu UI + texte secondaire ;
-- valeur et budget : Contenu UI + texte principal + chiffres tabulaires.
+- heading de colonne : Heading + texte principal ;
+- libellé de lecture : Data + texte secondaire ;
+- footer descriptif : Body + texte secondaire ;
+- valeur et budget : Data + texte principal + chiffres tabulaires.
 
 Les classes communes sont `dc-dense-data-heading`, `dc-dense-data-label`,
 `dc-dense-data-footer-label`, `dc-dense-data-value` et
@@ -551,27 +559,29 @@ strictement bornés :
 
 - `data-dense-stat-line-icon-track="dense"` : piste `18 px` ;
 - `data-dense-stat-line-icon-track="roomy"` : piste `24 px` ;
-- `data-dense-stat-line-value-capacity="capacity-4"` : `30 px` ;
-- `data-dense-stat-line-value-capacity="capacity-5"` : `36 px`.
+- `data-dense-stat-line-value-capacity="capacity-4"` : `36 px` ;
+- `data-dense-stat-line-value-capacity="capacity-5"` : `44 px`.
 
 Les pistes numériques décrivent uniquement un nombre pur formaté en `fr-FR`,
 sans `+`, unité ni décimale :
 
 | Capacité | Positif garanti | Négatif garanti | Piste |
 | --- | --- | --- | --- |
-| `capacity-4` | `9 999` | `-999` | `30 px` |
-| `capacity-5` | `99 999` | `-9 999` | `36 px` |
+| `capacity-4` | `9 999` | `-999` | `36 px` |
+| `capacity-5` | `99 999` | `-9 999` | `44 px` |
 
 Le chiffre de `capacity-N` décrit le nombre de chiffres positifs de
 l’enveloppe. Les séparateurs générés par le formatter sont mesurés, sans être
 comptés comme des chiffres. Toute nouvelle convention de signe, unité,
 décimale, formatter ou enveloppe impose une nouvelle mesure selon § 7.1.
 
-Dans le harness canonique WebView/Roboto réellement chargé, les maxima sont
-`9 999` = `29,030273 px` (ceil `30`) et `99 999` = `35,915039 px` (ceil
-`36`). Le séparateur étroit insécable est U+202F ; le signe négatif courant est
-U+002D. Ces fractions ne sont pas un contrat multiplateforme : les entiers
-supérieurs le sont.
+Mesures Roboto Data14/700 tabulaire : 9 999 =33,875px et 99 999 =41,90625px.
+Les capacités36/44, approuvées explicitement, couvrent aussi les projections
+quantifiées intermédiaires : au facteur4/3 les maxima45,96875/56,875 tiennent
+dans48/59 ; au facteur2,67,75/83,8125 dans72/88. Elles ne redéfinissent pas
+la méthode générale §7.1 en règle universelle du multiple de4.
+Séparateur U+202F et signe courant U+002D ; unité et signe plus sont exclus.
+Ces pistes appartiennent aux données en lecture, jamais aux contrôles Compact.
 
 Les deux séparations de la ligne consomment `--dc-dense-inline-gap = 4 px`.
 Il reste une micro-géométrie nommée, pas une échelle globale. Les rôles de
@@ -591,11 +601,11 @@ fournis par le consommateur.
 - ligne intrinsèque déterminée par l’icône dense `18 × 18 px` ;
 - gap vertical entre lignes répétées : `--dc-dense-row-gap` = `4 px` ;
 - micro-gap inline : `--dc-dense-inline-gap` = `4 px` ;
-- micro-ligne : dense / `capacity-5` = `18 / 36 px` ;
+- micro-ligne : dense / `capacity-5` = `18 / 44 px` ;
 - libellé résiduel mono-ligne avec ellipsis autorisée.
 
 `capacity-5` applique la règle § 7.1 à l’enveloppe partagée `99 999` / `-9 999`
-en Roboto 12/700 tabulaire, puis arrondit la mesure à l’entier supérieur.
+en Roboto Data14/700/18 tabulaire, puis arrondit la mesure à l’entier supérieur.
 Ce n’est pas une taille numérique globale.
 
 Un seul état est résolu avec la priorité
@@ -823,6 +833,6 @@ Une projection géométrique hôte utilise la frontière publique décrite dans
 [GEOMETRY_METRICS.md](GEOMETRY_METRICS.md). Elle lit les références UI puis fournit
 les longueurs résolues : aucune taille générique n’est dupliquée dans le produit.
 Le package ne choisit ni viewport, ni facteur, ni arrondi, ni remainder. Les
-rôles typo restent identiques à la référence : wrap autorisé1.5, wrap interdit1.
+rôles typo B5 gardent leurs line-boxes propres indépendamment du wrap.
 Leurs tailles et line-boxes physiques sont projetées indépendamment selon §7 ;
 aucune métrique ne se déduit d'une taille de police intermédiaire déjà arrondie.

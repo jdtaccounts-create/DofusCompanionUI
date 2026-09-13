@@ -110,18 +110,16 @@ wheel/touch et reveal des descendants restent disponibles en rail et edge-fade.
 
 ### Typographie
 
-- police : `--dc-font-ui` ;
-- Label UI : `--dc-type-label` = `14 px / 800 / 1` ;
-- Contenu UI : `--dc-type-content` = `12 px / 700 / 1` ;
-- Contenu UI multiligne : Contenu UI + `line-height: 1.5`, toujours 12/700/1.5 ;
-- Label UI multiligne : composition opt-in Label UI + `line-height: 1.5`,
-  soit 14/800/1.5, pour titre/label principal destiné au wrap. Ni boutons
-  mono-ligne, ni valeurs/lignes denses, ni texte courant ;
-- chiffres visibles : `font-variant-numeric: tabular-nums`.
+Typography B5 : Heading14/900/20, Data14/700/18, Body12/500/18,
+Compact12/500/16. Les tokens publics `--dc-type-heading/data/body/compact`
+composent leurs propres métriques physiques ; la line-box est indépendante
+du nombre de lignes. Les fiches stables `type-heading/data/body/compact`
+montrent les références réelles dans les deux thèmes. Projection indépendante
+au contexte géométrique ; chiffres tabulaires conservés.
 
-Les fiches `type-label-ui`, `type-label-ui-multiline` et
-`type-content-ui-multiline` montrent leurs specimens de lecture ; les thèmes
-sombre/clair du catalogue permettent de vérifier les pigments inchangés.
+Les anciennes fiches Label/Contenu mono/multiligne sont LEGACY/dépréciées,
+maintenues seulement pour les consumers non migrés. Inline-action est gelée
+hors B5, pas une cinquième fonte promue. Voir Design System §7.
 
 ### Géométrie
 
@@ -158,8 +156,8 @@ sombre/clair du catalogue permettent de vérifier les pigments inchangés.
   heading → contenu, groupes fonctionnels distincts ou spacing structurel ;
 - `--dc-dense-stat-row-gap: var(--dc-dense-row-gap)` reste un alias déprécié
   de compatibilité, pas une deuxième source ;
-- `--dc-data-value-track-capacity-4: 30px` et
-  `--dc-data-value-track-capacity-5: 36px` sont des enveloppes mesurées de
+- `--dc-data-value-track-capacity-4: 36px` et
+  `--dc-data-value-track-capacity-5: 44px` sont des enveloppes mesurées de
   nombres purs, jamais des largeurs universelles ;
 - `--dc-data-icon-track-size-dense: 18px` et
   `--dc-data-icon-track-size-roomy: 24px` décrivent seulement la piste
@@ -176,6 +174,12 @@ Structural et Overlay consomment le même matériau. Le package expose les
 primitives, contrats de scène, renderer et shaders ; l'application fournit un
 adaptateur de scène sans transmettre de vocabulaire métier. L'optique WebGL
 reste hors de la certification CSS de la matrice.
+
+Le tracé primaire accepte une cible `Element | null` explicite, reliée à la
+clé opaque d'une surface. Aucun fallback sur la dernière lentille ; observation
+dynamique et rebind lors du remplacement DOM. L'absence de primaire ne retire
+aucune autre surface Liquid. Voir le contrat de cycle de vie dans le système
+de design et `tests/browser/liquid-primary.runtime.js`.
 
 L'entrée `liquid-overlay` ouvre désormais `LiquidOverlaySpecimen` : scène
 contrastée, référence Structural et quatre modes réels (`direct`, `menu`,
@@ -194,8 +198,8 @@ pour la limite de composition navigateur connue.
 
 - icon standard : `32 × 32 px` (`--dc-action-control-size`), rayon `14 px`, glyph `20 px` ;
 - icon dense : `32 × 32 px`, rayon `10 px`, glyph `20 px` ;
-- texte neutre : Label UI, padding/gap `8 px`, largeur intrinsèque ;
-- texte compact coloré : Contenu UI, matière déléguée à `DcColoredFrost` ;
+- texte neutre : Compact, padding/gap `8 px`, largeur intrinsèque ;
+- texte compact coloré : Compact, matière déléguée à `DcColoredFrost` ;
 - hover fonctionnel sans recette locale ;
 - focus-visible par l'unique arête Focus ;
 - destructif : foreground Danger seulement.

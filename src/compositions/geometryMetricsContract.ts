@@ -5,6 +5,11 @@
  */
 export const DC_GEOMETRY_CONTEXT_CLASS = 'dc-geometry-context'
 export const DC_GEOMETRY_METRIC_PROPERTIES = [
+  '--dc-type-heading-size', '--dc-type-heading-line-box',
+  '--dc-type-data-size', '--dc-type-data-line-box',
+  '--dc-type-body-size', '--dc-type-body-line-box',
+  '--dc-type-compact-size', '--dc-type-compact-line-box',
+  // Deprecated compatibility metrics, not semantic choices for new consumers.
   '--dc-type-content-size', '--dc-type-label-size',
   '--dc-type-content-multiline-line-box', '--dc-type-label-multiline-line-box',
   '--dc-action-control-size', '--dc-action-icon-size',
