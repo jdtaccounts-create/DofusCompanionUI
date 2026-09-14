@@ -236,6 +236,23 @@ géométrie correspond exactement au contrat peuvent y être placés.
 `DcTooltip` couvre l'aide simple. Elle emploie Frost, Body12/500/18, un seul
 liseré et le rayon normal. Le rôle Body garde sa line-box sur chaque ligne.
 
+La capacité publique `createDcTooltipGeometry` possède la quantification de la
+boîte bordée finale : largeur/hauteur arrondies vers l'extérieur (`ceil`), puis
+placement calculé depuis ces dimensions, coordonnées arrondies et clamp sur
+bornes entières. L'ancrage reste à8px de l'appelant ; un décentrage maximal de
+0,5px est accepté hors clamp. Les limites utilisables sont fournies par l'hôte,
+sans reprendre l'inset d'un menu contextuel. Aucune largeur fixe n'est créée.
+
+Cette capacité est **opt-in**, sans changement automatique de `DcTooltip`,
+de sa largeur/max-width, Body, padding10/12, bord1 ou rayon14. Le contrat entier
+ne signifie pas que les occurrences historiques sont migrées. L'hôte conserve
+contenu, déclencheur, ouverture, choix de l'ancre et notifications de refresh.
+L'API attend les fontes et remesure à chaque `update`, y compris après resize
+ou changement de contenu. Aucun listener global ni arrêt Tab n'est ajouté.
+Un placement impossible sans réduction est signalé par `null`, jamais par un
+crop, une ellipsis ou une géométrie faussement certifiée.
+API, préconditions et ordre de mesure : [TOOLTIP_GEOMETRY.md](TOOLTIP_GEOMETRY.md).
+
 Les fiches riches, tableaux, cartes ou contenus interactifs ne sont pas des
 variantes de `DcTooltip` et restent hors de ce contrat.
 

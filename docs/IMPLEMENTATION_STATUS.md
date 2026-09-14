@@ -6,6 +6,21 @@
 
 ## État du dépôt
 
+### Géométrie Tooltip — capacité commune opt-in, 14 septembre 2026
+
+Le contrat `frost-tooltip` dispose de `createDcTooltipGeometry` et des calculs
+publics `snapDcTooltipSize` / `positionDcTooltip`. Source unique de mesure
+naturelle contrainte après fontes, dimensions ceil, position arrondie/clampée.
+L'hôte déclenche chaque refresh ; aucun listener ni migration automatique.
+`DcTooltip` et sa recette sont inchangés, sans nouveau token/variante. Les cas
+impossibles sans réduction retournent null ; aucune conformité n'est présumée
+pour les consumers qui n'ont pas opté pour cette capacité.
+Contrat et limites : [TOOLTIP_GEOMETRY.md](TOOLTIP_GEOMETRY.md).
+Validation locale :6/6 tests géométriques,117/117 tests UI ;90 boîtes runtime
+entières sur1920/2560/3840 sombre/clair, sans crop ni changement du témoin non
+opt-in. Typecheck/build, validate/strict0 et boundaries PASS. Implémentation
+non commitée ; une autorisation Git fraîche est requise pour le checkpoint.
+
 ### Typography B5 — checkpoint canonique validé, 13 septembre 2026
 
 Décision humaine : Heading14/900/20, Data14/700/18, Body12/500/18 et

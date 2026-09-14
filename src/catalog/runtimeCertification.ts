@@ -70,7 +70,7 @@ const RUNTIME_TARGET_BY_COMPONENT = {
   'compact-labeled-number': { selector: '.dc-compact-labeled-number', implementation: 'materials/frost.css + primitives/DcCompactLabeledNumber.vue' },
   'frost-compact-control': { selector: '.dc-frost-compact-button:not(.frost-control)', implementation: 'materials/frost.css + primitives/DcCompactControl.vue' },
   'frost-compact-rack': { selector: '.dc-frost-compact-rack:not(.frost-compact-rack)', implementation: 'materials/frost.css + primitives/DcCompactRack.vue' },
-  'frost-tooltip': { selector: '.dc-frost-tooltip:not(.frost-tooltip)', implementation: 'materials/frost.css + primitives/DcTooltip.vue' },
+  'frost-tooltip': { selector: '.dc-frost-tooltip:not(.frost-tooltip)', implementation: 'materials/frost.css + primitives/DcTooltip.vue; integer geometry only with explicit primitives/tooltipGeometry.ts opt-in' },
   'dense-data': { selector: '.dc-dense-data-heading, .dc-dense-data-label, .dc-dense-data-value, .dc-dense-data-footer-label, .dc-dense-data-budget', implementation: 'compositions/denseData.css + semantic classes' },
   'dense-stat-line': { selector: '.dc-dense-stat-line[data-dense-stat-line-icon-track][data-dense-stat-line-value-capacity]', implementation: 'compositions/denseStatLine.css + denseStatLineContract.ts' },
   'dense-stat-readout': { selector: '.dc-dense-stat-readout', implementation: 'compositions/denseStatReadout.css + denseStatReadoutContract.ts' },
@@ -119,7 +119,9 @@ export const RUNTIME_CERTIFICATION_MATRIX: readonly RuntimeCertificationEntry[] 
       foundations: runtimeLinks(componentId),
       limitation: componentId.startsWith('liquid-')
         ? 'Certification limitée au DOM, rayon, inset et géométrie CSS. L’optique WebGL reste vérifiée par les tests du renderer.'
-        : undefined,
+        : componentId === 'frost-tooltip'
+          ? 'Géométrie entière certifiée uniquement via createDcTooltipGeometry opt-in ; aucune migration automatique des occurrences passives ou historiques.'
+          : undefined,
     }
   })
 

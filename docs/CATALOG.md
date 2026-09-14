@@ -41,7 +41,7 @@ catalogue ne suffit pas à lui seul.
 | `compact-labeled-number` | Frost | stable | Coque unique label + valeur numérique compacte. |
 | `frost-compact-control` | Frost | stable | Contrôle compact base/stacked et sélection neutre. |
 | `frost-compact-rack` | Frost | stable | Rack passif dérivé 38 px pour contrôles compacts32 et deux insets3. |
-| `frost-tooltip` | Frost | stable | Infobulle simple, mono ou multiligne. |
+| `frost-tooltip` | Frost | stable | Infobulle simple ; géométrie entière via API explicite opt-in, aucune migration automatique. |
 | `dense-data` | Composition | stable | Hiérarchie typographique de données répétitives. |
 | `dense-stat-line` | Composition | stable | Ligne icon-first à capacités et densités bornées. |
 | `dense-stat-readout` | Composition | stable | Grille dense à N colonnes qui assemble des lignes de statistique. |
@@ -203,6 +203,15 @@ pour la limite de composition navigateur connue.
 - hover fonctionnel sans recette locale ;
 - focus-visible par l'unique arête Focus ;
 - destructif : foreground Danger seulement.
+
+### Géométrie Tooltip opt-in
+
+`createDcTooltipGeometry`, `positionDcTooltip` et `snapDcTooltipSize` sont
+exportés depuis l'entrée publique du package. Ils complètent `DcTooltip plain`
+sans nouvelle variante visuelle ni token. Mesure naturelle contrainte, ceil
+extérieur et coordonnées/clamp entiers ; l'hôte conserve contenu et ouverture.
+La primitive et les specimens existants restent inchangés sans appel explicite.
+Voir [TOOLTIP_GEOMETRY.md](TOOLTIP_GEOMETRY.md) et les tests géométriques/runtime.
 
 ### Frost Field
 

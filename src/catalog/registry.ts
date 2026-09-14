@@ -101,7 +101,7 @@ export const UI_CATALOG = [
   {
     id: 'frost-tooltip', role: 'Infobulle', material: 'frost', status: 'stable',
     variants: ['plain'], allowedProps: [], tokenRefs: commonTokens,
-    foundationRefs: ['frost-base', 'frost-rim', 'radius-action', 'material-border-width', 'type-body'],
+    foundationRefs: ['frost-base', 'frost-rim', 'radius-action', 'material-border-width', 'type-body', 'integer-geometry'],
     states: ['visible'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#38-infobulles',
     forbiddenCustomizations: ['position hors contrat', 'style métier local'],
   },
