@@ -28,7 +28,7 @@ test('dense icon actions change only their compact shell geometry', () => {
   const primitive = readRepositoryFile('src/primitives/DcAction.vue')
   const material = readRepositoryFile('src/materials/frost.css')
   assert.match(primitive, /density\?: 'default' \| 'dense'/)
-  assert.match(material, /\.dc-frost-action--dense:not\(\.frost-action\) \{[\s\S]*?width: var\(--dc-control-compact-height\);[\s\S]*?height: var\(--dc-control-compact-height\);[\s\S]*?border-radius: var\(--dc-radius-compact\);/)
+  assert.match(material, /\.dc-frost-action--dense:not\(\.frost-action\) \{[\s\S]*?width: var\(--dc-control-compact-height\);[\s\S]*?height: var\(--dc-control-compact-height\);[\s\S]*?border-radius: var\(--dc-surface-radius, var\(--dc-radius-internal\)\);/)
   assert.doesNotMatch(material, /dc-frost-action--dense[\s\S]{0,400}scale/)
 })
 

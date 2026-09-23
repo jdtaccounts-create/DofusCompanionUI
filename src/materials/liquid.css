@@ -3,9 +3,10 @@
    source commune de la géométrie : 1 px + 14 px = 15 px vers le contenu. */
 
 .dc-liquid-overlay {
+  --dc-surface-radius: initial;
   box-sizing: border-box;
   border: 0;
-  border-radius: var(--dc-radius-liquid);
+  border-radius: var(--dc-surface-radius, var(--dc-radius-envelope));
   background: transparent;
   box-shadow: none;
   overflow: hidden;

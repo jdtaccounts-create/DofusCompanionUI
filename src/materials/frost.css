@@ -2,11 +2,12 @@
    composants qui conservent .frost-subpanel restent explicitement en
    compatibilité legacy pendant leur migration progressive. */
 .dc-frost-panel:not(.frost-subpanel) {
+  --dc-surface-radius: initial;
   --frost-x: -999px;
   --frost-y: -999px;
   --frost-proximity: 0;
   border: var(--dc-material-border-width) solid var(--dc-gray-040-235);
-  border-radius: var(--dc-radius-action);
+  border-radius: var(--dc-surface-radius, var(--dc-radius-action));
   background:
     radial-gradient(180px 132px at var(--frost-x) var(--frost-y), rgb(124 196 255 / calc(.045 + var(--frost-proximity) * .13)) 0%, rgb(177 112 255 / calc(.022 + var(--frost-proximity) * .055)) 38%, transparent 74%),
     var(--dc-gray-024-243);
@@ -30,6 +31,7 @@
 /* DcTooltip plain stable : l'aide utilise le rôle générique Body.
    Les compositions riches restent hors de cette fondation typographique. */
 .dc-frost-tooltip:not(.frost-tooltip) {
+  --dc-surface-radius: initial;
   position: fixed;
   z-index: 11000;
   box-sizing: border-box;
@@ -37,7 +39,7 @@
   max-width: min(320px, calc(100vw - 24px));
   padding: 10px 12px;
   border: var(--dc-material-border-width) solid var(--dc-gray-040-235);
-  border-radius: var(--dc-radius-action);
+  border-radius: var(--dc-surface-radius, var(--dc-radius-action));
   color: var(--dc-gray-245-005);
   background: var(--dc-gray-024-243);
   font: var(--dc-type-body);
@@ -48,6 +50,7 @@
    de radial ; son état pressed est un pigment uniforme et transitoire, sans
    propagation. */
 .dc-frost-action:not(.frost-action) {
+  --dc-surface-radius: initial;
   box-sizing: border-box;
   width: var(--dc-action-control-size);
   min-width: var(--dc-action-control-size);
@@ -55,7 +58,7 @@
   min-height: var(--dc-action-control-size);
   padding: 0;
   border: var(--dc-material-border-width) solid var(--dc-gray-040-235);
-  border-radius: var(--dc-radius-action);
+  border-radius: var(--dc-surface-radius, var(--dc-radius-action));
   background: var(--dc-gray-024-243);
   box-shadow: var(--dc-frost-action-shadow);
   color: var(--dc-gray-245-005);
@@ -115,7 +118,7 @@
   min-width: var(--dc-control-compact-height);
   height: var(--dc-control-compact-height);
   min-height: var(--dc-control-compact-height);
-  border-radius: var(--dc-radius-compact);
+  border-radius: var(--dc-surface-radius, var(--dc-radius-internal));
 }
 
 /* DcAction texte neutre : même shell et mêmes états que l'icône. Seules sa
@@ -199,6 +202,7 @@
 /* DcMenuAction stable : ligne compacte ponctuelle. La coque Liquid du menu
    porte seule la profondeur ; une ligne ne crée donc aucune ombre locale. */
 .dc-menu-action {
+  --dc-surface-radius: initial;
   box-sizing: border-box;
   width: 100%;
   height: 34px;
@@ -208,7 +212,7 @@
   align-items: center;
   gap: var(--dc-space-content);
   border: var(--dc-material-border-width) solid var(--dc-gray-040-235);
-  border-radius: var(--dc-radius-action);
+  border-radius: var(--dc-surface-radius, var(--dc-radius-action));
   outline: none;
   background-color: var(--dc-gray-024-243);
   box-shadow: none;
@@ -263,7 +267,8 @@
    celui-ci ne fait que la projeter sur le nœud .q-field__control sans
    redéfinir la recette. */
 .dc-frost-field--search {
-  --dc-field-search-radius: var(--dc-radius-action);
+  --dc-surface-radius: initial;
+  --dc-field-search-radius: var(--dc-surface-radius, var(--dc-radius-action));
   --dc-field-search-rest-background: var(--dc-gray-024-243);
   --dc-field-search-focus-background: var(--dc-gray-024-243);
   --dc-field-search-rest-shadow: 0 3px 8px rgb(0 0 0 / 8%);
@@ -301,12 +306,13 @@ input.dc-frost-field--search:focus {
 /* DcField text : une surface compacte autonome. Sa largeur reste
    intégralement la responsabilité de la composition hôte. */
 input.dc-frost-field--text {
+  --dc-surface-radius: initial;
   box-sizing: border-box;
   height: var(--dc-control-compact-height);
   min-height: var(--dc-control-compact-height);
   padding-inline: var(--dc-space-content);
   border: var(--dc-material-border-width) solid var(--dc-gray-040-235);
-  border-radius: var(--dc-radius-compact);
+  border-radius: var(--dc-surface-radius, var(--dc-radius-internal));
   outline: none;
   background: var(--dc-gray-024-243);
   box-shadow: none;
@@ -325,13 +331,14 @@ input.dc-frost-field--text::placeholder {
 /* DcSegmentedChoice : une seule coque Frost, N pistes égales et une unique
    option obligatoire. Les couleurs d'accent sont déjà résolues par l'hôte. */
 .dc-segmented-choice {
+  --dc-surface-radius: initial;
   box-sizing: border-box;
   display: grid;
   grid-template-columns: repeat(var(--dc-segmented-choice-option-count), minmax(0, 1fr));
   height: var(--dc-control-compact-height);
   min-width: 0;
   border: var(--dc-material-border-width) solid color-mix(in srgb, var(--dc-frost-colored-accent) var(--dc-frost-colored-asserted-rim-accent-weight), var(--dc-frost-colored-asserted-rim-neutral));
-  border-radius: var(--dc-radius-compact);
+  border-radius: var(--dc-surface-radius, var(--dc-radius-internal));
   background: var(--dc-gray-024-243);
   box-shadow: 0 4px 11px rgb(0 0 0 / 11%);
   overflow: hidden;
@@ -360,7 +367,7 @@ input.dc-frost-field--text::placeholder {
 }
 
 .dc-segmented-choice__option--selected {
-  border-radius: calc(var(--dc-radius-compact) - var(--dc-material-border-width));
+  border-radius: calc(var(--dc-surface-radius, var(--dc-radius-internal)) - var(--dc-material-border-width));
   background:
     radial-gradient(var(--dc-frost-colored-rest-radial-size) var(--dc-frost-colored-rest-radial-size) at 50% 50%, color-mix(in srgb, var(--dc-frost-colored-accent) var(--dc-frost-colored-rest-radial-alpha), transparent), transparent var(--dc-frost-colored-rest-radial-stop)),
     var(--dc-frost-colored-base);
@@ -374,13 +381,14 @@ input.dc-frost-field--text::placeholder {
    La largeur de coque appartient à la composition hôte ; la capacité native
    de trois chiffres réutilise sa boîte 48 px existante. */
 .dc-compact-labeled-number {
+  --dc-surface-radius: initial;
   box-sizing: border-box;
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--dc-field-number-dense-capacity-3-width);
   height: var(--dc-control-compact-height);
   min-width: 0;
   border: var(--dc-material-border-width) solid var(--dc-gray-040-235);
-  border-radius: var(--dc-radius-compact);
+  border-radius: var(--dc-surface-radius, var(--dc-radius-internal));
   background: var(--dc-gray-024-243);
   box-shadow: none;
   overflow: hidden;
@@ -430,6 +438,7 @@ input.dc-frost-field--text::placeholder {
 /* DcField number dense : capacité 3 stable. Aucun autre nombre de chiffres,
    aucun signe et aucune précision décimale ne sont inférés par ce contrat. */
 input.dc-frost-field--number-dense {
+  --dc-surface-radius: initial;
   box-sizing: border-box;
   width: var(--dc-field-number-dense-capacity-3-width);
   min-width: var(--dc-field-number-dense-capacity-3-width);
@@ -437,7 +446,7 @@ input.dc-frost-field--number-dense {
   min-height: var(--dc-control-compact-height);
   padding: 0 var(--dc-field-number-dense-padding-inline);
   border: var(--dc-material-border-width) solid var(--dc-gray-040-235);
-  border-radius: var(--dc-radius-compact);
+  border-radius: var(--dc-surface-radius, var(--dc-radius-internal));
   outline: none;
   background: var(--dc-gray-024-243);
   box-shadow: none;
@@ -515,18 +524,20 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
 }
 
 .dc-frost-compact-control:not(.frost-control) {
+  --dc-surface-radius: initial;
   min-height: var(--dc-control-compact-height);
-  border-radius: var(--dc-radius-compact);
+  border-radius: var(--dc-surface-radius, var(--dc-radius-internal));
 }
 
 /* Contrôle compact Frost : le matériau reste statique. `stacked` ne change
    que le pigment de niveau ; `aria-pressed` est la sélection neutre commune. */
 .dc-frost-compact-button:not(.frost-control) {
+  --dc-surface-radius: initial;
   box-sizing: border-box;
   height: var(--dc-control-compact-height);
   min-height: var(--dc-control-compact-height);
   border: var(--dc-material-border-width) solid var(--dc-gray-040-235);
-  border-radius: var(--dc-radius-compact);
+  border-radius: var(--dc-surface-radius, var(--dc-radius-internal));
   color: var(--dc-gray-165-045);
   background: var(--dc-gray-024-243);
   box-shadow: 0 3px 8px rgb(0 0 0 / 8%);
@@ -585,7 +596,7 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
   height: var(--dc-compact-rack-height);
   min-height: var(--dc-compact-rack-height);
   padding: calc(var(--dc-compact-rack-inset) - var(--dc-material-border-width));
-  border-radius: var(--dc-radius-action);
+  border-radius: var(--dc-surface-radius, var(--dc-radius-action));
 }
 
 /* Frost accentué — CONTRAT STABLE / CANONIQUE. Ce matériau ne connaît aucun domaine
@@ -596,7 +607,7 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
 .dc-frost-colored:not(.frost-colored) {
   min-width: 0;
   position: relative;
-  --dc-frost-colored-emitter-radius: var(--dc-radius-action);
+  --dc-frost-colored-emitter-radius: var(--dc-surface-radius, var(--dc-radius-action));
   --dc-frost-colored-pigment: var(--dc-frost-colored-base);
   /* Le preset à trois couleurs ne colore que le rail de contour. Les rails
      mesurent exactement les quatre bords de 1 px ; les deux influences de coin
@@ -635,13 +646,13 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
 }
 
 .dc-frost-colored--radius-action:not(.frost-colored) {
-  border-radius: var(--dc-radius-action);
-  --dc-frost-colored-emitter-radius: var(--dc-radius-action);
+  border-radius: var(--dc-surface-radius, var(--dc-radius-action));
+  --dc-frost-colored-emitter-radius: var(--dc-surface-radius, var(--dc-radius-action));
 }
 
 .dc-frost-colored--radius-compact:not(.frost-colored) {
-  border-radius: var(--dc-radius-compact);
-  --dc-frost-colored-emitter-radius: var(--dc-radius-compact);
+  border-radius: var(--dc-surface-radius, var(--dc-radius-internal));
+  --dc-frost-colored-emitter-radius: var(--dc-surface-radius, var(--dc-radius-internal));
 }
 
 /* Pression neutre opt-in : même pigment transitoire que DcAction, sans

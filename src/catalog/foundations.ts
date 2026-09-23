@@ -249,16 +249,28 @@ export const UI_FOUNDATIONS: readonly CatalogFoundation[] = [
     sourceName: 'Géométrie compacte', sourceReference: 'tokens/theme.css · Design System § 3.B', properties: [{ label: 'Hauteur extérieure', dark: '32 px' }, { label: 'Portée', dark: 'DcCompactControl, DcSegmentedChoice, DcCompactLabeledNumber, DcField text / number dense, DcAction icon dense et DcAction text compact coloré' }, { label: 'Compatibilité', dark: '--dc-field-number-dense-height reste un alias de compatibilité, sans valeur physique propre' }],
   },
   {
-    id: 'radius-liquid', category: 'Rayons et bordures', name: 'Rayon Liquid structurel', token: '--dc-radius-liquid', dark: '18 px', light: '18 px', role: 'Grand panneau structurel et overlay Liquid.', scope: 'Générique Liquid réutilisable', status: 'stable',
-    sourceName: 'Échelle géométrique', sourceReference: 'tokens/theme.css · Design System § 2', properties: [{ label: 'Rayon', dark: '18 px' }, { label: 'Matière du specimen', state: 'not-applicable' }], specimen: { kind: 'radius' },
+    id: 'radius-envelope', category: 'Rayons et bordures', name: 'Rayon d’enveloppe de niveau 1', token: '--dc-radius-envelope', dark: '18 px', light: '18 px', role: 'Enveloppe visuelle de niveau 1 ou surface flottante indépendante, quel que soit son matériau.', scope: 'Rôle hiérarchique commun', status: 'stable',
+    sourceName: 'Hiérarchie visuelle des rayons', sourceReference: 'tokens/theme.css · Design System § 5', properties: [{ label: 'Rayon de référence', dark: '18 px' }, { label: 'Sélection', dark: 'Hiérarchie de surface, jamais matériau' }], specimen: { kind: 'radius' },
   },
   {
-    id: 'radius-action', category: 'Rayons et bordures', name: 'Rayon Frost normal', token: '--dc-radius-action', dark: '14 px', light: '14 px', role: 'Sous-panneau, recherche, popover et DcAction.', scope: 'Générique Frost réutilisable', status: 'stable',
-    sourceName: 'Échelle géométrique', sourceReference: 'tokens/theme.css · Design System § 2', properties: [{ label: 'Rayon', dark: '14 px' }], specimen: { kind: 'radius' },
+    id: 'radius-internal', category: 'Rayons et bordures', name: 'Rayon de surface interne', token: '--dc-radius-internal', dark: '10 px', light: '10 px', role: 'Surface secondaire interne ou contrôle compact, quel que soit son matériau.', scope: 'Rôle hiérarchique commun', status: 'stable',
+    sourceName: 'Hiérarchie visuelle des rayons', sourceReference: 'tokens/theme.css · Design System § 5', properties: [{ label: 'Rayon de référence', dark: '10 px' }, { label: 'Sélection', dark: 'Hiérarchie de surface, jamais matériau' }], specimen: { kind: 'radius' },
   },
   {
-    id: 'radius-compact', category: 'Rayons et bordures', name: 'Rayon compact', token: '--dc-radius-compact', dark: '10 px', light: '10 px', role: 'Contrôle compact et enfant de rack.', scope: 'Générique compact réutilisable', status: 'stable',
-    sourceName: 'Échelle géométrique', sourceReference: 'tokens/theme.css · Design System § 2', properties: [{ label: 'Rayon', dark: '10 px' }], specimen: { kind: 'radius' },
+    id: 'radius-surface-role', category: 'Règles de géométrie', name: 'Choix du rôle de rayon de surface', token: '--dc-surface-radius', dark: 'Rôle fourni par le consommateur', light: 'Rôle fourni par le consommateur', role: 'Override opt-in consommant --dc-radius-envelope ou --dc-radius-internal indépendamment de la matière.', scope: 'API de géométrie des surfaces communes ; valeur de fallback héritée inchangée en absence d’override.', status: 'stable',
+    sourceName: 'Hiérarchie visuelle des rayons', sourceReference: 'materials/liquid.css, materials/frost.css · Design System § 5', properties: [{ label: 'Rôles acceptés', dark: 'Enveloppe de niveau 1 / surface interne' }, { label: 'Propriété', dark: 'Géométrie de surface ; aucun choix automatique d’après Liquid/Frost' }],
+  },
+  {
+    id: 'radius-liquid', category: 'Rayons et bordures', name: 'Alias historique Liquid', token: '--dc-radius-liquid', dark: '18 px', light: '18 px', role: 'Alias de compatibilité vers le rayon d’enveloppe ; la matière Liquid ne définit pas la hiérarchie.', scope: 'Compatibilité des consumers existants', status: 'legacy',
+    sourceName: 'Compatibilité géométrique', sourceReference: 'tokens/theme.css · Design System § 5', properties: [{ label: 'Cible', dark: '--dc-radius-envelope' }, { label: 'Statut', dark: 'Alias ; préférer le rôle hiérarchique' }], specimen: { kind: 'radius' },
+  },
+  {
+    id: 'radius-action', category: 'Rayons et bordures', name: 'Rayon action historique', token: '--dc-radius-action', dark: '14 px', light: '14 px', role: 'Valeur physique conservée pour compatibilité ; aucun nouveau travail conformisé ne la choisit comme rôle canonique.', scope: 'Consumers historiques non encore migrés', status: 'legacy',
+    sourceName: 'Compatibilité géométrique', sourceReference: 'tokens/theme.css · Design System § 5', properties: [{ label: 'Valeur conservée', dark: '14 px' }, { label: 'Statut', dark: 'Legacy / compatibilité, pas un rôle hiérarchique' }], specimen: { kind: 'radius' },
+  },
+  {
+    id: 'radius-compact', category: 'Rayons et bordures', name: 'Alias historique compact', token: '--dc-radius-compact', dark: '10 px', light: '10 px', role: 'Alias de compatibilité vers le rayon de surface interne.', scope: 'Compatibilité des consumers existants', status: 'legacy',
+    sourceName: 'Compatibilité géométrique', sourceReference: 'tokens/theme.css · Design System § 5', properties: [{ label: 'Cible', dark: '--dc-radius-internal' }, { label: 'Statut', dark: 'Alias ; préférer le rôle hiérarchique' }], specimen: { kind: 'radius' },
   },
   {
     id: 'material-border-width', category: 'Rayons et bordures', name: 'Bord matériel Frost', token: '--dc-material-border-width', dark: '1 px', light: '1 px', role: 'Une seule arête physique Frost.', scope: 'Fondation Frost neutre', status: 'stable',

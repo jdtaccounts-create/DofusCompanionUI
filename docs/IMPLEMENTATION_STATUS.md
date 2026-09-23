@@ -6,6 +6,21 @@
 
 ## État du dépôt
 
+### Hiérarchie canonique des rayons — 23 septembre 2026
+
+Le contrat commun expose `--dc-radius-envelope` (18 px, enveloppe visuelle de
+niveau 1 / surface indépendante) et `--dc-radius-internal` (10 px, surface
+secondaire interne / contrôle compact). Le choix est hiérarchique et ne dépend
+pas de Liquid, Frost ni d'un autre matériau. `--dc-surface-radius` permet à un
+consumer d'opter explicitement pour l'un de ces rôles sur sa surface ; sans
+override, les fallbacks existants restent inchangés. Les alias
+`--dc-radius-liquid` et `--dc-radius-compact` sont conservés pour compatibilité ;
+`--dc-radius-action` reste à 14 px en statut legacy, sans promotion pour du
+nouveau travail conformisé. Les dérivations locales telles que 10−1=9 ou
+18−1=17 restent de la géométrie, pas des tokens. Aucune migration de consumer
+ou d'application hôte n'est incluse ici, et aucune publication du package
+n'est faite.
+
 ### Géométrie Tooltip — capacité commune opt-in, 14 septembre 2026
 
 Le contrat `frost-tooltip` dispose de `createDcTooltipGeometry` et des calculs

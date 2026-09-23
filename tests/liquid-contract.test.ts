@@ -13,7 +13,7 @@ test('Structural and Overlay expose one Liquid material through composition attr
 
 test('Liquid Overlay shell remains transparent and borderless', () => {
   const liquid = readRepositoryFile('src/materials/liquid.css')
-  assert.match(liquid, /\.dc-liquid-overlay\s*\{[\s\S]*?box-sizing: border-box;[\s\S]*?border: 0;[\s\S]*?border-radius: var\(--dc-radius-liquid\);[\s\S]*?background: transparent;[\s\S]*?box-shadow: none;[\s\S]*?padding: var\(--dc-liquid-edge-reserve\)/)
+  assert.match(liquid, /\.dc-liquid-overlay\s*\{[\s\S]*?box-sizing: border-box;[\s\S]*?border: 0;[\s\S]*?border-radius: var\(--dc-surface-radius, var\(--dc-radius-envelope\)\);[\s\S]*?background: transparent;[\s\S]*?box-shadow: none;[\s\S]*?padding: var\(--dc-liquid-edge-reserve\)/)
 })
 
 test('Overlay dialog owns the canonical header and content rows', () => {

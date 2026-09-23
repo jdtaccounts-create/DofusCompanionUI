@@ -35,7 +35,7 @@ test('search field and Quasar adapter share the stable contract', () => {
   const adapter = readRepositoryFile('src/adapters/DcQuasarFieldAdapter.vue')
   assert.match(readRepositoryFile('src/tokens/theme.css'), /--dc-field-search-height: 32px/)
   assert.match(material, /\.q-field__marginal \{\s*height: auto;\s*min-height: 0;\s*align-self: stretch;/)
-  assert.match(material, /--dc-field-search-radius: var\(--dc-radius-action\)/)
+  assert.match(material, /--dc-field-search-radius: var\(--dc-surface-radius, var\(--dc-radius-action\)\)/)
   assert.match(material, /\.dc-quasar-field-adapter\.dc-frost-field--search \.q-field__control/)
   assert.match(adapter, /QInput/)
   assert.match(adapter, /DC_FIELD_SEARCH_CLASS/)

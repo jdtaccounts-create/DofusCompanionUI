@@ -69,7 +69,7 @@ test('10px is the contract-specific veil, never a filter on the foreground or a 
   const shell = css.match(/\.dc-liquid-overlay\s*\{([^}]+)\}/)![1]
   const veil = css.match(/\.dc-liquid-overlay-depth-veil\s*\{([^}]+)\}/)![1]
   assert.doesNotMatch(shell, /(?:backdrop-)?filter:|z-index:|isolation:|transform:/)
-  assert.match(shell, /border-radius: var\(--dc-radius-liquid\)/)
+  assert.match(shell, /border-radius: var\(--dc-surface-radius, var\(--dc-radius-envelope\)\)/)
   assert.match(shell, /padding: var\(--dc-liquid-edge-reserve\)/)
   assert.match(veil, /(?<!-)backdrop-filter: blur\(10px\)/)
   assert.match(veil, /-webkit-backdrop-filter: blur\(10px\)/)

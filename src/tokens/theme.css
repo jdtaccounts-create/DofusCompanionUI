@@ -133,9 +133,15 @@
      consomme choisit seule sa cible et sa sémantique. */
   --dc-deemphasized-grayscale: 0.8;
   --dc-deemphasized-opacity: .50;
-  --dc-radius-liquid: 18px;
+  /* Canonical radii follow visual hierarchy, not material. */
+  --dc-radius-envelope: 18px;
+  --dc-radius-internal: 10px;
+  /* Opt-in override; invalid by default so each component keeps its fallback. */
+  --dc-surface-radius: initial;
+  /* Compatibility values for consumers not yet migrated to semantic roles. */
+  --dc-radius-liquid: var(--dc-radius-envelope);
   --dc-radius-action: 14px;
-  --dc-radius-compact: 10px;
+  --dc-radius-compact: var(--dc-radius-internal);
   --dc-space-panel: 8px;
   --dc-space-content: 8px;
   /* Liquid unique : la réserve d'arête, l'inset utile et la distance totale

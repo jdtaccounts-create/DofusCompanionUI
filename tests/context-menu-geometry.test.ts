@@ -27,5 +27,5 @@ test('DcContextMenu owns intrinsic snapping and the contextual overlay plane', (
   assert.match(component, /snapDcContextMenuSize/)
   assert.match(component, /ResizeObserver/)
   assert.match(component, /data-dc-overlay-plane="contextual"/)
-  assert.match(liquid, /\.dc-liquid-overlay\s*\{[\s\S]*?box-sizing: border-box;[\s\S]*?border: 0;[\s\S]*?border-radius: var\(--dc-radius-liquid\);[\s\S]*?background: transparent;[\s\S]*?box-shadow: none;/)
+  assert.match(liquid, /\.dc-liquid-overlay\s*\{[\s\S]*?box-sizing: border-box;[\s\S]*?border: 0;[\s\S]*?border-radius: var\(--dc-surface-radius, var\(--dc-radius-envelope\)\);[\s\S]*?background: transparent;[\s\S]*?box-shadow: none;/)
 })

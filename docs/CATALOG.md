@@ -123,9 +123,12 @@ hors B5, pas une cinquième fonte promue. Voir Design System §7.
 
 ### Géométrie
 
-- `--dc-radius-liquid` = `18 px` ;
-- `--dc-radius-action` = `14 px` ;
-- `--dc-radius-compact` = `10 px` ;
+- `--dc-radius-envelope` = `18 px` : enveloppe de niveau 1 / surface indépendante ;
+- `--dc-radius-internal` = `10 px` : surface secondaire interne / contrôle compact ;
+- `--dc-surface-radius` = choix opt-in d'un rôle hiérarchique, indépendant du matériau ;
+- `--dc-radius-liquid` reste un alias historique de l'enveloppe ;
+- `--dc-radius-compact` reste un alias historique de l'interne ;
+- `--dc-radius-action` = `14 px`, compatibilité legacy uniquement ;
 - `--dc-space-panel` = `8 px` ;
 - `--dc-space-content` = `8 px` ;
 - `--dc-material-border-width` = `1 px` ;
@@ -196,8 +199,8 @@ pour la limite de composition navigateur connue.
 
 ### Frost Action
 
-- icon standard : `32 × 32 px` (`--dc-action-control-size`), rayon `14 px`, glyph `20 px` ;
-- icon dense : `32 × 32 px`, rayon `10 px`, glyph `20 px` ;
+- icon standard : `32 × 32 px` (`--dc-action-control-size`), fallback rayon legacy `14 px`, glyph `20 px` ;
+- icon dense : `32 × 32 px`, fallback interne `10 px`, glyph `20 px` ;
 - texte neutre : Compact, padding/gap `8 px`, largeur intrinsèque ;
 - texte compact coloré : Compact, matière déléguée à `DcColoredFrost` ;
 - hover fonctionnel sans recette locale ;
@@ -215,9 +218,9 @@ Voir [TOOLTIP_GEOMETRY.md](TOOLTIP_GEOMETRY.md) et les tests géométriques/runt
 
 ### Frost Field
 
-- Search : `32 px`, rayon `14 px` ;
-- texte : `32 px`, rayon `10 px`, largeur hôte ;
-- nombre dense capacité 3 : `48 × 32 px`, rayon `10 px`, padding inline
+- Search : `32 px`, fallback rayon legacy `14 px` ;
+- texte : `32 px`, fallback interne `10 px`, largeur hôte ;
+- nombre dense capacité 3 : `48 × 32 px`, fallback interne `10 px`, padding inline
   `8 px`, valeur centrée et tabulaire.
 
 Les formats décimaux, capacités supplémentaires et bornes métier ne sont pas

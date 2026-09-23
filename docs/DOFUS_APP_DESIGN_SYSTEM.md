@@ -34,20 +34,32 @@ Le package ne possède qu'un matériau Liquid et deux modes de composition :
 - **Overlay** : même verre, transmis et composé au-dessus d'une scène déjà
   rendue.
 
-Les deux modes partagent `LIQUID_MATERIAL` : rayon `18 px`, SDF, anti-aliasing,
-rim, bevel, réfraction, réponse au curseur et modèle d'émission. Les constantes
-optiques sont centralisées dans `src/liquid/contracts.ts` ; aucune vue ne les
-recopie.
+Les deux modes partagent `LIQUID_MATERIAL` : paramètres optiques du SDF,
+anti-aliasing, rim, bevel, réfraction, réponse au curseur et modèle d'émission.
+Le rayon de chaque surface est une donnée géométrique fournie par son consumer,
+pas une conséquence de la matière Liquid. Le rayon matériel historique de
+référence reste un plafond optique interne du shader ; il ne choisit pas le rôle
+hiérarchique de la surface. Les constantes optiques sont centralisées dans
+`src/liquid/contracts.ts` ; aucune vue ne les recopie.
 
 ### Géométrie Liquid
 
-- rayon : `--dc-radius-liquid` = `18 px` ;
+- rôle de rayon : fourni par la hiérarchie de surface (18 px pour une enveloppe
+  de niveau 1, 10 px pour une surface interne), indépendamment de Liquid ;
+- défaut CSS de compatibilité : `--dc-radius-envelope` = `18 px` ;
+- override opt-in sur la surface : `--dc-surface-radius` ;
+- le host fournit aussi `LiquidSurface.radius` à partir du rayon CSS calculé de
+  cette même cible, afin que le clipping DOM et le renderer restent alignés ;
 - réserve d'arête : `--dc-liquid-edge-reserve` = `1 px` ;
 - inset structurel utile : `--dc-liquid-structural-inset` = `8 px` ;
 - distance extérieure vers le contenu :
   `--dc-liquid-content-inset` = `1 + 8 = 9 px`.
 
-`9 px` est une conséquence mesurable, jamais un nouveau niveau de spacing.
+`9 px` est une conséquence mesurable, jamais un nouveau niveau de spacing ni un
+token de rayon. L'override doit être posé sur la surface cible, pas sur un
+ancêtre dont les propriétés personnalisées pourraient se propager aux enfants.
+La valeur `LIQUID_MATERIAL.radius` est un plafond historique du modèle optique,
+pas le rayon de chaque surface ni le rôle hiérarchique choisi par l'hôte.
 Une surface Liquid n'ajoute ni bordure CSS de secours, ni box-shadow, ni
 pseudo-arête.
 
@@ -132,7 +144,11 @@ Contrat commun :
 
 - fond opaque ;
 - liseré réel unique de `1 px` ;
-- rayon `14 px` pour une coque normale, `10 px` pour une coque compacte ;
+- rayon choisi par rôle hiérarchique, indépendant du matériau : 18 px pour une
+  enveloppe indépendante, 10 px pour une surface interne/contrôle compact ;
+- sans override, les valeurs CSS historiques restent des fallbacks de
+  compatibilité (14 px pour certaines coques normales, 10 px pour les coques
+  compactes), pas des prescriptions de matériau ;
 - aucune double bordure, gradient local ou glow ;
 - ombre neutre seulement lorsque le contrat de la primitive la déclare ;
 - géométrie bordée entière.
@@ -150,8 +166,10 @@ persistant distinct de `pressed`, même si les deux pigments sont actuellement
 ### 3.3 Frost Overlay
 
 `DcFrostOverlay` est une petite surface bloquante Frost : base empilée, opacité
-`0.90`, rayon `14 px`, liseré unique et géométrie entière. Il n'est pas une
-lentille Liquid statique et ne reçoit aucune recette d'overlay applicative.
+`0.90`, liseré unique et géométrie entière. Son fallback historique de rayon
+reste `14 px` en l'absence d'override ; un consumer peut choisir le rôle 18 ou
+10 selon la hiérarchie. Il n'est pas une lentille Liquid statique et ne reçoit
+aucune recette d'overlay applicative.
 
 ### 3.4 Frost Action
 
@@ -161,7 +179,7 @@ lentille Liquid statique et ne reçoit aucune recette d'overlay applicative.
 Action icône standard :
 
 - coque `32 × 32 px` via `--dc-action-control-size` ;
-- rayon `14 px` ;
+- fallback historique `14 px` ; override possible par rôle hiérarchique ;
 - glyphe `20 × 20 px` ;
 - ombre `0 3px 8px` neutre ;
 - focus-visible par l'unique liseré Focus ;
@@ -170,7 +188,7 @@ Action icône standard :
 Action icône dense :
 
 - coque `32 × 32 px` via la hauteur compacte ;
-- rayon `10 px` ;
+- fallback `10 px`, également cohérent avec le rôle interne ;
 - même glyphe `20 × 20 px` ;
 - aucun scale spécifique.
 
@@ -186,9 +204,9 @@ générique ; ces deux sémantiques ne sont pas interchangeables.
 
 `DcField` stabilise :
 
-- `search` : hauteur `32 px` via `--dc-field-search-height`, rayon `14 px`, Compact, halo de focus propre ;
-- `text` : hauteur `32 px`, rayon `10 px`, largeur fournie par l'hôte ;
-- `number-dense` capacité 3 : `48 × 32 px`, rayon `10 px`, padding inline
+- `search` : hauteur `32 px` via `--dc-field-search-height`, fallback rayon `14 px` historique, Compact, halo de focus propre ;
+- `text` : hauteur `32 px`, fallback rayon `10 px`, largeur fournie par l'hôte ;
+- `number-dense` capacité 3 : `48 × 32 px`, fallback rayon `10 px`, padding inline
   `8 px`, valeur centrée, Compact et chiffres tabulaires.
 
 Le layout assure le centrage vertical ; un grand `line-height` n'est jamais un
@@ -207,7 +225,8 @@ Les templates assemblent les primitives sans créer de matériau :
 - `DcWorkspaceOverlay` : surface de travail Overlay.
 
 `DcMenuAction` mesure `34 px` de haut, emploie Compact, un glyphe optionnel
-de `20 px`, padding inline `8 px`, gap `8 px`, rayon `14 px` et les états
+de `20 px`, padding inline `8 px`, gap `8 px`, fallback rayon `14 px` historique
+(override hiérarchique opt-in) et les états
 idle/hover/focus-visible/pressed/disabled. Le mode destructif ne modifie que le
 foreground. Un sous-texte ou une fiche descriptive relève d'une autre famille.
 
@@ -347,13 +366,26 @@ Aucune variante combinatoire dédiée n'est créée.
 
 | Rôle | Token | Valeur |
 | --- | --- | --- |
-| Rayon Liquid | `--dc-radius-liquid` | `18 px` |
-| Rayon Frost normal | `--dc-radius-action` | `14 px` |
-| Rayon compact | `--dc-radius-compact` | `10 px` |
+| Enveloppe visuelle de niveau 1 / surface indépendante | `--dc-radius-envelope` | `18 px` |
+| Surface secondaire interne / contrôle compact | `--dc-radius-internal` | `10 px` |
+| Override hiérarchique d'une surface commune | `--dc-surface-radius` | référence à l'un des deux rôles ci-dessus |
+| Compatibilité Liquid historique | `--dc-radius-liquid` | alias de `--dc-radius-envelope` |
+| Compatibilité compacte historique | `--dc-radius-compact` | alias de `--dc-radius-internal` |
+| Compatibilité Action historique | `--dc-radius-action` | `14 px`, legacy uniquement |
 | Inset/séparation structurelle | `--dc-space-panel` | `8 px` |
 | Gap fonctionnel | `--dc-space-content` | `8 px` |
 | Bord Frost | `--dc-material-border-width` | `1 px` |
 | Inset visuel Rack | `--dc-space-compact-inset` | `3 px`, dérivé |
+
+Le matériau ne détermine jamais le rayon : Liquid ou Frost peuvent chacun
+utiliser 18 px ou 10 px selon le niveau visuel. Les consumers existants gardent
+leur fallback inchangé tant qu'ils n'optent pas pour `--dc-surface-radius`.
+`--dc-radius-action` reste disponible pour compatibilité, mais ne constitue
+plus un choix canonique pour du nouveau travail conformisé. Des valeurs comme
+`10 px − 1 px = 9 px` ou `18 px − 1 px = 17 px` peuvent être calculées
+localement lorsqu'une décoration suit réellement une arête intérieure ; ce
+sont des dérivations géométriques, pas de nouveaux tokens. Les pills et cercles
+restent des exceptions explicites.
 
 Les valeurs `4 px` appartiennent à une micro-géométrie nommée, pas à une
 échelle globale de spacing :
