@@ -8,8 +8,23 @@ test('DcCompactControl exposes only depth and selected contracts', () => {
   assert.ok(entry)
   assert.deepEqual(entry.allowedProps, ['type', 'depth'])
   assert.ok(entry.states.includes('selected'))
+  assert.ok(entry.states.includes('focus-visible'))
+  assert.ok(entry.foundationRefs.includes('focus'))
   assert.ok(entry.foundationRefs.includes('control-compact-height'))
   assert.ok(entry.foundationRefs.includes('type-compact'))
+})
+
+test('compact control focus-visible uses the canonical single Focus rim, including selected state', () => {
+  const material = readRepositoryFile('src/materials/frost.css')
+  const focus = [...material.matchAll(/\.dc-frost-compact-button:not\(\.frost-control\):not\(:disabled\):focus-visible\s*\{([^}]+)\}/g)]
+    .map((match) => match[1])
+    .find((block) => block.includes('outline:')) ?? ''
+  const selected = material.match(/\.dc-frost-compact-button:not\(\.frost-control\)\[aria-pressed='true'\]\s*\{([^}]+)\}/)?.[1] ?? ''
+  assert.match(focus, /outline: var\(--dc-material-border-width\) solid var\(--dc-gray-255-000\)/)
+  assert.match(focus, /outline-offset: calc\(-1 \* var\(--dc-material-border-width\)\)/)
+  assert.doesNotMatch(focus, /transform|inset|margin|padding/)
+  assert.match(selected, /box-shadow: none !important/)
+  assert.doesNotMatch(selected, /outline: none/)
 })
 
 test('compact control material owns stacked depth and aria-pressed selection', () => {

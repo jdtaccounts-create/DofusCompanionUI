@@ -6,6 +6,16 @@
 
 ## État du dépôt
 
+### Contrats partagés Search — 24 septembre 2026
+
+`DcCompactControl` expose désormais un focus clavier visible par un liseré
+intérieur du rôle Focus, stable et perceptible même en état sélectionné.
+`DcTooltip` reste une aide passive (`role="tooltip"`) mais reçoit les
+événements pointeur typés `pointerenter` / `pointerleave` : son hôte peut la
+maintenir ouverte pendant le passage du déclencheur à la surface. Cela
+n'introduit ni contenu interactif ni sémantique de popover. BuildPlanner devra
+adopter explicitement ce contrat côté hôte pour son état Search.
+
 ### Hiérarchie canonique des rayons — 23 septembre 2026
 
 Le contrat commun expose `--dc-radius-envelope` (18 px, enveloppe visuelle de
@@ -27,8 +37,9 @@ Le contrat `frost-tooltip` dispose de `createDcTooltipGeometry` et des calculs
 publics `snapDcTooltipSize` / `positionDcTooltip`. Source unique de mesure
 naturelle contrainte après fontes, dimensions ceil, position arrondie/clampée.
 L'hôte déclenche chaque refresh ; aucun listener ni migration automatique.
-`DcTooltip` et sa recette sont inchangés, sans nouveau token/variante. Les cas
-impossibles sans réduction retournent null ; aucune conformité n'est présumée
+La géométrie reste opt-in et distincte de la persistance au survol passif
+documentée ci-dessus ; aucun placement ni refresh automatique n'est ajouté.
+Les cas impossibles sans réduction retournent null ; aucune conformité n'est présumée
 pour les consumers qui n'ont pas opté pour cette capacité.
 Contrat et limites : [TOOLTIP_GEOMETRY.md](TOOLTIP_GEOMETRY.md).
 Validation locale :6/6 tests géométriques,117/117 tests UI ;90 boîtes runtime

@@ -69,9 +69,11 @@ quatre propriétés d'origine, sans modifier les autres styles ni le DOM.
 
 ## Compatibilité et preuves
 
-`DcTooltip.vue`, ses styles Frost et les anciens consumers ne changent pas.
-Importer l'API ou créer le contrôleur n'altère pas le rendu ; seule une mise
-à jour explicite écrit la géométrie. Typographie Body12/500/18, padding10/12,
+Ce contrat concerne uniquement la géométrie opt-in : il n'ajoute pas de
+placement ni de refresh automatique. Le contrat distinct de survol passif de
+`DcTooltip.vue` est décrit dans le Design System. Importer l'API ou créer le
+contrôleur n'altère pas la géométrie ; seule une mise à jour explicite l'écrit.
+Typographie Body12/500/18, padding10/12,
 bord1, rayon14, matériau, largeur/max-width, contenu et accessibilité restent
 leurs contrats existants. Aucune migration de composition hôte n'est implicite.
 

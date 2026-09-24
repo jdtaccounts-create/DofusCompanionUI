@@ -127,10 +127,20 @@ const actionTooltipVisible = ref<Record<string, boolean>>({
   dark: false,
   light: false,
 });
+type TooltipPresence = { trigger: boolean; surface: boolean; focus: boolean };
+const actionTooltipPresence = ref<Record<CatalogThemeId, TooltipPresence>>({
+  dark: { trigger: false, surface: false, focus: false },
+  light: { trigger: false, surface: false, focus: false },
+});
 const disabledTooltipVisible = ref<Record<string, boolean>>({
   dark: false,
   light: false,
 });
+const disabledTooltipPresence = ref<Record<CatalogThemeId, TooltipPresence>>({
+  dark: { trigger: false, surface: false, focus: false },
+  light: { trigger: false, surface: false, focus: false },
+});
+const tooltipCloseTimers = new Map<string, number>();
 const contextMenuOpen = ref<Record<string, boolean>>({
   dark: false,
   light: false,
@@ -145,6 +155,28 @@ function foundation(id: string) {
 }
 function foundationValue(entry: CatalogFoundation, themeId: "dark" | "light") {
   return themeId === "dark" ? entry.dark : entry.light;
+}
+function setTooltipPresence(
+  kind: "action" | "disabled",
+  themeId: CatalogThemeId,
+  part: keyof TooltipPresence,
+  present: boolean,
+) {
+  const presence = kind === "action" ? actionTooltipPresence.value : disabledTooltipPresence.value;
+  const visible = kind === "action" ? actionTooltipVisible.value : disabledTooltipVisible.value;
+  presence[themeId][part] = present;
+  const timerKey = `${kind}:${themeId}`;
+  const pending = tooltipCloseTimers.get(timerKey);
+  if (pending !== undefined) window.clearTimeout(pending);
+  if (present) {
+    visible[themeId] = true;
+    tooltipCloseTimers.delete(timerKey);
+    return;
+  }
+  tooltipCloseTimers.set(timerKey, window.setTimeout(() => {
+    if (!Object.values(presence[themeId]).some(Boolean)) visible[themeId] = false;
+    tooltipCloseTimers.delete(timerKey);
+  }, 0));
 }
 function propertyValue(
   property: CatalogFoundation["properties"][number],
@@ -1010,21 +1042,23 @@ function returnToComponent() {
                     ? `catalog-action-tooltip-${theme.id}`
                     : undefined
                 "
-                @pointerenter="actionTooltipVisible[theme.id] = true"
-                @pointerleave="actionTooltipVisible[theme.id] = false"
-                @focus="actionTooltipVisible[theme.id] = true"
-                @blur="actionTooltipVisible[theme.id] = false"
+                @pointerenter="setTooltipPresence('action', theme.id, 'trigger', true)"
+                @pointerleave="setTooltipPresence('action', theme.id, 'trigger', false)"
+                @focus="setTooltipPresence('action', theme.id, 'focus', true)"
+                @blur="setTooltipPresence('action', theme.id, 'focus', false)"
                 ><span class="material-icons">info</span></DcAction
               ><DcTooltip
                 v-if="actionTooltipVisible[theme.id]"
                 :id="`catalog-action-tooltip-${theme.id}`"
                 class="catalog-tooltip"
+                @pointerenter="setTooltipPresence('action', theme.id, 'surface', true)"
+                @pointerleave="setTooltipPresence('action', theme.id, 'surface', false)"
                 >Copie la valeur sélectionnée dans le presse-papiers.</DcTooltip
               ><span v-else>Survoler ou tabuler sur l’action.</span>
             </div>
             <template #states
               ><p>
-                Masquée / visible au survol ou au focus de l’appelant.
+                Persiste au survol du déclencheur ou de la surface ; reste passive.
               </p></template
             ></CatalogComponentCard
           ><CatalogComponentCard
@@ -1037,14 +1071,16 @@ function returnToComponent() {
             ><div class="catalog-tooltip-trigger">
               <span
                 class="catalog-disabled-tooltip-anchor"
-                @pointerenter="disabledTooltipVisible[theme.id] = true"
-                @pointerleave="disabledTooltipVisible[theme.id] = false"
+                @pointerenter="setTooltipPresence('disabled', theme.id, 'trigger', true)"
+                @pointerleave="setTooltipPresence('disabled', theme.id, 'trigger', false)"
                 ><DcAction disabled
                   ><span class="material-icons">save</span></DcAction
                 ></span
               ><DcTooltip
                 v-if="disabledTooltipVisible[theme.id]"
                 class="catalog-tooltip"
+                @pointerenter="setTooltipPresence('disabled', theme.id, 'surface', true)"
+                @pointerleave="setTooltipPresence('disabled', theme.id, 'surface', false)"
                 >Aucune modification à sauvegarder</DcTooltip
               ><span v-else>Survoler la zone disabled.</span>
             </div>

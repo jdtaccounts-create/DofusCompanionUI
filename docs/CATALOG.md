@@ -213,7 +213,9 @@ pour la limite de composition navigateur connue.
 exportés depuis l'entrée publique du package. Ils complètent `DcTooltip plain`
 sans nouvelle variante visuelle ni token. Mesure naturelle contrainte, ceil
 extérieur et coordonnées/clamp entiers ; l'hôte conserve contenu et ouverture.
-La primitive et les specimens existants restent inchangés sans appel explicite.
+La géométrie reste opt-in. Le specimen démontre séparément la persistance
+passive au survol du déclencheur et de la surface, sans appel explicite de
+géométrie.
 Voir [TOOLTIP_GEOMETRY.md](TOOLTIP_GEOMETRY.md) et les tests géométriques/runtime.
 
 ### Frost Field

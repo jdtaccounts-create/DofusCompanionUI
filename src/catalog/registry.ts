@@ -88,9 +88,9 @@ export const UI_CATALOG = [
   },
   {
     id: 'frost-compact-control', role: 'Contrôle compact', material: 'frost', status: 'stable',
-    variants: ['icon', 'tag'], allowedProps: ['type', 'depth'], tokenRefs: [...stateTransitionTokens, '--dc-control-compact-height', '--dc-radius-compact', '--dc-gray-024-243', '--dc-gray-030-240', '--dc-gray-050-230', '--dc-gray-040-235', '--dc-type-compact', '--dc-deemphasized-opacity'],
-    foundationRefs: [...stateTransitionFoundations, 'frost-base', 'frost-stacked-base', 'frost-selected-base', 'frost-rim', 'control-compact-height', 'radius-internal', 'radius-surface-role', 'material-border-width', 'type-compact', 'deemphasized-opacity'],
-    states: ['idle', 'selected', 'hover', 'disabled'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#36-controles-compacts',
+    variants: ['icon', 'tag'], allowedProps: ['type', 'depth'], tokenRefs: [...stateTransitionTokens, '--dc-control-compact-height', '--dc-radius-compact', '--dc-gray-024-243', '--dc-gray-030-240', '--dc-gray-050-230', '--dc-gray-040-235', '--dc-gray-255-000', '--dc-material-border-width', '--dc-type-compact', '--dc-deemphasized-opacity'],
+    foundationRefs: [...stateTransitionFoundations, 'frost-base', 'frost-stacked-base', 'frost-selected-base', 'frost-rim', 'control-compact-height', 'radius-internal', 'radius-surface-role', 'material-border-width', 'focus', 'type-compact', 'deemphasized-opacity'],
+    states: ['idle', 'selected', 'hover', 'focus-visible', 'disabled'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#36-controles-compacts',
     forbiddenCustomizations: ['hauteur non canonique', 'matériau local'],
   },
   {
@@ -103,7 +103,7 @@ export const UI_CATALOG = [
     id: 'frost-tooltip', role: 'Infobulle', material: 'frost', status: 'stable',
     variants: ['plain'], allowedProps: [], tokenRefs: commonTokens,
     foundationRefs: ['frost-base', 'frost-rim', 'radius-surface-role', 'material-border-width', 'type-body', 'integer-geometry'],
-    states: ['visible'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#38-infobulles',
+    states: ['visible', 'pointer-hover-persistent'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#38-infobulles',
     forbiddenCustomizations: ['position hors contrat', 'style métier local'],
   },
   {

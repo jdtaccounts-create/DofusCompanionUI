@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { positionDcTooltip, snapDcTooltipSize } from '../src/primitives/tooltipGeometry'
+import { UI_CATALOG_BY_ID } from '../src/catalog/registry'
 import { readRepositoryFile } from './helpers/repo'
 
 test('tooltip dimensions ceil outward, including fractional heights and even/odd widths', () => {
@@ -66,15 +67,23 @@ test('impossible fits and invalid inputs never masquerade as an in-bounds placem
   assert.throws(() => positionDcTooltip(anchor, { width: 40, height: 40 }, { ...bounds, right: Infinity }), RangeError)
 })
 
-test('tooltip geometry is public and explicitly opt-in, without changing the passive primitive or material', () => {
+test('tooltip geometry is public and explicitly opt-in without making the tooltip interactive', () => {
   const entry = readRepositoryFile('src/index.ts')
   const component = readRepositoryFile('src/primitives/DcTooltip.vue')
   const geometry = readRepositoryFile('src/primitives/tooltipGeometry.ts')
   const css = readRepositoryFile('src/materials/frost.css')
   assert.match(entry, /export \{ createDcTooltipGeometry, positionDcTooltip, snapDcTooltipSize,/)
   assert.doesNotMatch(component, /tooltipGeometry|onMounted|watch|ResizeObserver/)
-  assert.match(component, /class="dc-frost-tooltip dc-frost-panel" role="tooltip"/)
+  assert.match(component, /class="dc-frost-tooltip dc-frost-panel"\s+role="tooltip"/)
+  assert.match(component, /pointerenter: \[event: PointerEvent\]/)
+  assert.match(component, /pointerleave: \[event: PointerEvent\]/)
+  assert.match(component, /@pointerenter="emit\('pointerenter', \$event\)"/)
+  assert.match(component, /@pointerleave="emit\('pointerleave', \$event\)"/)
+  assert.doesNotMatch(component, /tabindex|<button|<a\s/)
   assert.doesNotMatch(geometry, /BuildPlanner|querySelector|addEventListener|contextMenuGeometry/)
   assert.match(css, /width: max-content;\s+max-width: min\(320px, calc\(100vw - 24px\)\);\s+padding: 10px 12px;/)
   assert.match(css, /font: var\(--dc-type-body\);/)
+  const tooltip = css.match(/\.dc-frost-tooltip:not\(\.frost-tooltip\)\s*\{([^}]+)\}/)?.[1] ?? ''
+  assert.match(tooltip, /pointer-events: auto/)
+  assert.deepEqual(UI_CATALOG_BY_ID.get('frost-tooltip')?.states.includes('pointer-hover-persistent'), true)
 })

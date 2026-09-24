@@ -239,7 +239,9 @@ des coques compactes. Il ne définit ni une ligne de contenu, ni une surface
 passive.
 
 - `DcCompactControl` : contrôle `32 px`, profondeur `base` ou `stacked`,
-  sélection persistante via `aria-pressed` ;
+  sélection persistante via `aria-pressed`, hover stable et focus-visible
+  clavier marqué par un unique liseré intérieur du pigment Focus. Le liseré
+  reste perceptible en état sélectionné et n'ajoute aucun déplacement ;
 - `DcCompactRack` : coque dérivée `38 px` (contrôle32 + 2×inset3), bord `1 px`, padding `2 px`, donc inset
   visuel dérivé `3 px` ;
 - `DcSegmentedChoice` : choix exclusif à N options égales, clavier roving,
@@ -254,6 +256,12 @@ géométrie correspond exactement au contrat peuvent y être placés.
 
 `DcTooltip` couvre l'aide simple. Elle emploie Frost, Body12/500/18, un seul
 liseré et le rayon normal. Le rôle Body garde sa line-box sur chaque ligne.
+La tooltip reste passive (`role="tooltip"`, sans contrôle, lien ou sémantique
+de popover), mais sa surface accepte le pointeur pour permettre le trajet depuis
+son déclencheur sans fermeture immédiate. Elle expose les événements typés
+`pointerenter` et `pointerleave` ; l'hôte conserve son affichage tant que le
+déclencheur ou la surface est survolé, et gère séparément son ouverture/clôture
+au focus clavier. La tooltip n'est pas focalisable.
 
 La capacité publique `createDcTooltipGeometry` possède la quantification de la
 boîte bordée finale : largeur/hauteur arrondies vers l'extérieur (`ceil`), puis
@@ -262,9 +270,10 @@ bornes entières. L'ancrage reste à8px de l'appelant ; un décentrage maximal d
 0,5px est accepté hors clamp. Les limites utilisables sont fournies par l'hôte,
 sans reprendre l'inset d'un menu contextuel. Aucune largeur fixe n'est créée.
 
-Cette capacité est **opt-in**, sans changement automatique de `DcTooltip`,
-de sa largeur/max-width, Body, padding10/12, bord1 ou rayon14. Le contrat entier
-ne signifie pas que les occurrences historiques sont migrées. L'hôte conserve
+Cette capacité géométrique est **opt-in** ; elle ne change pas automatiquement
+la largeur/max-width, Body, padding10/12, bord1 ou rayon14 de `DcTooltip`. La
+persistance au survol passif décrite plus haut est un contrat distinct. Le
+contrat entier ne signifie pas que les occurrences historiques sont migrées. L'hôte conserve
 contenu, déclencheur, ouverture, choix de l'ancre et notifications de refresh.
 L'API attend les fontes et remesure à chaque `update`, y compris après resize
 ou changement de contenu. Aucun listener global ni arrêt Tab n'est ajouté.

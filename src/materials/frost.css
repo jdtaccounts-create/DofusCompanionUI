@@ -43,7 +43,7 @@
   color: var(--dc-gray-245-005);
   background: var(--dc-gray-024-243);
   font: var(--dc-type-body);
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 /* DcAction stable : son pigment reste neutre et opaque. Il ne reçoit jamais
@@ -553,9 +553,13 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
 }
 
 .dc-frost-compact-button:not(.frost-control):not(:disabled):hover,
-.dc-frost-compact-button:not(.frost-control):focus-visible {
+.dc-frost-compact-button:not(.frost-control):not(:disabled):focus-visible {
   box-shadow: 0 3px 8px rgb(0 0 0 / 6%);
-  outline: none;
+}
+
+.dc-frost-compact-button:not(.frost-control):not(:disabled):focus-visible {
+  outline: var(--dc-material-border-width) solid var(--dc-gray-255-000);
+  outline-offset: calc(-1 * var(--dc-material-border-width));
 }
 
 .dc-frost-compact-button:not(.frost-control)[aria-pressed='true'] {
