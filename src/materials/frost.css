@@ -557,9 +557,11 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
   box-shadow: 0 3px 8px rgb(0 0 0 / 6%);
 }
 
-.dc-frost-compact-button:not(.frost-control):not(:disabled):focus-visible {
+.dc-frost-compact-button:not(:disabled):focus-visible {
+  /* Keep keyboard focus visible even when a host compatibility class opts out
+     of the shared Frost shell, and independent of selected-state box-shadow. */
   outline: var(--dc-material-border-width) solid var(--dc-gray-255-000);
-  outline-offset: calc(-1 * var(--dc-material-border-width));
+  outline-offset: 1px;
 }
 
 .dc-frost-compact-button:not(.frost-control)[aria-pressed='true'] {

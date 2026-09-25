@@ -313,7 +313,7 @@ export const UI_CATALOG_CONTRACTS: Record<string, readonly CatalogContractLine[]
     foundation('border', 'Épaisseur', 'material-border-width'),
     specific('shadow', 'Élévation', '0 3px 8px ; spécifique DcCompactControl. La sélection persistante annule l’ombre.'),
     foundation('interactive', 'Focus clavier', 'focus'),
-    specific('interactive', 'Indicateur Focus', 'Un liseré intérieur solid sur :focus-visible, sans déplacement ; reste visible quand aria-pressed=true et ne dépend pas de box-shadow.'),
+    specific('interactive', 'Indicateur Focus', 'Un outline extérieur solid de 1 px, décalé de 1 px, sur :focus-visible avec le pigment Focus canonique ; indépendant de box-shadow et des classes de compatibilité hôte, sans déplacement ; reste visible quand aria-pressed=true.'),
     foundation('interactive', 'Disabled — atténuation', 'deemphasized-opacity'),
     specific('interactive', 'Cursor light', 'Interdite sur le contrôle interactif.'),
     ...stateTransition,

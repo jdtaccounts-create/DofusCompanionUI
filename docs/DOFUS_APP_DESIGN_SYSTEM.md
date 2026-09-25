@@ -240,8 +240,10 @@ passive.
 
 - `DcCompactControl` : contrôle `32 px`, profondeur `base` ou `stacked`,
   sélection persistante via `aria-pressed`, hover stable et focus-visible
-  clavier marqué par un unique liseré intérieur du pigment Focus. Le liseré
-  reste perceptible en état sélectionné et n'ajoute aucun déplacement ;
+  clavier marqué par un unique outline extérieur solid de `1 px`, décalé de
+  `1 px`, avec le pigment Focus canonique (`--dc-gray-255-000`). Il reste
+  perceptible en état sélectionné, est indépendant de `box-shadow` et des
+  classes de compatibilité ajoutées par l'hôte, sans déplacement ;
 - `DcCompactRack` : coque dérivée `38 px` (contrôle32 + 2×inset3), bord `1 px`, padding `2 px`, donc inset
   visuel dérivé `3 px` ;
 - `DcSegmentedChoice` : choix exclusif à N options égales, clavier roving,

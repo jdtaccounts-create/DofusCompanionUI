@@ -14,17 +14,29 @@ test('DcCompactControl exposes only depth and selected contracts', () => {
   assert.ok(entry.foundationRefs.includes('type-compact'))
 })
 
-test('compact control focus-visible uses the canonical single Focus rim, including selected state', () => {
+test('compact control focus-visible uses an external canonical Focus outline, including host compatibility classes', () => {
   const material = readRepositoryFile('src/materials/frost.css')
-  const focus = [...material.matchAll(/\.dc-frost-compact-button:not\(\.frost-control\):not\(:disabled\):focus-visible\s*\{([^}]+)\}/g)]
-    .map((match) => match[1])
-    .find((block) => block.includes('outline:')) ?? ''
+  const focusRule = [...material.matchAll(/(^|\n)(\.dc-frost-compact-button:not\(:disabled\):focus-visible)\s*\{([^}]+)\}/g)]
+    .find((match) => match[3].includes('outline:'))
+  const focus = focusRule?.[3] ?? ''
   const selected = material.match(/\.dc-frost-compact-button:not\(\.frost-control\)\[aria-pressed='true'\]\s*\{([^}]+)\}/)?.[1] ?? ''
+  assert.ok(focusRule)
+  assert.doesNotMatch(focusRule[2], /\.not\(\.frost-control\)/)
   assert.match(focus, /outline: var\(--dc-material-border-width\) solid var\(--dc-gray-255-000\)/)
-  assert.match(focus, /outline-offset: calc\(-1 \* var\(--dc-material-border-width\)\)/)
+  assert.match(focus, /outline-offset: 1px/)
   assert.doesNotMatch(focus, /transform|inset|margin|padding/)
   assert.match(selected, /box-shadow: none !important/)
   assert.doesNotMatch(selected, /outline: none/)
+})
+
+test('rendered compact-control browser fixture covers both themes and selected focus', () => {
+  const runtime = readRepositoryFile('tests/browser/compact-control-focus.runtime.js')
+  assert.match(runtime, /for \(const theme of \['dark', 'light'\]\)/)
+  assert.match(runtime, /for \(const state of \['neutral', 'selected'\]\)/)
+  assert.match(runtime, /aria-pressed="true"/)
+  assert.match(runtime, /outlineWidth === '1px'/)
+  assert.match(runtime, /boxShadow === 'none'/)
+  assert.match(runtime, /boundingBox\(\)/)
 })
 
 test('compact control material owns stacked depth and aria-pressed selection', () => {

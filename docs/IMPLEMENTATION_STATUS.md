@@ -6,10 +6,12 @@
 
 ## État du dépôt
 
-### Contrats partagés Search — 24 septembre 2026
+### Contrats partagés Search — 25 septembre 2026
 
-`DcCompactControl` expose désormais un focus clavier visible par un liseré
-intérieur du rôle Focus, stable et perceptible même en état sélectionné.
+`DcCompactControl` expose désormais un focus clavier par un unique outline
+extérieur solid de 1 px, décalé de 1 px, du rôle Focus. Il ne dépend pas de
+`box-shadow` ni des classes de compatibilité ajoutées par l'hôte et reste visible
+en état sélectionné.
 `DcTooltip` reste une aide passive (`role="tooltip"`) mais reçoit les
 événements pointeur typés `pointerenter` / `pointerleave` : son hôte peut la
 maintenir ouverte pendant le passage du déclencheur à la surface. Cela
