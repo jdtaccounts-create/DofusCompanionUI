@@ -33,6 +33,17 @@ nouveau travail conformisé. Les dérivations locales telles que 10−1=9 ou
 ou d'application hôte n'est incluse ici, et aucune publication du package
 n'est faite.
 
+Une surface contextuelle directement rattachée à un objet invoquant conserve
+la famille géométrique de cet objet, même si elle est rendue en overlay ou dans
+un portal : la continuité du même objet perçu prime sur l'élévation technique.
+L'overlay seul ne choisit donc pas 18 px. Une aide attachée à un contrôle
+compact à 10 px reste à 10 px ; un détail perçu comme l'extension de sa carte
+conserve le rayon de cette carte. Une surface réellement autonome peut choisir
+18 px. Le consumer exprime ce choix via `--dc-surface-radius` ; aucune
+inférence automatique depuis le déclencheur n'est ajoutée. Le fallback 14 px
+de `DcTooltip` demeure une compatibilité sans opt-in, pas une cible canonique
+pour une occurrence conformisée. Aucun comportement runtime n'est modifié.
+
 ### Géométrie Tooltip — capacité commune opt-in, 14 septembre 2026
 
 Le contrat `frost-tooltip` dispose de `createDcTooltipGeometry` et des calculs

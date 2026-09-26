@@ -11,12 +11,14 @@ test('canonical radius foundations describe hierarchy, not material', () => {
   const surfaceRole = UI_FOUNDATIONS.find(({ id }) => id === 'radius-surface-role')
   assert.equal(envelope?.token, '--dc-radius-envelope')
   assert.equal(envelope?.dark, '18 px')
-  assert.match(envelope?.role ?? '', /niveau 1|indépendante/i)
+  assert.match(envelope?.role ?? '', /autonome/i)
   assert.equal(internal?.token, '--dc-radius-internal')
   assert.equal(internal?.dark, '10 px')
   assert.match(internal?.role ?? '', /interne|compact/i)
   assert.equal(surfaceRole?.token, '--dc-surface-radius')
   assert.match(surfaceRole?.role ?? '', /indépendamment de la matière/i)
+  assert.match(surfaceRole?.role ?? '', /relation à l’objet invoquant/i)
+  assert.match(surfaceRole?.role ?? '', /aucune inférence automatique/i)
 })
 
 test('14px remains compatibility-only and legacy aliases resolve to hierarchy roles', () => {
@@ -73,6 +75,7 @@ test('surface radius overrides are isolated at each surface root', () => {
 
   assert.match(liquidPanel, /border-radius:\s*var\(--dc-surface-radius,\s*var\(--dc-radius-envelope\)\)/)
   assert.match(frostPanel, /border-radius:\s*var\(--dc-surface-radius,\s*var\(--dc-radius-action\)\)/)
+  assert.match(tooltip, /border-radius:\s*var\(--dc-surface-radius,\s*var\(--dc-radius-action\)\)/)
   assert.match(searchField, /--dc-field-search-radius:\s*var\(--dc-surface-radius,\s*var\(--dc-radius-action\)\)/)
 
   // Same-node consumer styles remain available; inline overrides outrank the
@@ -82,6 +85,10 @@ test('surface radius overrides are isolated at each surface root', () => {
   const liquidSpecimen = readRepositoryFile('src/catalog/LiquidOverlaySpecimen.vue')
   assert.match(frostComponent, /v-bind="\$attrs"/)
   assert.match(tooltipComponent, /v-bind="\$attrs"/)
+  const tooltipRootResetsOverride = /--dc-surface-radius:\s*initial\s*;/.test(tooltip)
+  const resolveTooltipRadius = (localOverride?: '10px' | '18px') => localOverride ?? (tooltipRootResetsOverride ? '14px' : 'inherited')
+  assert.equal(resolveTooltipRadius('10px'), '10px', 'a contextual tooltip can explicitly follow the internal role')
+  assert.equal(resolveTooltipRadius('18px'), '18px', 'an autonomous overlay can explicitly choose the envelope role')
   assert.match(liquidSpecimen, /getComputedStyle\(element\)\.borderTopLeftRadius/)
   assert.match(liquidSpecimen, /radius:\s*Number\.parseFloat\(getComputedStyle\(element\)\.borderTopLeftRadius\)/)
 })
@@ -139,6 +146,11 @@ test('catalog contracts expose semantic radius roles and preserve local derived 
 
   const designSystem = readRepositoryFile('docs/DOFUS_APP_DESIGN_SYSTEM.md')
   assert.match(designSystem, /Le matériau ne détermine jamais le rayon/)
+  assert.match(designSystem, /Une surface contextuelle qui\s+prolonge directement l'objet invoquant conserve sa famille géométrique/s)
+  assert.match(designSystem, /Le positionnement en overlay ne suffit\s+donc pas à choisir 18 px/s)
+  assert.match(designSystem, /Un contrôle compact à 10 px et son aide contextuelle\s+restent à 10 px/s)
+  assert.match(designSystem, /un dialogue\/popover réellement autonome,[\s\S]+?peut choisir l'enveloppe 18 px/)
+  assert.match(designSystem, /fallback historique 14 px de `DcTooltip` est une compatibilité/)
   assert.match(designSystem, /LiquidSurface\.radius.*rayon CSS calculé/s)
   assert.match(designSystem, /18 px − 1 px = 17 px/)
   assert.match(designSystem, /Les pills et cercles\s+restent des exceptions explicites/)

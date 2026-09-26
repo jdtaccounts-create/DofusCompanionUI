@@ -87,3 +87,25 @@ test('tooltip geometry is public and explicitly opt-in without making the toolti
   assert.match(tooltip, /pointer-events: auto/)
   assert.deepEqual(UI_CATALOG_BY_ID.get('frost-tooltip')?.states.includes('pointer-hover-persistent'), true)
 })
+
+test('tooltip radius follows contextual surface relationships by consumer opt-in, not overlay or material', () => {
+  const designSystem = readRepositoryFile('docs/DOFUS_APP_DESIGN_SYSTEM.md')
+  const status = readRepositoryFile('docs/IMPLEMENTATION_STATUS.md')
+  const contracts = readRepositoryFile('src/catalog/contracts.ts')
+  const foundations = readRepositoryFile('src/catalog/foundations.ts')
+  const css = readRepositoryFile('src/materials/frost.css')
+  const theme = readRepositoryFile('src/tokens/theme.css')
+  const tooltipRule = css.match(/\.dc-frost-tooltip:not\(\.frost-tooltip\)\s*\{([^}]+)\}/)?.[1] ?? ''
+
+  assert.match(designSystem, /surface contextuelle qui\s+prolonge directement l'objet invoquant conserve sa famille géométrique/s)
+  assert.match(designSystem, /dialogue\/popover réellement autonome,[\s\S]+?peut choisir l'enveloppe 18 px/)
+  assert.match(designSystem, /consumer choisit explicitement le rôle avec `--dc-surface-radius`/)
+  assert.match(designSystem, /fallback historique 14 px de `DcTooltip` est une compatibilité/)
+  assert.match(status, /inférence automatique depuis le déclencheur n'est ajoutée/)
+  assert.match(contracts, /Le consumer choisit la famille de l’objet invoquant/)
+  assert.match(foundations, /id: 'radius-envelope'[\s\S]{0,320}autonome/)
+  assert.match(tooltipRule, /border-radius:\s*var\(--dc-surface-radius,\s*var\(--dc-radius-action\)\)/)
+  assert.match(theme, /--dc-radius-envelope:\s*18px/)
+  assert.match(theme, /--dc-radius-internal:\s*10px/)
+  assert.match(theme, /--dc-radius-action:\s*14px/)
+})

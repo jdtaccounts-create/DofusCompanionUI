@@ -167,9 +167,10 @@ persistant distinct de `pressed`, même si les deux pigments sont actuellement
 
 `DcFrostOverlay` est une petite surface bloquante Frost : base empilée, opacité
 `0.90`, liseré unique et géométrie entière. Son fallback historique de rayon
-reste `14 px` en l'absence d'override ; un consumer peut choisir le rôle 18 ou
-10 selon la hiérarchie. Il n'est pas une lentille Liquid statique et ne reçoit
-aucune recette d'overlay applicative.
+reste `14 px` en l'absence d'override ; un consumer choisit explicitement le
+rôle selon la hiérarchie et la relation à l'objet invoquant. Le seul fait
+d'être placé en overlay ne le promeut pas à 18 px. Il n'est pas une lentille
+Liquid statique et ne reçoit aucune recette d'overlay applicative.
 
 ### 3.4 Frost Action
 
@@ -256,8 +257,13 @@ géométrie correspond exactement au contrat peuvent y être placés.
 
 ### 3.8 Infobulles
 
-`DcTooltip` couvre l'aide simple. Elle emploie Frost, Body12/500/18, un seul
-liseré et le rayon normal. Le rôle Body garde sa line-box sur chaque ligne.
+`DcTooltip` couvre l'aide simple. Elle emploie Frost, Body12/500/18 et un seul
+liseré. Son rayon est choisi par le consumer selon le rôle de l'objet qu'elle
+prolonge ; son positionnement en overlay ne la promeut pas à 18 px. Une aide
+contextuelle suit la famille géométrique de son déclencheur (par exemple 10 px
+pour un contrôle compact à 10 px). Une surface réellement autonome peut
+consommer le rôle enveloppe à 18 px. Le rôle Body garde sa line-box sur chaque
+ligne.
 La tooltip reste passive (`role="tooltip"`, sans contrôle, lien ou sémantique
 de popover), mais sa surface accepte le pointeur pour permettre le trajet depuis
 son déclencheur sans fermeture immédiate. Elle expose les événements typés
@@ -273,8 +279,11 @@ bornes entières. L'ancrage reste à8px de l'appelant ; un décentrage maximal d
 sans reprendre l'inset d'un menu contextuel. Aucune largeur fixe n'est créée.
 
 Cette capacité géométrique est **opt-in** ; elle ne change pas automatiquement
-la largeur/max-width, Body, padding10/12, bord1 ou rayon14 de `DcTooltip`. La
-persistance au survol passif décrite plus haut est un contrat distinct. Le
+la largeur/max-width, Body, padding10/12, bord1 ou fallback historique 14 de
+`DcTooltip`. Ce 14 px est une compatibilité sans opt-in, pas une cible canonique
+pour une occurrence conformisée. Le choix entre les rôles 18/10 reste explicite
+chez le consumer : aucune inférence trigger→tooltip n'est faite par le package.
+La persistance au survol passif décrite plus haut est un contrat distinct. Le
 contrat entier ne signifie pas que les occurrences historiques sont migrées. L'hôte conserve
 contenu, déclencheur, ouverture, choix de l'ancre et notifications de refresh.
 L'API attend les fontes et remesure à chaque `update`, y compris après resize
@@ -377,7 +386,7 @@ Aucune variante combinatoire dédiée n'est créée.
 
 | Rôle | Token | Valeur |
 | --- | --- | --- |
-| Enveloppe visuelle de niveau 1 / surface indépendante | `--dc-radius-envelope` | `18 px` |
+| Enveloppe visuelle réellement autonome de niveau 1 | `--dc-radius-envelope` | `18 px` |
 | Surface secondaire interne / contrôle compact | `--dc-radius-internal` | `10 px` |
 | Override hiérarchique d'une surface commune | `--dc-surface-radius` | référence à l'un des deux rôles ci-dessus |
 | Compatibilité Liquid historique | `--dc-radius-liquid` | alias de `--dc-radius-envelope` |
@@ -389,10 +398,24 @@ Aucune variante combinatoire dédiée n'est créée.
 | Inset visuel Rack | `--dc-space-compact-inset` | `3 px`, dérivé |
 
 Le matériau ne détermine jamais le rayon : Liquid ou Frost peuvent chacun
-utiliser 18 px ou 10 px selon le niveau visuel. Les consumers existants gardent
-leur fallback inchangé tant qu'ils n'optent pas pour `--dc-surface-radius`.
+utiliser 18 px ou 10 px selon le niveau visuel. Une surface contextuelle qui
+prolonge directement l'objet invoquant conserve sa famille géométrique, même si
+elle est rendue en overlay ou dans un portal : la continuité du même objet
+perçu prime sur l'élévation technique. Le positionnement en overlay ne suffit
+donc pas à choisir 18 px. Un contrôle compact à 10 px et son aide contextuelle
+restent à 10 px ; un détail perçu comme le dépliage de la même carte conserve le
+rayon de cette carte. À l'inverse, un dialogue/popover réellement autonome,
+perçu comme un nouvel objet, peut choisir l'enveloppe 18 px. Cela ne prescrit
+aucune UX future de fiche riche.
+
+Le consumer choisit explicitement le rôle avec `--dc-surface-radius` ; le
+package ne déduit pas automatiquement le rayon depuis le déclencheur. Les
+consumers existants gardent leur fallback inchangé tant qu'ils n'optent pas
+pour `--dc-surface-radius`.
 `--dc-radius-action` reste disponible pour compatibilité, mais ne constitue
-plus un choix canonique pour du nouveau travail conformisé. Des valeurs comme
+plus un choix canonique pour du nouveau travail conformisé. En particulier, le
+fallback historique 14 px de `DcTooltip` est une compatibilité et non une cible
+pour les occurrences conformisées. Des valeurs comme
 `10 px − 1 px = 9 px` ou `18 px − 1 px = 17 px` peuvent être calculées
 localement lorsqu'une décoration suit réellement une arête intérieure ; ce
 sont des dérivations géométriques, pas de nouveaux tokens. Les pills et cercles
