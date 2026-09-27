@@ -524,6 +524,21 @@ Le reset CSS retire seulement les styles UA de bouton, pas ses comportements.
 Disabled, toggle, variantes de taille/ton et couleur visited distincte sont hors
 contrat v1 ; un besoin futur exige une décision dédiée, pas un style local.
 
+### 6.3 Surfaces actives bloquantes
+
+Une application peut créer sa pile opt-in avec `createDcActiveSurfaceStack`.
+Seule la surface bloquante supérieure possède l’interaction : Tab/Shift+Tab
+restent dans cette surface, Escape ferme au plus une couche (ou est consommé
+sans fermeture si elle le refuse), et les interactions/raccourcis des couches
+couvertes sont suspendus. Le focus entre selon la stratégie déclarée puis
+revient au déclencheur valide, un niveau plus bas, à la fermeture.
+
+Les tooltips passives restent hors de cette pile ; les overlays non bloquants
+ne deviennent pas automatiquement des modales. L’ordre est explicite,
+indépendant de l’élévation, des matériaux et des rayons. Les coques visuelles
+existantes ne montent pas cette capacité automatiquement.
+API, guards hôte, focus, portails et cleanup : [ACTIVE_SURFACES.md](ACTIVE_SURFACES.md).
+
 ## 7. Typographie B5 — rôles sémantiques
 
 Décision humaine canonique du 12 septembre 2026. Roboto, avec ses faces

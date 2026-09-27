@@ -6,6 +6,32 @@
 
 ## État du dépôt
 
+### Fondation de surfaces actives — 27 septembre 2026
+
+`createDcActiveSurfaceStack(document)` apporte une pile d’interaction possédée
+par l’application, explicitement opt-in. Elle centralise la propriété de la
+modale supérieure, Tab/Shift+Tab, Escape à couche unique, focus initial/retour,
+guards pointeur et raccourcis, racines portallées et cleanup. Les tooltips
+passives sont hors pile et les overlays non bloquants ne piègent pas le clavier.
+Le contrat d’interaction est distinct du registre des primitives visuelles :
+aucun matériau, token, composant, API visuelle ni consumer existant ne change.
+Playwright est une dépendance de développement pour les tests DOM réels,
+sans dépendance runtime nouvelle. API et limites : [ACTIVE_SURFACES.md](ACTIVE_SURFACES.md).
+La consommation et la certification de workflows hôtes restent à effectuer
+après le checkpoint partagé ; aucun checkpoint/publication n’est effectué ici.
+À l’introduction de la fondation, preuves locales : 14/14 tests DOM navigateur
+Edge, intégrés à la suite canonique 140/140 (126 existants + 14 nouveaux,
+aucun retrait ni skip), sous Node 24.
+Typecheck/build, validate/strict zéro erreur, boundaries et diff-check PASS.
+Rendu et consumers existants inchangés ; aucune QA visuelle humaine requise
+pour cette fondation d’interaction seule. Gate pré-commit et autorisation Git
+fraîche restent nécessaires avant checkpoint.
+Correctif de cycle pointeur : les gestes sans click (contextmenu, auxclick et
+pointercancel) libèrent maintenant leur guard après leur terminaison ou après
+la tâche suivant pointerup, tout en conservant l’anti-click-through. Les tests
+navigateur actifs passent 19/19 ; la suite correspondante passe 145/145, sans
+test supprimé ni ignoré.
+
 ### Contrats partagés Search — 25 septembre 2026
 
 `DcCompactControl` expose désormais un focus clavier par un unique outline

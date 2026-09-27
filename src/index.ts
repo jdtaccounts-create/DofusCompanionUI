@@ -1,4 +1,5 @@
 export * from './contracts'
+export { createDcActiveSurfaceStack, type DcActiveSurfaceStack, type DcActiveSurfaceOptions, type DcActiveSurfaceRegistration, type DcSurfaceElement, type DcSurfaceCloseReason } from './runtime/activeSurface'
 export { DC_GEOMETRY_CONTEXT_CLASS, DC_GEOMETRY_METRIC_PROPERTIES, type DcGeometryMetricProperty } from './compositions/geometryMetricsContract'
 export * from './liquid/contracts'
 export { LiquidGlassRenderer, MAX_DEVICE_PIXEL_RATIO, MAX_LIGHT_EMITTERS, MAX_LIQUID_LENSES, MAX_LIQUID_OCCLUDERS, compileLiquidProgram, liquidDevicePixelRatio, packLiquidEmitters, packLiquidOccluders, partitionLiquidOverlaySurfaces, packLiquidSurfaces } from './liquid/LiquidGlassRenderer'
