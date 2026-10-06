@@ -6,6 +6,15 @@
 
 ## État du dépôt
 
+### Référence publique du média principal d’item — 6 octobre 2026
+
+`--dc-item-media-primary-size-48` expose une référence géométrique de `48 px`
+dans `DC_GEOMETRY_METRIC_PROPERTIES`. Le package fournit uniquement cette
+valeur physique de référence ; la projection responsive appartient à chaque
+hôte. Cette fondation ne définit ni une taille universelle de toutes les images
+d’item, ni un token Search, ni une échelle média. Aucune autre taille n’est
+introduite ; chacune nécessitera sa propre validation.
+
 ### Fondation de surfaces actives — 27 septembre 2026
 
 `createDcActiveSurfaceStack(document)` apporte une pile d’interaction possédée

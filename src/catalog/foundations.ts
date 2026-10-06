@@ -249,6 +249,10 @@ export const UI_FOUNDATIONS: readonly CatalogFoundation[] = [
     sourceName: 'Géométrie compacte', sourceReference: 'tokens/theme.css · Design System § 3.B', properties: [{ label: 'Hauteur extérieure', dark: '32 px' }, { label: 'Portée', dark: 'DcCompactControl, DcSegmentedChoice, DcCompactLabeledNumber, DcField text / number dense, DcAction icon dense et DcAction text compact coloré' }, { label: 'Compatibilité', dark: '--dc-field-number-dense-height reste un alias de compatibilité, sans valeur physique propre' }],
   },
   {
+    id: 'item-media-primary-size-48', category: 'Règles de géométrie', name: 'Média principal d’item — référence 48', token: '--dc-item-media-primary-size-48', dark: '48 px', light: '48 px', role: 'Référence géométrique validée pour un média principal d’item.', scope: 'Métrique de taille uniquement ; ne définit ni toutes les images d’item, ni une échelle de médias, ni un consumer particulier.', status: 'stable',
+    sourceName: 'Géométrie de média item', sourceReference: 'tokens/theme.css · Design System § 5', properties: [{ label: 'Taille de référence', dark: '48 px' }, { label: 'Projection', dark: 'Résolue par l’hôte via le contrat géométrique public' }, { label: 'Portée', dark: 'Les autres tailles nécessitent leur propre validation' }],
+  },
+  {
     id: 'radius-envelope', category: 'Rayons et bordures', name: 'Rayon d’enveloppe de niveau 1', token: '--dc-radius-envelope', dark: '18 px', light: '18 px', role: 'Enveloppe visuelle réellement autonome de niveau 1, quel que soit son matériau ; un overlay contextuel ne devient pas autonome par son seul mode de rendu.', scope: 'Rôle hiérarchique commun', status: 'stable',
     sourceName: 'Hiérarchie visuelle des rayons', sourceReference: 'tokens/theme.css · Design System § 5', properties: [{ label: 'Rayon de référence', dark: '18 px' }, { label: 'Sélection', dark: 'Hiérarchie de surface, jamais matériau' }], specimen: { kind: 'radius' },
   },

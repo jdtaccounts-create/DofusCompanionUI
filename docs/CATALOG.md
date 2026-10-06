@@ -296,3 +296,8 @@ et ne deviennent pas automatiquement des fondations.
 Les valeurs géométriques sont données à la référence1. La projection d’hôte
 est décrite dans [GEOMETRY_METRICS.md](GEOMETRY_METRICS.md) ; aucune politique
 responsive ou dimension produit n’appartient au catalogue.
+
+La fondation `item-media-primary-size-48` relie le token public
+`--dc-item-media-primary-size-48` à la référence `48 px` d’un média principal
+d’item. Elle n’universalise pas les dimensions d’image et n’ajoute aucune autre
+taille aux fondations communes.

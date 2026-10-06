@@ -13,6 +13,10 @@ test('geometry projection has one CSS source per reference metric and excludes m
     assert.ok(Number(declarations[0]![1]) > 0, property)
     assert.doesNotMatch(property, /material|radius|liquid|frost|gray|focus|scroll|state/)
   }
+  const itemMediaMetrics = DC_GEOMETRY_METRIC_PROPERTIES.filter(property => property.startsWith('--dc-item-media-'))
+  assert.deepEqual(itemMediaMetrics, ['--dc-item-media-primary-size-48'])
+  assert.match(css, /--dc-item-media-primary-size-48:\s*48px;/)
+  assert.equal((css.match(/--dc-item-media-primary-size-48:\s*48px;/g) ?? []).length, 1)
   assert.match(entry, /DC_GEOMETRY_CONTEXT_CLASS, DC_GEOMETRY_METRIC_PROPERTIES/)
   assert.equal(DC_GEOMETRY_CONTEXT_CLASS, 'dc-geometry-context')
   const b5Metrics = [
@@ -41,6 +45,24 @@ test('geometry projection has one CSS source per reference metric and excludes m
   assert.match(css, /--dc-space-panel: 8px;/)
   assert.match(css, /--dc-material-border-width: 1px;/)
   assert.match(css, /--dc-scroll-edge-fade-depth: 32px;/)
+})
+
+test('primary item media 48 is a public reference metric, not an image-size scale', () => {
+  const foundation = readRepositoryFile('src/catalog/foundations.ts')
+  const designSystem = readRepositoryFile('docs/DOFUS_APP_DESIGN_SYSTEM.md')
+  const geometryDocs = readRepositoryFile('docs/GEOMETRY_METRICS.md')
+  const catalogDocs = readRepositoryFile('docs/CATALOG.md')
+  const implementationStatus = readRepositoryFile('docs/IMPLEMENTATION_STATUS.md')
+
+  assert.ok(DC_GEOMETRY_METRIC_PROPERTIES.includes('--dc-item-media-primary-size-48'))
+  assert.match(foundation, /id: 'item-media-primary-size-48'[\s\S]{0,420}Référence géométrique validée pour un média principal d’item/)
+  assert.match(foundation, /Les autres tailles nécessitent leur propre validation/)
+  for (const document of [designSystem, geometryDocs, catalogDocs, implementationStatus]) {
+    assert.match(document, /--dc-item-media-primary-size-48/)
+    assert.match(document, /48 ?px/)
+  }
+  assert.match(designSystem, /ne définit ni toutes les images[\s\S]*?ni une taille Search[\s\S]*?ni une échelle complète de médias/)
+  assert.doesNotMatch(designSystem, /--dc-item-media-(?:32|52|58|62|64)/)
 })
 
 test('geometry context recalculates aliases without overriding typography roles or materials', () => {

@@ -16,6 +16,12 @@ Pas de `transform:scale`, de zoom, de viewport, de dimension produit, de
 remainder ou de politique responsive dans le package. Les dérivations du
 template restent des sommes des métriques reçues.
 
+`--dc-item-media-primary-size-48` expose la référence `48 px` d’un média
+principal d’item. C’est une métrique de taille publique, ni un token Search,
+ni une taille universelle de toutes les images, ni une échelle de médias. La
+projection reste du ressort de chaque hôte ; toute autre taille nécessite sa
+propre validation.
+
 ## Typographie : référence et projection physique
 
 Décision humaine B5 du 12 septembre 2026 : chaque rôle possède sa taille et

@@ -81,6 +81,9 @@
      de 32 px, indépendamment de la primitive qui la consomme. */
   --dc-control-compact-height: 32px;
   --dc-field-search-height: 32px;
+  /* Validated reference for a primary item-media role. This is neither a
+     universal item-image size nor a responsive projection. */
+  --dc-item-media-primary-size-48: 48px;
   /* Le rack contient un contrôle compact et deux insets extérieurs de 3 px.
      Le bord physique est crédité dans le padding, jamais mis à l'échelle. */
   /* Alias de compatibilité DcField number dense : seule la capacité 3 est

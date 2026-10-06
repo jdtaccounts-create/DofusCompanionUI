@@ -14,6 +14,7 @@ export const DC_GEOMETRY_METRIC_PROPERTIES = [
   '--dc-type-content-multiline-line-box', '--dc-type-label-multiline-line-box',
   '--dc-action-control-size', '--dc-action-icon-size',
   '--dc-control-compact-height', '--dc-field-search-height',
+  '--dc-item-media-primary-size-48',
   '--dc-field-number-dense-capacity-3-width', '--dc-field-number-dense-padding-inline',
   '--dc-action-text-padding-inline', '--dc-menu-action-padding-inline',
   '--dc-dense-inline-gap', '--dc-dense-row-gap',

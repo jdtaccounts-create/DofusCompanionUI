@@ -397,6 +397,13 @@ Aucune variante combinatoire dédiée n'est créée.
 | Bord Frost | `--dc-material-border-width` | `1 px` |
 | Inset visuel Rack | `--dc-space-compact-inset` | `3 px`, dérivé |
 
+`--dc-item-media-primary-size-48` est la référence géométrique publique de
+`48 px` pour un média principal d’item. Elle ne définit ni toutes les images
+d’item, ni une taille Search, ni une échelle complète de médias ou une
+obligation pour chaque surface. Une autre taille de média ne peut être ajoutée
+qu’après sa propre validation. L’application hôte conserve la responsabilité
+de la projection responsive.
+
 Le matériau ne détermine jamais le rayon : Liquid ou Frost peuvent chacun
 utiliser 18 px ou 10 px selon le niveau visuel. Une surface contextuelle qui
 prolonge directement l'objet invoquant conserve sa famille géométrique, même si
