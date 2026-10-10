@@ -118,6 +118,10 @@ const selectedCompact = ref<Record<string, boolean>>({
   dark: true,
   light: true,
 });
+const selectedSurface = ref<Record<CatalogThemeId, boolean>>({ dark: false, light: true });
+function toggleSelectedSurface(themeId: CatalogThemeId) {
+  selectedSurface.value[themeId] = !selectedSurface.value[themeId];
+}
 const catalogSearchQuery = ref<Record<string, string>>({ dark: "", light: "" });
 const catalogDenseNumber = ref<Record<string, string>>({ dark: "995", light: "995" });
 const catalogTextField = ref<Record<CatalogThemeId, string>>({ dark: "Texte d’exemple", light: "Texte d’exemple" });
@@ -237,6 +241,7 @@ function returnToComponent() {
         <a href="#catalog-foundations">Fondations</a
         ><a href="#catalog-dark-materials">Matériaux</a
         ><a href="#catalog-dark-frost-accent-lab">Frost accentué</a
+        ><a href="#catalog-dark-frost-selectable">Frost sélectionnable · expérimental</a
         ><a href="#catalog-dark-actions">Actions</a
         ><a href="#catalog-dark-controls">Champs et contrôles</a
         ><a href="#catalog-dark-scroll">Scroll</a
@@ -583,6 +588,58 @@ function returnToComponent() {
           <strong>Émission extérieure</strong>
           <span>Non représentée volontairement : la primitive expose des marqueurs et couleurs d’émetteur génériques au renderer partagé. Un preset peut projeter ses couleurs spatiales sans modifier portée ni intensité ; ces paramètres appartiennent exclusivement au renderer. Aucun glow ou faux halo extérieur n’est créé en CSS.</span>
         </div>
+      </section>
+      <section :id="`catalog-${theme.id}-frost-selectable`" class="catalog-section" :data-dc-theme="theme.id">
+        <header class="catalog-section-heading">
+          <div>
+            <p class="catalog-eyebrow">CONTRAT EXPÉRIMENTAL · QA HUMAINE REQUISE</p>
+            <h3>Surface Frost neutre à sélection persistante</h3>
+          </div>
+          <p>Extension contrôlée de DcColoredFrost. Le contenu et les dimensions viennent du consumer ; aucun layout métier n’est inclus.</p>
+        </header>
+        <CatalogComponentCard
+          :id="`component-frost-selectable-surface-${theme.id}`"
+          component-id="frost-selectable-surface"
+          contract-id="frostSelectableSurface"
+          :theme-id="theme.id"
+          name="Surface Frost sélectionnable — expérimental"
+          specimen-label="QA humaine en attente"
+          @foundation-navigate="navigateFoundation"
+        >
+          <div class="catalog-selectable-demo">
+            <DcColoredFrost
+              selectable
+              pressable
+              :selected="selectedSurface[theme.id]"
+              class="catalog-selectable-surface"
+              aria-describedby="catalog-selectable-surface-description"
+              @click="toggleSelectedSurface(theme.id)"
+            >
+              <span class="catalog-selectable-media" aria-hidden="true">48</span>
+              <span class="catalog-selectable-copy">
+                <strong>Surface de démonstration</strong>
+                <span>Contenu générique · métadonnée</span>
+              </span>
+            </DcColoredFrost>
+            <p id="catalog-selectable-surface-description">Exemple générique de surface sélectionnable, sans contenu métier.</p>
+            <DcColoredFrost
+              selectable
+              selected
+              disabled
+              class="catalog-selectable-surface catalog-selectable-surface--disabled"
+              aria-label="Surface sélectionnée et désactivée — spécimen"
+            >
+              <span class="catalog-selectable-media" aria-hidden="true">48</span>
+              <span class="catalog-selectable-copy">
+                <strong>Exemple désactivé</strong>
+                <span>Selected reste distinct de disabled</span>
+              </span>
+            </DcColoredFrost>
+          </div>
+          <template #states>
+            <p>Tabuler, puis activer avec Entrée/Espace : le parent contrôle aria-pressed. Le relâchement du pressed ne perd pas la sélection.</p>
+          </template>
+        </CatalogComponentCard>
       </section>
       <section :id="`catalog-${theme.id}-actions`" class="catalog-section">
         <header class="catalog-section-heading">
@@ -1656,6 +1713,38 @@ function returnToComponent() {
   font: var(--dc-type-compact);
   cursor: pointer;
 }
+.catalog-selectable-demo {
+  display: grid;
+  max-width: 480px;
+  gap: var(--dc-space-content);
+}
+.catalog-selectable-surface {
+  display: grid;
+  grid-template-columns: var(--dc-item-media-primary-size-48) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--dc-space-content);
+  padding: var(--dc-space-content);
+  text-align: start;
+  font: var(--dc-type-body);
+}
+.catalog-selectable-media {
+  display: grid;
+  inline-size: var(--dc-item-media-primary-size-48);
+  block-size: var(--dc-item-media-primary-size-48);
+  place-items: center;
+  border-radius: var(--dc-radius-internal);
+  background: var(--dc-gray-030-240);
+  color: var(--dc-gray-165-045);
+  font: var(--dc-type-compact);
+}
+.catalog-selectable-copy {
+  display: grid;
+  gap: var(--dc-dense-row-gap);
+}
+.catalog-selectable-copy strong { font: var(--dc-type-heading); }
+.catalog-selectable-copy > span { color: var(--dc-gray-165-045); font: var(--dc-type-body); }
+.catalog-selectable-demo > p { margin: 0; color: var(--dc-gray-165-045); font: var(--dc-type-body); }
+.catalog-selectable-surface--disabled { cursor: not-allowed; }
 .catalog-accent-lab-card p,
 .catalog-accent-lab-notice {
   margin: 0;

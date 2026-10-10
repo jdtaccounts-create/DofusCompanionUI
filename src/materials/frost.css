@@ -661,6 +661,24 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
   --dc-frost-colored-emitter-radius: var(--dc-surface-radius, var(--dc-radius-internal));
 }
 
+/* Sélection persistante opt-in : une surface neutre garde sa coque Frost et
+   reçoit uniquement le pigment de sélection déjà partagé avec le contrôle
+   compact. La géométrie reste entièrement fournie par le consumer. */
+.dc-frost-colored--selectable:not(.frost-colored) {
+  appearance: none;
+  cursor: pointer;
+  text-align: inherit;
+}
+
+.dc-frost-colored--selectable:not(.frost-colored):disabled {
+  cursor: not-allowed;
+  opacity: var(--dc-deemphasized-opacity);
+}
+
+.dc-frost-colored--selectable.dc-frost-colored--selected:not(.frost-colored):not(.dc-frost-colored--accented):not(.dc-frost-colored--danger) {
+  background: var(--dc-gray-050-230);
+}
+
 /* Pression neutre opt-in : même pigment transitoire que DcAction, sans
    reprendre sa géométrie ni créer une sélection persistante. Les profils
    accentués et Danger conservent exclusivement leur propre intensification. */

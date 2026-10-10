@@ -164,10 +164,10 @@ publié.
 
 ## Registre commun
 
-`src/catalog/registry.ts` contient **22 entrées** :
+`src/catalog/registry.ts` contient **23 entrées** :
 
 - **21 STABLE** ;
-- **1 EXPERIMENTAL** : `item-card`.
+- **2 EXPERIMENTAL** : `frost-selectable-surface` et `item-card`.
 
 Entrées stables :
 
@@ -194,8 +194,21 @@ Entrées stables :
 21. `inline-action`
 
 `src/catalog/runtimeCertification.ts` dérive **21 cibles runtime**, une pour
-chaque entrée stable. `item-card` est volontairement exclu : son statut ne
-publie ni API, ni géométrie, ni recette.
+chaque entrée stable. `frost-selectable-surface` et `item-card` sont
+volontairement exclus : leur statut ne les promeut pas comme contrats stables.
+
+### Surface Frost sélectionnable — EXPERIMENTAL
+
+`DcColoredFrost` expose l’opt-in `selectable` avec `selected` contrôlé par le
+parent. Il rend un `button type="button"` natif et synchronise `aria-pressed` ;
+dimensions et composition restent celles de l’hôte. La sélection neutre
+réutilise `--dc-gray-050-230` et le rayon interne10 par défaut, tandis que les
+profils accentués gardent leur identité. `pressed` reste transitoire et
+distinct de `selected` ; `disabled` reste natif et indépendant.
+
+Cette variante demeure EXPERIMENTAL en attente de QA visuelle humaine. Elle
+n’est ni une cible runtime stable ni une intégration consommateur. Aucun
+BuildPlanner ou repin n’est inclus.
 
 ## Contrats stables présents
 
@@ -209,8 +222,11 @@ publie ni API, ni géométrie, ni recette.
 - capacité du contrat `DcColoredFrost` existant : pressed neutre explicitement
   `pressable`, pigment `--dc-gray-050-230` et transitions courtes communes.
   Neutre passif, repos/hover/focus et pressed accent/Danger inchangés ; aucune
-  sélection persistante, nouvelle API ou promotion item-card. Specimens
+  promotion du contrat stable ni de `item-card`. Specimens
   génériques A2/A3 sombre/clair pour la validation perceptuelle humaine ;
+- une nouvelle API `selectable` / `selected` existe uniquement comme variante
+  EXPERIMENTAL `frost-selectable-surface` ; sa QA visuelle humaine et sa
+  promotion restent en attente ;
 - thèmes sombre et clair et palette grise canonique.
 
 ### Primitives et templates

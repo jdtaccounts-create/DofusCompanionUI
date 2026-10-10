@@ -135,6 +135,13 @@ export const UI_CATALOG = [
     forbiddenCustomizations: ['glow CSS coloré extérieur', 'cursor light', 'pressed sur un toggle persistant', 'portée ou intensité de lumière locale', 'normalisation locale multi-émetteur', 'couleur calculée dans le moteur Liquid', 'vocabulaire métier dans le package commun', 'gap ou géométrie de consommateur dans le matériau'],
   },
   {
+    id: 'frost-selectable-surface', role: 'Surface Frost neutre à sélection persistante', material: 'frost-colored', status: 'experimental',
+    variants: ['neutral-selectable-intrinsic'], allowedProps: ['selectable', 'selected', 'pressed', 'pressable', 'radius'], tokenRefs: [...stateTransitionTokens, '--dc-gray-024-243', '--dc-gray-050-230', '--dc-frost-colored-base', '--dc-gray-040-235', '--dc-gray-255-000', '--dc-deemphasized-opacity', '--dc-surface-radius', '--dc-radius-action', '--dc-radius-internal', '--dc-material-border-width'],
+    foundationRefs: [...stateTransitionFoundations, 'frost-base', 'frost-selected-base', 'frost-rim', 'focus', 'deemphasized-opacity', 'radius-surface-role', 'radius-internal', 'material-border-width'],
+    states: ['neutral-unselected', 'neutral-selected-controlled', 'hover-visually-stable', 'pressed-transient', 'focus-visible', 'disabled-native', 'intrinsic-consumer-geometry'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#4-frost-colorés',
+    forbiddenCustomizations: ['selection interne non contrôlée', 'pressed interprété comme selected', 'selected interprété comme disabled', 'fixe 32 px ou géométrie carrée', 'profil métier ou couleur locale', 'contrôle interactif imbriqué', 'promotion stable avant QA humaine'],
+  },
+  {
     id: 'item-card', role: 'Carte complète d’item', material: 'frost', status: 'experimental',
     variants: [], allowedProps: [], tokenRefs: commonTokens,
     foundationRefs: [],

@@ -17,8 +17,8 @@ composant + variantes + états
 → point d'implémentation
 ```
 
-Le registre contient actuellement **22 entrées** : **21 stable** et
-**1 experimental**. La matrice contient donc **21 cibles stables**. Elle ne
+Le registre contient actuellement **23 entrées** : **21 stable** et
+**2 experimental**. La matrice contient donc **21 cibles stables**. Elle ne
 certifie pas les compositions ou occurrences d'une application consommatrice.
 
 Une fondation déclarée dans une fiche exprime une consommation attendue. La
@@ -46,6 +46,7 @@ catalogue ne suffit pas à lui seul.
 | `dense-stat-line` | Composition | stable | Ligne icon-first à capacités et densités bornées. |
 | `dense-stat-readout` | Composition | stable | Grille dense à N colonnes qui assemble des lignes de statistique. |
 | `frost-colored` | Frost coloré | stable | Profils résolus, niveaux tinted/asserted, pressed et Danger. |
+| `frost-selectable-surface` | Frost coloré neutre | experimental | Extension opt-in de `DcColoredFrost` : bouton natif, sélection persistante contrôlée et dimensions intrinsèques ; QA humaine requise avant promotion. |
 | `item-card` | Frost | experimental | Sujet réservé, sans API ni recette canonique. |
 | `context-menu` | Liquid Overlay | stable | Menu contextuel contrôlé à taille entière. |
 | `menu-action` | Frost | stable | Ligne d'action compacte ponctuelle de menu. |

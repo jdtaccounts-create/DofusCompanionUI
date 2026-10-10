@@ -328,6 +328,57 @@ toggle appartiennent à l'hôte. Les surfaces accentuées et Danger conservent
 leur intensification historique, y compris le `pressed` contrôlé sans
 `pressable`. Cette capacité ne crée aucune nouvelle famille de carte.
 
+### Sélection persistante neutre — EXPERIMENTAL
+
+Une surface Frost neutre à taille intrinsèque peut activer l’extension
+expérimentale de `DcColoredFrost` :
+
+```vue
+<DcColoredFrost
+  selectable
+  :selected="selected"
+  aria-label="Surface de démonstration"
+  aria-describedby="surface-description"
+  @click="selected = !selected"
+>
+  <!-- contenu et géométrie appartenant au consumer -->
+</DcColoredFrost>
+```
+
+`selectable` active un vrai `button type="button"`; `selected` est fourni et
+mis à jour par le parent, puis reflété dans `aria-pressed`. Les attributs natifs
+`aria-label`, `aria-labelledby`, `aria-describedby`, `disabled` et les
+événements sont transmis au bouton. Enter/Espace et Tab/Shift+Tab restent
+nativement disponibles. Le contenu du bouton ne doit pas contenir d’autre
+contrôle interactif.
+
+Le Frost neutre non sélectionné garde `--dc-frost-base`. Selected persistant
+emploie seulement le pigment canonique `--dc-gray-050-230` déjà partagé avec
+la sélection compacte et le pressed neutre ; aucun pigment ni rayon nouveau
+n’est ajouté. Cette variante choisit par défaut le rayon interne canonique
+10 px ; la prop de rayon déjà disponible ne permet qu’un opt-in explicite vers
+le fallback Action historique. Si l’hôte fournit un profil accentué, son identité colorimétrique
+reste prioritaire et n’est pas remplacée par le fond neutre sélectionné.
+
+`selected` est durable et indépendant de `pressed`, `hover`, `focus-visible`
+et `disabled`. `pressed` reste un feedback transitoire ; le relâchement ne
+change pas `selected`. `disabled` empêche l’activation native sans signifier
+sélection. La coque garde Frost, son liseré unique et le Focus partagé.
+Largeur, hauteur, ratio, padding, contenu et composition interne sont fournis
+par le consumer : l’extension n’impose ni 32 px, ni carré, ni layout de carte
+métier.
+
+`DcCompactControl` porte déjà selected neutre mais impose le contrat d’un
+contrôle compact de 32 px. `DcFrostPanel` est passif. `DcColoredFrost` stable
+fournissait pressed neutre opt-in, mais ni sélection persistante ni sémantique
+toggle. Cette variante reste **EXPERIMENTAL** jusqu’à validation visuelle
+humaine ; elle n’est pas encore un contrat stable ni une intégration
+consommateur certifiée.
+
+Pour demander également le feedback momentané de pression, l’hôte opt-in à
+`pressable` séparément. Ce feedback peut partager le même pigment neutre, mais
+il ne modifie jamais la valeur `selected` contrôlée par le parent.
+
 ### Niveaux
 
 - `tinted` : base colorée opaque, radial mono, liseré Frost neutre, aucune
