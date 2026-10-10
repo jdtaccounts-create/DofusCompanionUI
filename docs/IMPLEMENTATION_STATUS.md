@@ -6,6 +6,39 @@
 
 ## État du dépôt
 
+### Correctif des coins Frost colorés tinted — 10 octobre 2026
+
+Le preset-gradient peignait son liseré accentué `border-box`, y compris sa
+sous-couche blanche opaque, sous la bordure neutre de `tinted`. L'anticrénelage
+des coins révélait cette peinture superflue. Dans `src/materials/frost.css`,
+`--dc-frost-colored-preset-rim` est désormais réinitialisé localement à `none`
+et sa recette historique complète est réservée à `asserted`. Le champ coloré
+`padding-box`, les pigments, le rayon et la bordure neutre restent inchangés ;
+la sous-couche blanche de `asserted` n'est pas supprimée.
+
+Deux tests navigateur durables complètent la suite : comparaison PNG des quatre
+coins avec un témoin indépendant champ/bordure neutre, puis contrôle des six
+états preset tinted/asserted, set-dominant tinted/asserted et neutre
+sélectionné/non sélectionné, en sombre et clair. Hover, pression native, Focus,
+disabled, `aria-pressed`, transition et géométrie fixe sont vérifiés. Le test
+raster échoue avant correction (écart maximal 52/255 sombre, 36/255 clair) et
+passe après : aucun pixel au-delà de la tolérance de quantification/AA de 2/255.
+Les captures comparables restent dans les artefacts temporaires de test, hors
+package. La comparaison avant/après conserve exactement les pixels des cinq
+autres états au repos et du champ intérieur tinted.
+
+Preuves : Edge et specimen partagé dans une session Tauri/WebView2 isolée
+154.0.4258.62, DPR 1, zoom 1. Les quatre coins natifs correspondent au témoin
+neutre en sombre/clair et les cinq autres états restent raster-identiques.
+Ce contrôle natif du specimen n'est pas une QA humaine du consumer : le repin
+et la revue Tauri de l'application restent à effectuer après publication.
+Aucun consumer, API, token, pigment, renderer Liquid ou configuration permanente
+n'est modifié. Le contrat de sélection persistante reste **EXPERIMENTAL**.
+Validation locale : ciblés 19/19, suite canonique 150/150 (148 existants + 2,
+aucun retrait/skip), build/typecheck, pack:check, validate/strict zéro erreur,
+boundaries et diff-check PASS. Audit pré-commit partagé encore à réaliser ;
+aucun staging, commit ou push dans cette passe.
+
 ### Référence publique du média principal d’item — 6 octobre 2026
 
 `--dc-item-media-primary-size-48` expose une référence géométrique de `48 px`

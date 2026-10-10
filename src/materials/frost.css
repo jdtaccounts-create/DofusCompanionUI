@@ -615,19 +615,10 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
   position: relative;
   --dc-frost-colored-emitter-radius: var(--dc-surface-radius, var(--dc-radius-action));
   --dc-frost-colored-pigment: var(--dc-frost-colored-base);
-  /* Le preset à trois couleurs ne colore que le rail de contour. Les rails
-     mesurent exactement les quatre bords de 1 px ; les deux influences de coin
-     les prolongent dans les arcs arrondis. Rose part du haut-droit sur le haut
-     et la droite, cyan du bas-gauche sur le bas et la gauche. Chaque extinction
-     atteint 0 à 75 % du bord concerné. */
-  --dc-frost-colored-preset-rim:
-    radial-gradient(ellipse 75% 75% at 100% 0%, var(--dc-accent-color-3) 0%, transparent 100%) border-box,
-    radial-gradient(ellipse 75% 75% at 0% 100%, var(--dc-accent-color-1) 0%, transparent 100%) border-box,
-    linear-gradient(to left, var(--dc-accent-color-3) 0%, transparent 75%, transparent 100%) top / 100% 1px no-repeat border-box,
-    linear-gradient(to bottom, var(--dc-accent-color-3) 0%, transparent 75%, transparent 100%) right / 1px 100% no-repeat border-box,
-    linear-gradient(to right, var(--dc-accent-color-1) 0%, transparent 75%, transparent 100%) bottom / 100% 1px no-repeat border-box,
-    linear-gradient(to top, var(--dc-accent-color-1) 0%, transparent 75%, transparent 100%) left / 1px 100% no-repeat border-box,
-    linear-gradient(var(--dc-accent-color-2), var(--dc-accent-color-2)) border-box;
+  /* Reset local : tinted ne peint aucun liseré accentué sous sa bordure
+     neutre, dont l'anticrénelage pourrait révéler la sous-couche blanche.
+     Un enfant tinted ne doit pas non plus hériter du liseré asserted. */
+  --dc-frost-colored-preset-rim: none;
   transition: border-color var(--dc-state-transition-duration) var(--dc-state-transition-easing), background var(--dc-state-transition-duration) var(--dc-state-transition-easing), box-shadow var(--dc-state-transition-duration) var(--dc-state-transition-easing);
 }
 
@@ -716,6 +707,16 @@ input.dc-frost-field--number-dense::-webkit-inner-spin-button {
    couches padding-box ne peignent jamais dans cette arête ; aucune bordure,
    outline, inset ou pseudo-arête adjacente ne s'y superpose. */
 .dc-frost-colored--asserted.dc-frost-colored--preset-gradient:not(.frost-colored) {
+  /* Peinture historique réservée à asserted : rails de 1 px, influences
+     arrondies et sous-couche neutre conservés sans changement de palette. */
+  --dc-frost-colored-preset-rim:
+    radial-gradient(ellipse 75% 75% at 100% 0%, var(--dc-accent-color-3) 0%, transparent 100%) border-box,
+    radial-gradient(ellipse 75% 75% at 0% 100%, var(--dc-accent-color-1) 0%, transparent 100%) border-box,
+    linear-gradient(to left, var(--dc-accent-color-3) 0%, transparent 75%, transparent 100%) top / 100% 1px no-repeat border-box,
+    linear-gradient(to bottom, var(--dc-accent-color-3) 0%, transparent 75%, transparent 100%) right / 1px 100% no-repeat border-box,
+    linear-gradient(to right, var(--dc-accent-color-1) 0%, transparent 75%, transparent 100%) bottom / 100% 1px no-repeat border-box,
+    linear-gradient(to top, var(--dc-accent-color-1) 0%, transparent 75%, transparent 100%) left / 1px 100% no-repeat border-box,
+    linear-gradient(var(--dc-accent-color-2), var(--dc-accent-color-2)) border-box;
   border-color: transparent;
 }
 
