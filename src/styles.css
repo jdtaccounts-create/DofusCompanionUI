@@ -4,10 +4,12 @@
 @import './materials/liquid.css';
 @import './materials/catalogLiquidOverlay.css';
 @import './materials/frost.css';
+@import './materials/experimentalCheckControl.css';
 @import './materials/scroll.css';
 @import './materials/experimentalEdgeBlur.css';
 @import './materials/catalogEdgeBlurScrollLab.css';
 @import './compositions/denseData.css';
 @import './compositions/inlineAction.css';
+@import './compositions/experimentalItemAction.css';
 @import './compositions/denseStatLine.css';
 @import './compositions/denseStatReadout.css';

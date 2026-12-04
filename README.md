@@ -79,7 +79,9 @@ gap ni profondeur libre. À hauteur ≤ 64 px, seul le masque est neutralisé.
 Voir le [contrat Scroll](./docs/DOFUS_APP_DESIGN_SYSTEM.md#8-scroll-marges-et-densité).
 L'ancien export `DcExperimentalEdgeBlurScrollArea` reste disponible sous
 `./experimental`, **EXPERIMENTAL / DEPRECATION CANDIDATE**, sans dépendance
-du stable vers l'expérimental.
+du stable vers l'expérimental. `DcCheckControl` et `DcItemAction` sont aussi
+exportés sous `./experimental` : ils sont réservés au chantier des
+planificateurs et attendent une revue humaine avant toute promotion.
 
 Exports déclarés actuellement :
 

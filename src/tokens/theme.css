@@ -77,6 +77,10 @@
   /* Contrat canonique commun à tous les DcAction icon. */
   --dc-action-control-size: 32px;
   --dc-action-icon-size: 20px;
+  /* Experimental checkbox geometry for repeated task/progress rows. Both
+     values are provisional until human review of the rendered control. */
+  --dc-check-control-size: 20px;
+  --dc-check-control-radius: 4px;
   /* Hauteur extérieure commune des contrôles compacts. Elle décrit la coque
      de 32 px, indépendamment de la primitive qui la consomme. */
   --dc-control-compact-height: 32px;

@@ -1,0 +1,51 @@
+/* Experimental checkbox primitive. Geometry and glyph remain proposals until
+   human review; no consuming occurrence is implied to be conformant. */
+.dc-frost-check-control {
+  appearance: none;
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  width: var(--dc-check-control-size);
+  min-width: var(--dc-check-control-size);
+  height: var(--dc-check-control-size);
+  min-height: var(--dc-check-control-size);
+  margin: 0;
+  border: var(--dc-material-border-width) solid var(--dc-gray-040-235);
+  border-radius: var(--dc-check-control-radius);
+  background: var(--dc-gray-024-243);
+  color: var(--dc-gray-245-005);
+  cursor: pointer;
+  transition:
+    background var(--dc-state-transition-duration) var(--dc-state-transition-easing),
+    border-color var(--dc-state-transition-duration) var(--dc-state-transition-easing),
+    opacity var(--dc-state-transition-duration) var(--dc-state-transition-easing);
+}
+
+.dc-frost-check-control::after {
+  content: '';
+  width: 8px;
+  height: 4px;
+  border-bottom: 2px solid currentColor;
+  border-left: 2px solid currentColor;
+  opacity: 0;
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+.dc-frost-check-control:checked {
+  border-color: var(--dc-gray-040-235);
+  background: var(--dc-gray-050-230);
+}
+
+.dc-frost-check-control:checked::after {
+  opacity: 1;
+}
+
+:root[data-dc-input-modality='keyboard'] .dc-frost-check-control:focus-visible {
+  border-color: var(--dc-gray-255-000);
+  outline: none;
+}
+
+.dc-frost-check-control:disabled {
+  opacity: var(--dc-deemphasized-opacity);
+  cursor: not-allowed;
+}

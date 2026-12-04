@@ -241,6 +241,14 @@ export const UI_FOUNDATIONS: readonly CatalogFoundation[] = [
     sourceName: 'Géométrie de commande', sourceReference: 'tokens/theme.css · Design System § 3.B', properties: [{ label: 'Dimension de référence', dark: '32 × 32 px' }],
   },
   {
+    id: 'check-control-geometry', category: 'Règles de géométrie', name: 'Géométrie de case à cocher — proposition', token: '--dc-check-control-size', dark: '20 px', light: '20 px', role: 'Géométrie provisoire de la nouvelle DcCheckControl expérimentale.', scope: 'Proposition non validée ; ne constitue pas un contrat stable et ne s’applique à aucune autre case.', status: 'experimental',
+    sourceName: 'Refonte QuestPlanner / CraftPlanner / Almanax', sourceReference: 'PLANNER_REBUILD_COMPONENT_PLAN.md · revue visuelle utilisateur requise', properties: [{ label: 'Enveloppe proposée', dark: '20 × 20 px' }, { label: 'Statut', dark: 'Expérimental ; pas encore validé par l’utilisateur' }],
+  },
+  {
+    id: 'check-control-radius', category: 'Rayons et bordures', name: 'Rayon de case à cocher — proposition', token: '--dc-check-control-radius', dark: '4 px', light: '4 px', role: 'Rayon provisoire de DcCheckControl expérimentale.', scope: 'Proposition non validée ; spécifique à la case expérimentale.', status: 'experimental',
+    sourceName: 'Refonte QuestPlanner / CraftPlanner / Almanax', sourceReference: 'PLANNER_REBUILD_COMPONENT_PLAN.md · revue visuelle utilisateur requise', properties: [{ label: 'Rayon proposé', dark: '4 px' }, { label: 'Statut', dark: 'Expérimental ; pas encore validé par l’utilisateur' }],
+  },
+  {
     id: 'field-search-height', category: 'Règles de géométrie', name: 'Hauteur Search', token: '--dc-field-search-height', dark: '32 px', light: '32 px', role: 'Hauteur extérieure du champ de recherche natif ou adapté Quasar.', scope: 'Un rôle Search unique ; ses internes ne conservent aucune hauteur parallèle.', status: 'stable',
     sourceName: 'Géométrie Search', sourceReference: 'tokens/theme.css · Design System § 3.B', properties: [{ label: 'Hauteur de référence', dark: '32 px' }],
   },

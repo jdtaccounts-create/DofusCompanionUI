@@ -4,6 +4,31 @@
 > dettes legacy, baselines et roadmaps des applications consommatrices ne sont
 > pas suivies ici.
 
+### Primitive de case à cocher — 4 décembre 2026
+
+`DcCheckControl` a été ajoutée comme primitive **EXPERIMENTAL** pour les
+interfaces QuestPlanner, CraftPlanner et Almanax. Elle s’appuie sur les
+pigments Frost, le Focus, la bordure et l’atténuation existants. Les deux
+tokens proposés, `--dc-check-control-size` et `--dc-check-control-radius`,
+ainsi que la coche et ses états restent en attente de revue visuelle humaine.
+La primitive ne fait pas partie des 21 contrats stables, ne figure pas dans la
+matrice runtime certifiée et aucune occurrence applicative n’est `COVERED`.
+Le package et les trois worktrees consommateurs compilent; cela ne vaut pas
+revue visuelle ni promotion.
+Les plans et la liste de revue sont dans
+[`PLANNER_REBUILD_COMPONENT_PLAN.md`](PLANNER_REBUILD_COMPONENT_PLAN.md).
+Le specimen générique a été ajouté au catalogue. Les tests du contrat, la QA
+sombre/clair/clavier et toute promotion restent à faire après la revue de
+l’utilisateur. Aucun token existant
+n’a été modifié.
+
+`DcItemAction` a aussi été ajoutée comme composition **EXPERIMENTAL** sans
+surface, exportée uniquement sous `@dofus-companion/ui/experimental`. Elle
+compose le média principal, son titre, sa métadonnée et un trailing statique
+avec les fondations existantes. Aucun token n’a été ajouté pour elle. La
+projection et le Focus restent en attente de revue ; elle n’est ni certifiée
+runtime ni `COVERED` dans une application.
+
 ## État du dépôt
 
 ### Correctif des coins Frost colorés tinted — 10 octobre 2026
@@ -197,10 +222,11 @@ publié.
 
 ## Registre commun
 
-`src/catalog/registry.ts` contient **23 entrées** :
+`src/catalog/registry.ts` contient **25 entrées** :
 
 - **21 STABLE** ;
-- **2 EXPERIMENTAL** : `frost-selectable-surface` et `item-card`.
+- **4 EXPERIMENTAL** : `frost-check-control`, `item-action`,
+  `frost-selectable-surface` et `item-card`.
 
 Entrées stables :
 
