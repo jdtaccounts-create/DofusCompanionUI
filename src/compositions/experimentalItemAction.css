@@ -1,0 +1,56 @@
+/* Experimental generic identity action used in item/resource rows. The host
+   supplies media, label, metadata and workflow; this component adds no card or
+   material surface and is not yet a stable contract. */
+.dc-item-action {
+  appearance: none;
+  display: grid;
+  grid-template-columns: var(--dc-item-media-primary-size-48) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--dc-space-content);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--dc-gray-245-005);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dc-item-action__media {
+  display: grid;
+  width: var(--dc-item-media-primary-size-48);
+  height: var(--dc-item-media-primary-size-48);
+  place-items: center;
+}
+
+.dc-item-action__media img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.dc-item-action__identity {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--dc-dense-row-gap);
+}
+
+.dc-item-action__title { font: var(--dc-type-data); }
+.dc-item-action__metadata { color: var(--dc-gray-165-045); font: var(--dc-type-body); }
+.dc-item-action__title, .dc-item-action__metadata { overflow-wrap: anywhere; }
+.dc-item-action__trailing { display: grid; place-items: center; }
+
+:root[data-dc-input-modality='keyboard'] .dc-item-action:focus-visible {
+  outline: var(--dc-material-border-width) solid var(--dc-gray-255-000);
+  outline-offset: 0;
+}
+
+.dc-item-action:disabled {
+  opacity: var(--dc-deemphasized-opacity);
+  cursor: not-allowed;
+}

@@ -44,6 +44,38 @@ const stateTransition = [
 ]
 
 export const UI_CATALOG_CONTRACTS: Record<string, readonly CatalogContractLine[]> = {
+  checkControl: [
+    specific('states', 'Disponibles', 'Repos non coché / coché, focus clavier et disabled natifs. Pas de tri-state.'),
+    specific('material', 'Surface', 'Case Frost expérimentale sans radial ni élévation colorée.'),
+    foundation('material', 'Fond au repos', 'frost-base'),
+    specific('material', 'Coche proposée', 'Témoin bordure 8 × 4 px, épaisseur 2 px ; micro-géométrie non validée.'),
+    foundation('geometry', 'Géométrie proposée', 'check-control-geometry'),
+    foundation('geometry', 'Rayon proposé', 'check-control-radius'),
+    foundation('border', 'Liseré au repos', 'frost-rim'),
+    foundation('border', 'Épaisseur', 'material-border-width'),
+    foundation('interactive', 'Fond coché', 'frost-selected-base'),
+    foundation('interactive', 'Focus clavier', 'focus'),
+    foundation('interactive', 'Disabled — atténuation', 'deemphasized-opacity'),
+    ...stateTransition,
+    specific('behaviour', 'Sémantique', 'Input checkbox natif avec v-model booléen ; le libellé et la règle métier appartiennent à l’application.'),
+    specific('behaviour', 'Limite de validation', 'API, rayons, glyph, états visuels et lisibilité restent expérimentaux jusqu’à la revue humaine ; aucune certification runtime.'),
+  ],
+  itemAction: [
+    specific('states', 'Disponibles', 'Commande button type=button native, enabled/disabled, focus-visible clavier.'),
+    specific('material', 'Surface', 'Aucune surface ou matériau : action générique de composition, pas une carte Frost.'),
+    foundation('geometry', 'Média de l’item', 'item-media-primary-size-48'),
+    foundation('typography', 'Titre', 'type-data'),
+    foundation('typography', 'Métadonnée', 'type-body'),
+    foundation('spacing', 'Gap média / identité / trailing', 'space-content'),
+    foundation('spacing', 'Gap titre / métadonnée', 'dense-row-gap'),
+    foundation('colours', 'Texte principal', 'text-primary'),
+    foundation('colours', 'Texte secondaire', 'text-muted'),
+    foundation('interactive', 'Focus clavier', 'focus'),
+    foundation('interactive', 'Épaisseur de l’indicateur', 'material-border-width'),
+    foundation('interactive', 'Disabled — atténuation', 'deemphasized-opacity'),
+    specific('behaviour', 'Contenu', 'Slots media, default titre, metadata et trailing non interactif ; l’hôte possède les données et le handler.'),
+    specific('behaviour', 'Limite de validation', 'La projection et le focus restent expérimentaux jusqu’à revue humaine ; aucun rendu runtime certifié.'),
+  ],
   inlineAction: [
     specific('states', 'Disponibles', 'Enabled : repos, hover stable, focus-visible ; active sans traitement visuel distinct. Disabled non stabilisé.'),
     specific('material', 'Surface', 'Aucune plaque, fond, bord matériel, ombre ou filtre. Zéro padding/marge ajouté au texte.'),

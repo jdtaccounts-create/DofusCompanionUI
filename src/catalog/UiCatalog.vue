@@ -9,6 +9,8 @@ import { UI_CATALOG } from "./registry";
 import CatalogComponentCard from "./CatalogComponentCard.vue";
 import InlineActionSpecimen from "./InlineActionSpecimen.vue";
 import DcAction from "../primitives/DcAction.vue";
+import DcCheckControl from "../primitives/DcCheckControl.vue";
+import DcItemAction from "../primitives/DcItemAction.vue";
 import DcCompactControl from "../primitives/DcCompactControl.vue";
 import DcCompactRack from "../primitives/DcCompactRack.vue";
 import DcCompactLabeledNumber from "../primitives/DcCompactLabeledNumber.vue";
@@ -125,6 +127,7 @@ function toggleSelectedSurface(themeId: CatalogThemeId) {
 const catalogSearchQuery = ref<Record<string, string>>({ dark: "", light: "" });
 const catalogDenseNumber = ref<Record<string, string>>({ dark: "995", light: "995" });
 const catalogTextField = ref<Record<CatalogThemeId, string>>({ dark: "Texte d’exemple", light: "Texte d’exemple" });
+const catalogCheckControl = ref<Record<CatalogThemeId, boolean>>({ dark: false, light: true });
 const catalogSegmentedChoice = ref<Record<CatalogThemeId, string>>({ dark: "first", light: "second" });
 const catalogCompactLabeledNumber = ref<Record<CatalogThemeId, string>>({ dark: "200", light: "200" });
 const actionTooltipVisible = ref<Record<string, boolean>>({
@@ -871,6 +874,48 @@ function returnToComponent() {
             </div>
             <template #states
               ><p>Repos et focus clavier ; aucun radial ni ombre.</p></template
+            ></CatalogComponentCard
+          ><CatalogComponentCard
+            :id="`component-item-action-${theme.id}`"
+            component-id="item-action"
+            contract-id="itemAction"
+            name="DcItemAction · expérimental"
+            :theme-id="theme.id"
+            @foundation-navigate="navigateFoundation"
+            ><div class="catalog-live-inline">
+              <DcItemAction aria-label="Ouvrir un élément de catalogue — specimen live">
+                <template #media><span class="material-icons" aria-hidden="true">inventory_2</span></template>
+                Élément du catalogue
+                <template #metadata>Métadonnée générique</template>
+                <template #trailing><span class="material-icons" aria-hidden="true">arrow_forward</span></template>
+              </DcItemAction>
+            </div>
+            <template #states
+              ><p>
+                Action native sans surface. API et projection médias restent
+                expérimentales, sans certification runtime.
+              </p></template
+            ></CatalogComponentCard
+          ><CatalogComponentCard
+            :id="`component-check-control-${theme.id}`"
+            component-id="frost-check-control"
+            contract-id="checkControl"
+            name="DcCheckControl · expérimental"
+            :theme-id="theme.id"
+            @foundation-navigate="navigateFoundation"
+            ><div class="catalog-live-inline">
+              <DcCheckControl
+                v-model="catalogCheckControl[theme.id]"
+                aria-label="Case à cocher expérimentale — specimen live"
+              />
+              <span>État {{ catalogCheckControl[theme.id] ? "coché" : "non coché" }} · revue visuelle requise.</span>
+            </div>
+            <template #states
+              ><p>
+                API booléenne native ; taille, rayon, coche et rendu restent
+                expérimentaux. Ce specimen ne vaut pas promotion ni
+                certification.
+              </p></template
             ></CatalogComponentCard
           ><CatalogComponentCard
             :id="`component-scroll-area-${theme.id}`"

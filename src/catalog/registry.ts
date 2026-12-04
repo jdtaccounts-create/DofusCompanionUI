@@ -66,6 +66,20 @@ export const UI_CATALOG = [
     forbiddenCustomizations: ['fond focus opaque', 'double contour', 'halo interne'],
   },
   {
+    id: 'frost-check-control', role: 'Case à cocher native Frost', material: 'frost', status: 'experimental',
+    variants: ['boolean'], allowedProps: ['modelValue', 'disabled'], tokenRefs: ['--dc-check-control-size', '--dc-check-control-radius', '--dc-gray-024-243', '--dc-gray-050-230', '--dc-gray-040-235', '--dc-gray-245-005', '--dc-gray-255-000', '--dc-material-border-width', '--dc-deemphasized-opacity', '--dc-state-transition-duration', '--dc-state-transition-easing'],
+    foundationRefs: ['check-control-geometry', 'check-control-radius', 'frost-base', 'frost-selected-base', 'frost-rim', 'focus', 'material-border-width', 'deemphasized-opacity', 'state-transition-duration', 'state-transition-easing'],
+    states: ['unchecked', 'checked', 'focus-visible', 'disabled'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#11-chantiers-reportés',
+    forbiddenCustomizations: ['règle métier de progression', 'libellé métier dans le package', 'état tri-state', 'style local chez les apps consommatrices', 'promotion stable avant revue humaine'],
+  },
+  {
+    id: 'item-action', role: 'Action d’identité d’item', material: 'composition', status: 'experimental',
+    variants: ['media-title-metadata', 'trailing-slot'], allowedProps: ['disabled', 'aria-label'], tokenRefs: ['--dc-item-media-primary-size-48', '--dc-space-content', '--dc-dense-row-gap', '--dc-type-data', '--dc-type-body', '--dc-gray-245-005', '--dc-gray-165-045', '--dc-gray-255-000', '--dc-material-border-width', '--dc-deemphasized-opacity'],
+    foundationRefs: ['item-media-primary-size-48', 'space-content', 'dense-row-gap', 'type-data', 'type-body', 'text-primary', 'text-muted', 'focus', 'material-border-width', 'deemphasized-opacity'],
+    states: ['idle', 'focus-visible', 'disabled'], documentation: 'docs/DOFUS_APP_DESIGN_SYSTEM.md#11-chantiers-reportés',
+    forbiddenCustomizations: ['surface ou matière de carte', 'contenu ou règle métier dans le package', 'contrôle interactif imbriqué', 'promotion stable avant revue humaine'],
+  },
+  {
     id: 'scroll-area', role: 'Zone de défilement neutre', material: 'composition', status: 'stable',
     variants: ['vertical-gap-8', 'vertical-gap-14', 'horizontal-gap-8', 'horizontal-gap-14', 'vertical-edge-fade'], allowedProps: ['visualCue', 'axis', 'gap', 'label', 'viewportTabbable'], tokenRefs: ['--dc-scroll-gap-8', '--dc-scroll-gap-14', '--dc-scroll-size-gap-8', '--dc-scroll-size-gap-14', '--dc-scroll-track', '--dc-gray-165-045', '--dc-scroll-edge-fade-depth', '--dc-gray-255-000', '--dc-material-border-width'],
     foundationRefs: ['text-muted', 'scroll-geometry', 'integer-geometry', 'scroll-edge-fade-depth', 'focus', 'material-border-width'],

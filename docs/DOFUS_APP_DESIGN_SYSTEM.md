@@ -945,6 +945,22 @@ référencent les pigments/fondations canoniques appropriés.
 `item-card` reste `experimental` dans le registre. Ce statut réserve un sujet de
 standardisation ; il ne définit aucune API, géométrie ou recette à copier.
 
+`DcCheckControl` est une nouvelle primitive expérimentale destinée aux cases
+booléennes récurrentes des planificateurs. Elle réutilise la base, la sélection,
+le liseré, Focus et l’atténuation déjà présents. Ses tokens
+`--dc-check-control-size` et `--dc-check-control-radius`, sa coche, sa forme,
+ses états et son accessibilité visuelle restent des propositions jusqu’à revue
+humaine. Elle n’est pas incluse dans la matrice runtime stable, n’est pas
+`COVERED` dans les applications et ne doit pas être présentée comme conforme.
+Le suivi et les applications pilotes sont décrits dans
+[`PLANNER_REBUILD_COMPONENT_PLAN.md`](./PLANNER_REBUILD_COMPONENT_PLAN.md).
+
+`DcItemAction` est une composition native expérimentale pour l’identité d’un
+objet : média, titre, métadonnée et contenu trailing non interactif. Elle
+n’ajoute aucune surface ; le handler, les libellés, les quantités et la donnée
+restent chez l’hôte. Sa projection et son Focus ne sont pas encore validés ;
+elle n’est ni `STABLE`, ni `COVERED`, ni incluse dans la matrice runtime.
+
 Les familles suivantes ne sont pas implicitement couvertes par les contrats
 actuels : fiches riches, tableaux complexes, empty states, cartes métier,
 tooltips interactifs et layouts responsive d'application. Elles exigent un
